@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Literature Intelligence Report · 2026-11-29</title>
+<style>
+  body { font-family: -apple-system, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+         background: #f2f4f8; color: #222; margin: 0; padding: 28px 16px 64px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .subtitle { color: #66788c; font-size: 13px; margin: 0 0 18px; line-height: 1.7; }
+  .overview { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+              border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.7;
+              margin-bottom: 22px; }
+  /* 分区标题（图谱/研究/计算）与图谱质量小字；section-empty 为空分区占位提示 */
+  .section-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px;
+                   padding-bottom: 6px; border-bottom: 1px solid #e3eaf3; }
+  .section-empty { font-size: 13px; color: #98a4b0; margin: 6px 0 16px; }
+  .atlas-info { font-size: 12px; color: #8a97a5; margin: 4px 0; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #e0e5ec; border-radius: 10px;
+          padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(20,40,80,.05); }
+  .card.c-must { border-left: 5px solid #c0392b; }
+  .card.c-important { border-left: 5px solid #e67e22; }
+  .card.c-relate { border-left: 5px solid #8a97a5; }
+  .card-head { font-size: 12px; color: #8a97a5; margin-bottom: 8px; }
+  .rank { font-weight: bold; color: #333; margin-right: 10px; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 10px;
+           color: #fff; font-weight: bold; vertical-align: middle; }
+  .badge.b-must { background: #c0392b; }
+  .badge.b-important { background: #e67e22; }
+  .badge.b-relate { background: #8a97a5; }
+  .score { color: #0b5cad; font-weight: bold; margin-left: 10px; }
+  .title-en { font-size: 16px; font-weight: bold; line-height: 1.5; margin: 6px 0; }
+  .title-en a { color: #112233; text-decoration: none; }
+  .title-en a:hover { color: #0b5cad; text-decoration: underline; }
+  .title-cn { font-size: 14px; color: #555; line-height: 1.6; margin: 2px 0 8px; }
+  .one-line { font-size: 14px; color: #333; line-height: 1.7; margin: 6px 0; }
+  .meta { color: #66788c; font-size: 12px; margin: 4px 0; line-height: 1.7; }
+  .meta a { color: #0b5cad; text-decoration: none; }
+  .keywords { color: #7a6f9b; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #e0e5ec; padding-top: 10px; }
+  details.card-details summary { cursor: pointer; font-size: 13px; color: #0b5cad;
+                                 user-select: none; }
+  .d-block { font-size: 14px; color: #333; line-height: 1.8; margin: 10px 0; }
+  .d-block .lbl { color: #0b5cad; font-weight: bold; }
+  .en-abstract { font-size: 13px; color: #666; line-height: 1.7; margin: 10px 0 4px;
+                 padding: 8px 12px; border-left: 4px solid #ccd6e2;
+                 background: #f7f9fc; border-radius: 0 6px 6px 0; }
+  .fb-row { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e0e5ec;
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fb-btn { font-size: 12px; padding: 5px 14px; border: 1px solid #0b5cad;
+            border-radius: 14px; color: #0b5cad; background: #fff; cursor: pointer; }
+  .fb-btn:hover { background: #eef4fb; }
+  .fb-btn.selected { background: #0b5cad; color: #fff; }
+  .reason-row { margin-top: 8px; display: none; flex-wrap: wrap; gap: 6px; align-items: center;
+                font-size: 12px; color: #66788c; }
+  .reason-btn { font-size: 12px; padding: 3px 10px; border: 1px solid #c9a0a0;
+                border-radius: 12px; color: #a05252; background: #fff; cursor: pointer; }
+  .reason-btn:hover { background: #faf0f0; }
+  .reason-btn.selected { background: #a05252; color: #fff; border-color: #a05252; }
+  .reason-input { font-size: 12px; padding: 3px 8px; border: 1px solid #d5dce4;
+                  border-radius: 6px; width: 130px; }
+  .fb-status { font-size: 12px; margin-left: 4px; }
+  .fb-status.ok { color: #1a7f37; }
+  .fb-status.fail { color: #c0392b; }
+  .fb-status.pending { color: #8a97a5; }
+  .trend-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px; }
+  .trend-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .trend-overview { font-size: 14px; line-height: 1.7; background: #fff;
+                    border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+                    border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 14px; }
+  .trend-block { background: #fff; border: 1px solid #e4e9ef; border-radius: 8px;
+                 padding: 12px 16px; margin: 12px 0; font-size: 14px; line-height: 1.7; }
+  .trend-block-title { font-size: 14px; font-weight: bold; color: #0b5cad; margin: 0 0 8px; }
+  .trend-dir { margin: 6px 0; }
+  .trend-dir-no { display: inline-block; font-weight: bold; color: #0b5cad; margin-right: 8px; }
+  .trend-text { margin: 0; }
+  .submit-title { font-size: 18px; color: #0b5cad; margin: 34px 0 4px; }
+  .submit-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .submit-card { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #1a7f37;
+                 border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+  .submit-card h3 { font-size: 15px; margin: 0 0 6px; color: #222; }
+  .submit-card p { font-size: 13px; color: #66788c; margin: 0 0 10px; line-height: 1.6; }
+  .submit-card textarea { width: 100%; box-sizing: border-box; font-size: 13px;
+                          padding: 8px 10px; border: 1px solid #d5dce4; border-radius: 6px;
+                          resize: vertical; font-family: inherit; }
+  .submit-btn { margin-top: 8px; font-size: 13px; padding: 6px 18px; border: none;
+                border-radius: 14px; color: #fff; background: #1a7f37; cursor: pointer; }
+  .submit-btn:hover { background: #15692e; }
+  .submit-status { font-size: 12px; margin-left: 10px; }
+  .submit-status.ok { color: #1a7f37; }
+  .submit-status.fail { color: #c0392b; }
+  .submit-status.pending { color: #8a97a5; }
+  .footer { text-align: center; color: #9aa5b1; font-size: 12px; margin-top: 40px;
+            line-height: 1.8; }
+  .footer a { color: #0b5cad; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Daily Literature Intelligence Report · 2026-11-29</h1>
+<p class="subtitle">论文详情卡片 · 每卡可展开详情，卡底一键反馈（点击即记录，不跳转页面）· 文末为今日推荐文献价值总结与关键词提交</p>
+
+<div class="overview">今日推送 15 篇（Must Read 1 · Important 1 · Relate 13）· 命中关键词 6 个</div>
+
+<h2 class="section-title">新物种单细胞图谱</h2>
+
+<div class="card c-must">
+  <div class="card-head"><span class="rank">Rank 1</span><span class="badge b-must">Must Read</span><span class="score">3.82</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.11.20.768035" target="_blank" rel="noopener">A Spatiotemporal Embryonic Atlas of Bombyx mori Integrating Single-Nucleus RNA Sequencing and Spatial Transcriptomics</a></div>
+  <div class="title-cn">整合单核RNA测序与空间转录组学的家蚕时空胚胎图谱</div>
+  <div class="one-line">为系统表征家蚕胚胎发育的细胞组成与时空动态特征，作者整合单核RNA测序与空间转录组技术，构建家蚕产卵后1、3、5、7、9天的胚胎图谱，鉴定主要细胞类型并绘制其空间分布，重点解析中肠谱系的细胞异质性与分化，发现若干中肠标志基因及其空间表达模式，为鳞翅目昆虫胚胎器官发生的细胞异质性研究提供了数据框架与分子标记资源。</div>
+  <div class="atlas-info">家蚕（Bombyx mori）/ 未提及具体细胞数 / snRNA-seq + 空间转录组 / 无神经元类型或脑区区分，聚焦中肠等体细胞谱系</div>
+  <div class="meta">bioRxiv · 2026-11-28</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Dou, Y.; Li, T.; Zhang, Y.; Shen, Z.; Liu, C.; Ran, M.; Li, S.; Chen, J.; Chen, K.; Huang, Q.; Shi, Y.; Wu, S.; Li, L.; Tang, Y.; Chen, L.; Li, S.; Shen, L.; Qin, Y.; Chen, G.; Wang, C.; Lv, Q.; Meng, X.; Wei, J.; Long, M.; Bao, J.; Li, C.; Zhou, Z.; Chen, J.; Li, X.; Xiong, B.; Li, T.; Pan, G.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.11.20.768035">10.64898/2026.11.20.768035</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.11.20.768035">https://www.biorxiv.org/content/10.64898/2026.11.20.768035</a></div><div class="d-block keywords">命中关键词：snRNA-seq, Spatial transcriptomics</div><div class="d-block"><span class="lbl">推荐理由：</span>虽为昆虫单细胞图谱，但聚焦家蚕胚胎中肠发育，无脑/神经系统或跨物种比较视角，与该研究者核心的脑演化与神经演化方向差距较大</div><div class="d-block"><span class="lbl">背景：</span>家蚕（Bombyx mori）作为重要的鳞翅目模式昆虫和经济昆虫，其胚胎发育过程具有重要的发育生物学研究价值。然而，家蚕胚胎发育过程中的细胞组成复杂性和时空动态特征尚未得到系统解析，尤其缺乏高分辨率的分子图谱资源。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者整合单核RNA测序（snRNA-seq）与空间转录组学技术，对家蚕产卵后1、3、5、7、9天（dpo）的胚胎进行单细胞分辨率的多时间点多组学分析，构建时空胚胎图谱，并结合原位验证技术表征标志基因的空间表达模式。</div><div class="d-block"><span class="lbl">研究结果：</span>研究系统鉴定了家蚕胚胎发育过程中的主要细胞类型并绘制了其空间分布图谱，揭示了胚胎中肠谱系的细胞异质性和分化轨迹，发现多个中肠相关候选标志基因并表征了其时空表达特征，为鳞翅目昆虫细胞类型注释和器官发育研究提供了分子标记资源。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究提供了家蚕胚胎发育的首个整合单细胞与空间组学图谱，虽对昆虫发育生物学具有参考价值，但因缺乏神经系统或脑相关分析，且无跨物种比较或演化视角，对该研究者的脑演化与神经演化核心方向参考价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>家蚕是重要的鳞翅目模式生物和经济昆虫，但其胚胎发育的细胞组成与时空动态特征尚待系统阐明。本研究整合单核RNA测序与空间转录组学，构建家蚕产卵后1、3、5、7、9天的胚胎图谱，系统鉴定胚胎发育中的主要细胞类型并绘制其空间分布。研究聚焦中肠谱系的细胞异质性与分化，鉴定出若干中肠相关候选标志基因并表征其空间表达模式，拓展了家蚕胚胎多种细胞类型的分子标记资源。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The silkworm, Bombyx mori, is an important lepidopteran model and economically valuable insect. However, the cellular composition and dynamic spatiotemporal features of its embryonic development remain to be systematically characterized. Here, we integrated single-nucleus RNA sequencing (snRNA-seq) with spatial transcriptomics to construct an embryonic atlas of B. mori at 1, 3, 5, 7, and 9 days post-oviposition (dpo). We systematically identified the major cell types present during embryonic development and mapped their spatial distributions. We then focused on cellular heterogeneity and differentiation within the embryonic midgut lineage, identifying several candidate midgut-associated marker genes and characterizing their spatial expression patterns. These findings expand the molecular marker resources available for multiple cell types in B. mori embryos. This study provides valuable data and a framework for improving our understanding of cellular heterogeneity and organogenesis during embryonic development in B. mori and other lepidopteran insects.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.11.20.768035&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.11.20.768035&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.11.20.768035&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.11.20.768035&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.11.20.768035&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.11.20.768035&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.11.20.768035&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.11.20.768035&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.11.20.768035&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+<h2 class="section-title">单细胞与空间生物学</h2>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 2</span><span class="badge b-important">Important</span><span class="score">6.2</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43104797/" target="_blank" rel="noopener">Subcortical zone: A transient structure with lasting impact on evolution, circuit assembly and cognitive functions.</a></div>
+  <div class="title-cn">皮层下区：对进化、回路组装和认知功能具有持久影响的瞬时结构</div>
+  <div class="one-line">为重新认识哺乳动物大脑皮层下板（SP）从瞬时发育结构到多功能调控中枢的角色转变，作者综合比较神经解剖学、单细胞和空间转录组学及体积成像技术，系统梳理了SP在引导丘脑-皮层投射、促进神经元迁移与皮层区域化中的发育支架功能，发现SP残余神经元在成年期持续参与觉醒、注意和脑状态调节，且人类SP的扩张可能支持了更高认知能力的演化，为理解SP在神经精神疾病中的病因作用提供了整合性框架。</div>
+  
+  <div class="meta">Journal of anatomy · 2026-11-28</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Molnár Z, Clowry G, Hoerder-Suabedissen A, Mueller M, Bandiera S, Messore F, Achiwa H, Moriya-Ito K, Pattabiraman K, Zolnik TA, Larkum ME, Eickholt BJ, Anton ES, Cho SJ, Lichtman J, Sestan N, Krsnik Ž, Ahmed B, Manger P, Steyert M, Nowakowski TJ, Duque A, Ohtaka-Maruyama C</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1111/joa.70281">10.1111/joa.70281</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43104797/">https://pubmed.ncbi.nlm.nih.gov/43104797/</a></div><div class="d-block keywords">命中关键词：brain development, brain, neuron, cross-species, Spatial transcriptomics</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦于哺乳动物皮层下板（SP）的发育与功能，虽提及跨物种比较，但核心仍局限于脊椎动物（尤其啮齿类、灵长类）的皮层特化结构，缺乏两侧动物大尺度演化比较，无单细胞图谱发布，与该研究者核心的非模式动物脑演化、细胞类型同源性和祖先状态重建方向关联较弱。</div><div class="d-block"><span class="lbl">背景：</span>哺乳动物大脑皮层的发育涉及复杂的神经元迁移、轴突导向和回路组装过程，其中皮层下板（subplate, SP）作为最早形成的结构之一，长期以来被视为单纯的瞬时性发育支架。然而，随着神经解剖学和分子技术的发展，SP在成熟大脑中的持续功能逐渐受到关注。同时，跨物种比较研究揭示了SP在不同哺乳动物中的形态和分子异质性，为理解其演化起源和功能分化提供了新的视角，但其深层演化意义及在非哺乳动物中的同源性仍不明确。</div><div class="d-block"><span class="lbl">研究方法：</span>本研究为一篇综述性论文，主要通过整合比较神经解剖学、跨物种体积成像、单细胞转录组学和空间转录组学等已发表数据，系统分析SP在哺乳动物中的发育动态、分子特征和功能属性，并结合发育神经生物学和演化生物学框架进行理论整合。</div><div class="d-block"><span class="lbl">研究结果：</span>研究梳理了SP在引导丘脑-皮层投射穿越皮层边界、促进径向和切向神经元迁移、支持皮层板层化和区域化中的关键发育功能。跨物种比较揭示SP存在显著差异：有袋类SP与皮层板连续性更高；食肉动物和猪的SP体积比例更大；啮齿类部分SP神经元持续分化为成年6b层，具有复杂的皮层内和皮层外连接；灵长类白质中间质神经元具有类似的功能属性。人类SP的显著扩展可能与更长的发育时程和更高的认知能力相关。SP残余神经元对低氧-缺血和早产高度敏感，可能是神经精神疾病的易感节点。</div><div class="d-block"><span class="lbl">研究意义：</span>该综述重新定位了SP从瞬时发育结构到持续功能中枢的角色，强调了其在脑状态调节中的核心作用，并为神经精神疾病的病因研究提供了新的切入点。然而，该工作高度局限于哺乳动物系统，缺乏向非哺乳脊椎动物乃至更广泛两侧动物的演化比较，未能触及细胞类型同源性和神经系统起源等深层演化问题，对以非模式动物和宏观演化为核心的研究参考价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>皮层下板（SP）是哺乳动物大脑皮层发育早期形成的首批结构之一，其概念已从瞬时发育区域演变为具有觉醒、注意和脑状态调节功能的多功能中枢。发育过程中，SP为丘脑投射跨越皮层边界提供支架，并通过丰富的细胞外基质和动态回路促进关键窗口期的可塑性，支持轴突 relay 及神经元迁移与皮层区域化。跨物种比较显示SP存在区域差异：有袋类SP与皮层板更连续，食肉动物和猪的SP比例更大，啮齿类部分SP神经元持续存在为成年层的6b层，而灵长类白质中的同类神经元参与注意、睡眠-觉醒等状态调节。人类SP的扩展可能支持更长的皮层发育和更高的认知能力。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The cortical subplate (SP) is one of the first structures formed during mammalian cerebral cortical development. Our conceptualization of the SP has evolved from a transient developmental region to a multifunctional hub in which the remaining cells perform active functions related to arousal, attention, and brain-state regulation. During development, the SP provides a scaffold enabling thalamic projections to cross the pallial subpallial boundary, accumulate, indirectly and directly interact with intrinsic synaptic networks, and finally enter the cortical plate. Its rich extracellular matrix and dynamic circuitry facilitate rapid plasticity during critical developmental windows, providing a transient synaptic relay for thalamocortical and corticocortical axons while simultaneously supporting radial and tangential neuronal migration, lamination, and cortical arealization. Developmental molecular gradients within the SP align with prospective cortical territories, providing transient circuits that match spontaneous and sensory-driven activity during development, where intrinsic patterning is refined by thalamic input. While all mammals have SP-analogous cell populations, comparative neuroanatomy and cross-species volume, single-cell and spatial transcriptomics have revealed laminar and regional differences within the SP. In marsupials, while the SP is more continuous with the cortical plate, SP-analogous neurons are nevertheless present. In carnivores and in pigs, the SP is proportionally larger. In rodents, a subset of SP neurons persists into adulthood as a compact layer 6b at the base of the mature cortex; this layer is characterized by elaborate cortical and extracortical connectivity while exhibiting sensitivity to neuromodulators including orexin, dopamine, serotonin, and neurotensin. These properties similarly emerge in analogous white matter interstitial neurons in primates, thus implicating SP-derived neurons in the regulation of critical brain states such as attention, arousal, sleep-wake cycles, anxiety, and psychedelic-induced experiences. Furthermore, elaborated SP expansion in humans may lend itself to more protracted cortical development and support species-specific changes leading to higher cognitive capacities. The dual role of the SP as an early-maturing developmental scaffold and as an extensive neuromodulatory hub through adulthood confers a potential central role for remnant populations in the etiology of neuropsychiatric diseases, with conceivable origins including but not being limited to heightened vulnerability to hypoxia-ischemia and prematurity. Together, insights to date and ongoing research efforts implicate the SP as a crucial node in human brain development, evolution, and disease.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1111/joa.70281&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1111/joa.70281&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1111/joa.70281&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1111/joa.70281&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1111/joa.70281&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1111/joa.70281&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1111/joa.70281&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1111/joa.70281&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1111/joa.70281&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 3</span><span class="badge b-relate">Relate</span><span class="score">3.89</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42816559/" target="_blank" rel="noopener">Written in development and lost in ageing: the grammar of cellular identity.</a></div>
+  <div class="title-cn">发育中书写、衰老中丧失：细胞身份的语法</div>
+  <div class="one-line">为解决衰老机制不清问题，作者提出发育期建立的染色质约束程序在衰老中逐渐侵蚀导致细胞身份漂变的理论框架，发现PRC2介导的抑制与H3K4/36甲基化及RNA聚合酶II结合的拮抗平衡随年龄衰退。</div>
+  
+  <div class="meta">Nature · 2026-09-30</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Yücel AD, Molière A, Gladyshev VN</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1038/s41586-026-10955-0">10.1038/s41586-026-10955-0</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42816559/">https://pubmed.ncbi.nlm.nih.gov/42816559/</a></div><div class="d-block"><span class="lbl">推荐理由：</span>纯哺乳动物衰老与发育表观遗传机制研究，无任何演化、跨物种比较或神经系统视角，完全不符合研究者核心方向。</div><div class="d-block"><span class="lbl">中文全摘要：</span>衰老机制长期不明。作者提出衰老反映哺乳动物细胞身份的渐进去规范化，源于发育期写入的调控语法的侵蚀。发育通过全局协调的染色质程序使细胞命运规范化，建立跨时间尺度的身份约束；随后这些约束仅靠有限保真度的局部机制维持。高保真写入与 imperfect 维护之间的不对称性导致随生物时间累积的可预测漂变。PRC2介导的抑制与H3K4/36甲基化及RNA聚合酶II结合的拮抗染色质通路通过相互约束执行身份边界，而此平衡随年龄衰退。研究表明，体细胞有丝分裂组织中绝大多数年龄相关DNA甲基化获得发生于PRC2结合的低甲基化区域，证实这些结构域作为慢层漂变的保守坐标。该模型解释了跨组织衰老特征、发育时序与寿命相关性以及泛哺乳动物表观遗传衰老时钟的稳健性。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Ageing has been described through many theoretical frameworks, yet its mechanistic basis remains unresolved. Here we propose that ageing reflects progressive decanalization of mammalian cell identity, driven by erosion of a regulatory grammar written during development. Extending Waddington&#x27;s epigenetic landscape, development canalizes cell fates through globally coordinated chromatin programs that establish identity constraints across multiple timescales. Subsequently, these constraints can only be maintained through local mechanisms with limited fidelity. The asymmetry between high-fidelity writing and imperfect maintenance generates predictable drift that accumulates with biological time. Antagonistic chromatin pathways, particularly polycomb repressive complex 2 (PRC2)-mediated repression opposed by H3K4/36 methylation and RNA polymerase II binding, enforce identity boundaries through mutual constraint. With age, this balance erodes. Consistent with this framework, the vast majority of age-associated DNA methylation gain in somatic mitotic tissues occurs at PRC2-bound low-methylated regions, indicating that these domains function as conserved coordinates of slow-layer drift. This model explains cross-tissue ageing signatures, developmental timing-to-lifespan correlations and robustness of pan-mammalian epigenetic ageing clocks. It provides testable predictions for interventions that stabilize architecture to preserve cellular identity and function.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41586-026-10955-0&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41586-026-10955-0&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41586-026-10955-0&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41586-026-10955-0&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41586-026-10955-0&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41586-026-10955-0&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41586-026-10955-0&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41586-026-10955-0&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41586-026-10955-0&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 4</span><span class="badge b-relate">Relate</span><span class="score">3.88</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42616901/" target="_blank" rel="noopener">Targeting PKGIα Cys42 attenuates cardiac dysfunction in heart failure with preserved ejection fraction.</a></div>
+  <div class="title-cn">靶向PKGIα的Cys42可减轻射血分数保留型心力衰竭中的心脏功能障碍</div>
+  <div class="one-line">为解决HFpEF缺乏有效疗法问题，作者用多重打击HFpEF模型和人源工程化心脏组织，发现尿石素A通过修饰PKGIα的Cys42改善舒张功能并减轻心脏重构。</div>
+  
+  <div class="meta">Science advances · 2026-08-21</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Su J, Zhao Y, Coleman P, Yang X, Holt M, Raabe J, Cuello F, Shah A, Shattock MJ, Zhang M, Burgoyne JR</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1126/sciadv.aec8088">10.1126/sciadv.aec8088</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42616901/">https://pubmed.ncbi.nlm.nih.gov/42616901/</a></div><div class="d-block"><span class="lbl">推荐理由：</span>该文聚焦HFpEF心衰治疗机制与PKGIα药物靶向，不涉及演化、跨物种比较或单细胞细胞类型同源性研究。</div><div class="d-block"><span class="lbl">中文全摘要：</span>射血分数保留型心力衰竭（HFpEF）患病率高且治疗选择有限。作者从具有预测巯基反应性的天然化合物中筛选，发现尿石素A可直接修饰cGMP依赖性蛋白激酶Iα（PKGIα）的Cys42，呈现此前未知的作用方式。在接近人类病理状态的多重打击HFpEF模型中，尿石素A通过Cys42依赖性激活PKGIα，改善舒张功能并减轻心脏重构；在人源工程化心脏组织中亦提升舒张和收缩动力学，提示Cys42是HFpEF潜在治疗靶点。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Heart failure with preserved ejection fraction (HFpEF) is a highly prevalent condition associated with substantial morbidity and mortality, yet effective therapeutic options remain limited. As oxidation of Cys42 in cyclic guanosine monophosphate (cGMP)-dependent protein kinase Iα (PKGIα) can enhance vessel and diastolic relaxation, processes impaired in HFpEF, we sought to target this mechanism using natural compounds with predicted thiol reactivity. Among these, urolithin A emerged as a compound with a previously unidentified and counterintuitive mode of action, directly modifying Cys42 in PKGIα. In a multihit HFpEF model that closely mimics the human condition, urolithin A improved diastolic function and attenuated cardiac remodeling through cysteine 42-dependent activation of PKGIα. These findings were further validated in human engineered heart tissue, where urolithin A enhanced both relaxation and contraction kinetics. These findings collectively highlight Cys42 in PKGIα as a promising therapeutic target for HFpEF and identify urolithin A as a previously unidentified activator of this protective mechanism.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aec8088&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aec8088&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aec8088&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aec8088&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aec8088&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aec8088&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aec8088&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aec8088&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aec8088&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 5</span><span class="badge b-relate">Relate</span><span class="score">3.88</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42616868/" target="_blank" rel="noopener">H3.3 chaperone Hira primes the effector program and function of regulatory T cells.</a></div>
+  <div class="title-cn">H3.3伴侣蛋白Hira预置调节性T细胞的效应程序与功能</div>
+  <div class="one-line">为解决效应性Treg分化表观遗传机制不清问题，作者用小鼠Treg特异性敲除Hira并解析H3.3沉积，发现Hira通过促进染色质开放及H3K36me3抑制H3K27me3来维持eTreg功能。</div>
+  
+  <div class="meta">Science advances · 2026-08-21</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Cao X, Lv M, Lv Z, Zheng S, Tan X, Ding J, Liang W, Li G, Zhou X, Zhu M</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1126/sciadv.aeg2679">10.1126/sciadv.aeg2679</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42616868/">https://pubmed.ncbi.nlm.nih.gov/42616868/</a></div><div class="d-block"><span class="lbl">推荐理由：</span>该文聚焦小鼠Treg细胞表观遗传调控与免疫功能，缺乏演化或跨物种比较视角，与脑演化和单细胞比较图谱方向关联很弱。</div><div class="d-block"><span class="lbl">中文全摘要：</span>Foxp3+调节性T细胞需分化为效应性Treg以维持免疫耐受，但其表观遗传机制不明。作者发现H3.3在组织Treg中高于脾Treg，其伴侣蛋白Hira是eTreg程序关键调控因子。小鼠Treg特异性缺失Hira会导致eTreg减少、抑制功能受损和多器官炎症。机制上，Hira依赖的H3.3沉积增强染色质可及性，促进H3K36me3并阻止H3K27me3在富含AP-1结合基序的效应基因位点累积；Batf过表达可部分挽救缺陷。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Foxp3+ regulatory T (Treg) cells need to differentiate into effector Treg (eTreg) cells to maintain immune tolerance and tissue homeostasis. While several transcription factors such as Batf and JunB have been reported to be essential for eTreg differentiation and function, the underlying epigenetic mechanism remains unclear. Here, we show that the histone variant H3.3 is enriched in tissue Tregs compared to splenic Tregs and its chaperone Hira is a critical regulator of Treg effector program. Treg specific-deletion of Hira resulted in reduced eTreg population, impaired suppressive function and multi-organ inflammation in mice. Mechanistically, Hira-dependent H3.3 deposition establishes a permissive epigenetic environment by enhancing chromatin accessibility, facilitating H3K36me3 and preventing H3K27me3 modifications on loci of genes enriched for AP-1 family binding motifs and associated with Treg effector function. Furthermore, overexpression of Batf in Hira-deficient Treg cells largely ameliorates their regulatory defects. Together, our findings reveal a previously unreported epigenetic mechanism critical for Treg effector differentiation and function.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg2679&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg2679&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg2679&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg2679&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg2679&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg2679&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg2679&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg2679&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg2679&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 6</span><span class="badge b-relate">Relate</span><span class="score">3.88</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42721272/" target="_blank" rel="noopener">Glycan recognition by a plant damage-sensing immune receptor.</a></div>
+  <div class="title-cn">植物损伤感知免疫受体的聚糖识别机制</div>
+  <div class="one-line">为解决植物细胞壁损伤相关DAMP如何被识别问题，作者用IGP1胞外多结构域蛋白结构解析及cellotriose结合分析，发现其通过LRR-麦芽凝集素域预构型和特异糖结合口袋直接感知cello-oligomers。</div>
+  
+  <div class="meta">Science (New York, N.Y.) · 2026-09-10</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Jiménez-Sandoval P, Kentish O, Broyart C, Lee HK, Culjak K, Osswald U, Aitouguinane M, Tettamanti E, Schmidli M, Zhang L, Maier LP, Roussin-Léveillée C, Berlanga DJ, Martin-Dacal M, Torres MA, Kumar V, Fernández-Calvo P, Jimenez-Gomez JM, Reymond P, Macho AP, Pfrengle F, Jordá L, Molina A, Santiago J</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1126/science.aec6740">10.1126/science.aec6740</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42721272/">https://pubmed.ncbi.nlm.nih.gov/42721272/</a></div><div class="d-block"><span class="lbl">推荐理由：</span>该文聚焦植物免疫受体对细胞壁损伤糖链的结构识别，既无神经系统主题，也缺乏演化或跨物种比较视角，对该研究者价值极低。</div><div class="d-block"><span class="lbl">中文全摘要：</span>病原体会降解植物细胞外基质，但细胞壁来源损伤相关分子模式如何被受体识别并触发免疫仍不清楚。作者解析了IGP1受体胞外多结构域在游离态及结合纤维素来源DAMP cellotriose时的结构，发现LRR-mellectin样结构域的组成性相互作用使其预先处于可识别配体状态，且LRR结构域含有高度特异的糖结合口袋，可区分细微聚糖结构差异。IGP1可直接感知cello-oligomers，将细胞壁降解与免疫警报连接起来。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Pathogens target and degrade the extracellular matrix surrounding plant cells. A central question is how cell wall-derived damage-associated molecular patterns (DAMPs) are recognized and integrated to trigger immune responses. We address this question by determining the structure of the extracellular multidomain of the IGP1 receptor in both apo form and bound to the cellulose-derived DAMP cellotriose. Structural analyses reveal that constitutive interactions of Leucine Rich Repeat (LRR)-malectin domains preconfigure IGP1 for ligand recognition and that the receptor features a highly specific sugar-binding pocket in the LRR domain capable of distinguishing fine variations in glycan structures. By directly sensing cello-oligomers, IGP1 operates as a cell wall surveillance receptor that links pathogen-induced wall degradation to immune alerting, equipping plants to mount rapid and robust defense responses.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/science.aec6740&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/science.aec6740&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/science.aec6740&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/science.aec6740&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/science.aec6740&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/science.aec6740&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/science.aec6740&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/science.aec6740&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/science.aec6740&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 7</span><span class="badge b-relate">Relate</span><span class="score">3.88</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42726863/" target="_blank" rel="noopener">Spatially programmed polymorphic crystallization via microenvironment design.</a></div>
+  <div class="title-cn">通过微环境设计实现空间可编程的多晶型结晶</div>
+  <div class="one-line">为解决有机晶体多晶型难以确定性控制问题，作者用微环境设计结合实时追踪结晶动力学，实现可编程多晶型形成及高密度光信息存储。</div>
+  
+  <div class="meta">Science advances · 2026-09-11</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Qin Z, Qiu Y, Zhang J, Wei X, Wen W, Li T, Su H, Gao H, Feng J, He Z, Wu Y</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1126/sciadv.aeg8728">10.1126/sciadv.aeg8728</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42726863/">https://pubmed.ncbi.nlm.nih.gov/42726863/</a></div><div class="d-block"><span class="lbl">推荐理由：</span>该论文属于有机半导体晶体与光信息存储的材料工程研究，不涉及演化、跨物种比较、神经系统或单细胞转录组学问题。</div><div class="d-block"><span class="lbl">中文全摘要：</span>有机半导体晶体因弱分子间作用常经历非经典结晶路径，产生性质不同但难以控制的多晶型。作者提出基于微环境设计的确定性调控方法，制备具有不同晶体结构和发射光谱的有机微晶阵列，并实时追踪分子成核、Ostwald熟化和多晶型形成过程。该策略可推广至多种分子，实现450–705 nm宽范围可调发射和各向异性偏振发射，并在单一基底上集成位置、波长、强度和偏振信息，构建信息密度达215 bits/cm2的光信息存储平台。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Organic semiconductor crystals with long-range order and designable properties are pivotal in optoelectronic devices. Organic crystals bonded by weak intermolecular interactions usually follow non-classical crystallization trajectories, yielding polymorphs with distinctive properties but extremely difficult to control. We present a method for deterministic control of polymorphs, yielding organic microcrystal arrays with distinctive crystal structures and emission spectra. To elucidate the mechanisms of molecular self-assembly, we track the real-time dynamics of molecular nucleation, Ostwald&#x27;s ripening, and polymorph formation. Based on this method, we extended our regulation strategy to multiple molecules, achieving programmable polymorphic formation with broadly tunable emission spectra (450-705 nm) and anisotropic polarized emission. On a single substrate, we integrated multidimensional polymorphic information including position, wavelength, intensity, and polarization, constructing a high-density optical information storage platform with an information density of 215 bits/cm2, thereby opening potential technological pathways for future optical information storage technologies.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg8728&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg8728&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg8728&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg8728&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg8728&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg8728&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg8728&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg8728&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg8728&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 8</span><span class="badge b-relate">Relate</span><span class="score">3.88</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42816615/" target="_blank" rel="noopener">Butterfly wing patterns in flight create powerful illusory motion cues.</a></div>
+  <div class="title-cn">飞行中蝴蝶翅膀图案产生强大的错觉运动线索</div>
+  <div class="one-line">为解决蝴蝶高对比度翅膀图案功能不明问题，作者结合高速自由飞行拍摄、系统发育控制分析和计算机模拟进化，发现蝴蝶翅膀图案与飞行动态协同产生视觉错觉以迷惑捕食者。</div>
+  
+  <div class="meta">Nature · 2026-09-30</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Hancock GRA, Briolat ES, Hughes AE, Kelley LA, Troscianko J</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1038/s41586-026-11062-w">10.1038/s41586-026-11062-w</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42816615/">https://pubmed.ncbi.nlm.nih.gov/42816615/</a></div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为纯行为生态学研究，虽提及系统发育分析但无任何跨物种细胞类型比较、神经系统演化或单细胞组学内容，与研究者核心方向完全不符。</div><div class="d-block"><span class="lbl">中文全摘要：</span>斑马和蛇的条纹被认为可干扰捕食者运动感知，但缺乏实证。蝴蝶展示极其多样且高对比度的翅膀图案，其功能长期存在理论争议。本研究提出蝴蝶翅膀图案与飞行动态协同产生视觉错觉以迷惑捕食者：高速摄影显示自由飞行起飞时产生误导性运动线索；系统发育控制分析表明这是广泛存在的进化策略；计算机模拟进化独立收敛于类蝴蝶高对比度图案；行为实验验证模型预测。结果揭示这可能是运动动物中最成功的视觉防御策略之一。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The dazzling stripes found on zebras and snakes have long been thought to interfere with predator motion perception1,2, but this hypothesis has received little empirical support so far3. Butterflies show enormously diverse and high-contrast wing patterns, the function of which has inspired intense theoretical debate and research4. Here we suggest that butterfly wing patterns work in tandem with flight dynamics to create visual illusions that confuse predators. We use multiple lines of enquiry with biologically inspired modelling to support this hypothesis: free-flight butterfly take-offs filmed at high speed demonstrate the creation of misleading motion cues; phylogenetically controlled analyses demonstrate that this is an evolutionarily widespread strategy; in silico evolution experiments independently converge on high-contrast butterfly-like wing patterns; and behavioural experiments validate model predictions. Our results show that butterfly wing patterns and flight dynamics create powerful illusory motion effects, potentially representing one of the most successful visual defence strategies in moving animals.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41586-026-11062-w&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41586-026-11062-w&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41586-026-11062-w&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41586-026-11062-w&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41586-026-11062-w&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41586-026-11062-w&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41586-026-11062-w&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41586-026-11062-w&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41586-026-11062-w&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 9</span><span class="badge b-relate">Relate</span><span class="score">3.88</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42816535/" target="_blank" rel="noopener">Programmable DNA protonuclei reveal environmental context on protein phase separation.</a></div>
+  <div class="title-cn">可编程DNA质子核揭示环境背景对蛋白质相分离的影响</div>
+  <div class="one-line">为解决体外实验难以模拟细胞内蛋白质相分离环境的问题，作者利用DNA构建可编程质子核（PN）模拟细胞核环境，发现FUS蛋白相分离行为受核酸序列、空间限域及粘弹性显著调控，且体外亲和力实验无法预测其在多价限域环境中的行为。</div>
+  
+  <div class="meta">Nature communications · 2026-09-30</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Fritzen J, Samanta A, Kuhr NS, Preuß A, Sternburg EL, Stelzl LS, Michels JJ, Dormann D, Walther A</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1038/s41467-026-78144-1">10.1038/s41467-026-78144-1</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42816535/">https://pubmed.ncbi.nlm.nih.gov/42816535/</a></div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为生物物理学/合成生物学方向的分子机制研究，无演化、跨物种比较视角，也无神经发育或细胞类型相关内容。</div><div class="d-block"><span class="lbl">中文全摘要：</span>蛋白质相分离的细胞内环境研究面临挑战，体外实验难以捕捉拥挤、多模态互作及细胞质/核动态特性等环境背景的影响。作者开发基于DNA的可编程质子核（PN），以神经退行性疾病相关蛋白FUS为模型，揭示其分配与凝聚对核酸序列、空间限域及PN核心粘弹性的高度敏感性。传统试管亲和力实验无法预测该多价限域环境中的蛋白行为；通过调控DNA交联可调制凝聚体动力学并抑制FUS液-固相变。该PN平台为可控条件下解析核凝聚体提供了新工具。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Understanding protein phase separation in cellular environments remains a major challenge, as ex vivo assays often fail to capture the influence of environmental context - such as crowding, multimodal interactions, and the dynamic properties of the cytosol or nucleus. Here, we introduce programmable DNA-based protonuclei (PN) as nucleus-inspired compartments to probe phase separation of the neurodegeneration-linked protein FUS. We show that FUS partitioning and condensate formation are highly sensitive to nucleic acid sequence, spatial confinement, and viscoelastic properties of the PN core. Notably, classical test-tube affinity assays fail to predict protein behavior within the crowded and multivalent PN environment. By tuning DNA crosslinking, we modulate condensate dynamics and suppress liquid-to-solid transitions of FUS - a hallmark of disease. These findings demonstrate that multivalent, confined environments fundamentally reshape protein-nucleic acid interactions and phase behavior. The PN platform complements test-tube assays and complex cellular settings and enables to dissect nuclear condensates under controllable conditions.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-78144-1&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-78144-1&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-78144-1&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-78144-1&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-78144-1&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-78144-1&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-78144-1&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-78144-1&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-78144-1&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 10</span><span class="badge b-relate">Relate</span><span class="score">3.87</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42585317/" target="_blank" rel="noopener">Antenna photosystem I remodeling in the iron stress-induced complex from Anabaena sp. PCC 7120.</a></div>
+  <div class="title-cn">鱼腥藻属 Anabaena sp. PCC 7120 中铁胁迫诱导复合体的天线光系统I重塑</div>
+  <div class="one-line">为解决Anabaena sp. PCC 7120中PSI-IsiA亚基未完全解析问题，作者用2.2埃单颗粒冷冻电镜结合时间分辨荧光光谱，发现全部IsiA/PSI亚基及特异PsaK并揭示紧密能量耦联。</div>
+  
+  <div class="meta">Science advances · 2026-08-14</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Maqdisi R, Niedzwiedzki DM, Gorski C, Biswas S, Pakrasi HB, Mazor Y</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1126/sciadv.aeg3567">10.1126/sciadv.aeg3567</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42585317/">https://pubmed.ncbi.nlm.nih.gov/42585317/</a></div><div class="d-block"><span class="lbl">推荐理由：</span>该文聚焦蓝细菌光系统I在铁胁迫下的结构重塑，既不涉及神经系统，也缺乏演化或跨物种比较视角，对该研究者价值极低。</div><div class="d-block"><span class="lbl">中文全摘要：</span>针对先前Anabaena sp. PCC 7120的PSI-IsiA超复合体结构中部分IsiA和PSI亚基未被鉴定的问题，作者采用2.2埃分辨率单颗粒冷冻电镜并结合时间分辨荧光光谱，对该复合体进行结构与光谱学表征。结果解析出全部IsiA和PSI亚基，发现7120复合体具有额外IsiA以及PSI-IsiA特异的PsaK亚基，并显示IsiA与PSI存在紧密能量耦联，可能有助于降低天线荧光产率并提升能量传递效率，拓展了对应激条件下PSI重塑的认识。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The structure and oligomeric states of the photosystem I-iron stress-induced protein A (PSI-IsiA) supercomplex from several species have been investigated using cryo-electron microscopy (cryo-EM) and atomic force microscopy. The cryo-EM structure of the PSI-IsiA complex from cyanobacterium Anabaena sp. PCC 7120 (7120) has been published previously. However, not all IsiA and PSI subunits were identified. In this work, we have structurally and spectroscopically characterized the PSI-IsiA supercomplex from 7120 using single-particle cryo-EM at a resolution of 2.2 angstroms. The data resolved all individual IsiA and PSI subunits, highlighting features that distinguish the 7120 PSI-IsiA from other complexes, including additional IsiA and a unique PsaK subunit specific for PSI-IsiA. Time-resolved fluorescence spectroscopy showed tight energetic coupling of IsiA to PSI, which may play a role in lowering antenna fluorescence yield and increasing the efficiency of energy transfer. This work extends the scope of PSI cellular remodeling in response to different stress conditions.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg3567&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg3567&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg3567&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg3567&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg3567&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg3567&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg3567&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg3567&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg3567&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 11</span><span class="badge b-relate">Relate</span><span class="score">3.87</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42424438/" target="_blank" rel="noopener">Bacteria sense virus-induced genome degradation via methylated mononucleotides.</a></div>
+  <div class="title-cn">细菌通过甲基化单核苷酸感知病毒诱导的基因组降解</div>
+  <div class="one-line">为解决细菌如何感知噬菌体介导宿主基因组降解问题，作者鉴定防御系统Metis并以m6dAMP为创新性感应信号，发现其可触发NAD+耗竭或膜毒性以终止感染。</div>
+  
+  <div class="meta">Science (New York, N.Y.) · 2026-08-20</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Osterman I, Hurieva B, Moses S, Falkovich AH, Itkin M, Malitsky S, Yardeni EH, Yirmiya E, Sorek R</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1126/science.aed6782">10.1126/science.aed6782</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42424438/">https://pubmed.ncbi.nlm.nih.gov/42424438/</a></div><div class="d-block"><span class="lbl">推荐理由：</span>论文聚焦细菌抗噬菌体防御机制，既不涉及脑/神经演化，也缺乏跨物种比较或演化分析视角，对该研究者仅具极弱的广义进化生物学参考价值。</div><div class="d-block"><span class="lbl">中文全摘要：</span>噬菌体常将细菌宿主基因组降解为单个核苷酸，但细菌如何感知这一过程此前不清楚。作者描述了细菌防御系统Metis，可直接感知修饰单核苷酸N6-甲基-dAMP（m6dAMP），其积累指示宿主DNA已被降解。I型Metis激活NAD+二磷酸酶导致NAD+耗竭，II型Metis则通过跨膜蛋白触发毒性；该防御依赖内源DNA甲基化酶，噬菌体可通过失活宿主基因组降解相关突变逃逸。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Phages often degrade the genome of their bacterial host to individual nucleotides. In this work, we describe Metis, a bacterial defense system that directly senses phage-mediated host genome degradation. Metis aborts phage infection once it detects the modified mononucleotide N6-methyl-deoxyadenosine monophosphate (m6dAMP). As methylation of deoxyadenosines usually occurs on the DNA polymer, accumulation of m6dAMP signals that the host genome has been degraded. In type I Metis, sensing of m6dAMP activates a nicotinamide adenine dinucleotide (NAD+) diphosphatase, leading to NAD+ depletion and cessation of the infection process, whereas the effector in type II Metis is a membrane-spanning protein whose toxicity is triggered in response to the modified mononucleotide. We further show that Metis defense depends on endogenous DNA methylases and that phages can escape Metis through mutations that inactivate host genome degradation.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/science.aed6782&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/science.aed6782&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/science.aed6782&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/science.aed6782&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/science.aed6782&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/science.aed6782&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/science.aed6782&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/science.aed6782&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/science.aed6782&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 12</span><span class="badge b-relate">Relate</span><span class="score">3.87</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42685200/" target="_blank" rel="noopener">Aortic disease-linked mutations reveal unexpected convergent allosteric mechanisms of protein kinase G misregulation.</a></div>
+  <div class="title-cn">与主动脉疾病相关的突变揭示了蛋白激酶G失调中出人意料的趋同变构机制</div>
+  <div class="one-line">为解决TAAD相关PKG I远端突变如何致过度激活问题，作者用NMR、分子动力学及激酶/结合实验，发现Val234变体经两种互补变构机制共同导致异常PKG信号。</div>
+  
+  <div class="meta">Science advances · 2026-09-04</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Martinez Pomier K, Jahn L, VanSchouwen B, Mohamed H, Akimoto M, Jung SW, Bertinetti D, Mehringer J, Della Libera L, Cuello F, Herberg FW, Melacini G</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1126/sciadv.aeg1640">10.1126/sciadv.aeg1640</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42685200/">https://pubmed.ncbi.nlm.nih.gov/42685200/</a></div><div class="d-block"><span class="lbl">推荐理由：</span>该文聚焦TAAD相关PKG I变构失调的疾病机制，既无演化或跨物种比较视角，也与脑/神经系统演化及单细胞图谱研究基本无关。</div><div class="d-block"><span class="lbl">中文全摘要：</span>胸主动脉瘤和夹层（TAAD）与cGMP依赖性蛋白激酶I（PKG I）获得性功能突变有关，但远离活性位点的Val234为何致病并不清楚。作者结合NMR、分子动力学模拟以及激酶和结合实验，证明Val234是PKG自抑制的关键变构枢纽。TAAD相关Val234变体通过两种互补机制破坏调控：一是偏向活化构象、提高对cGMP敏感性；二是降低调控结构域折叠稳定性、削弱抑制接触。两者均在基础和中等cGMP水平下造成PKG信号过强，而最大活性不变。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Thoracic aortic aneurysms and dissections (TAAD) are life-threatening conditions linked to gain-of-function mutations in cGMP-dependent protein kinase I (PKG I), a central regulator of vascular smooth muscle signaling. Among these, substitutions at Val234 have been associated with kinase overactivation and early-onset disease, despite this residue being distal from the active site and cGMP binding regions. Using NMR, molecular dynamics simulations, and complementary kinase and binding assays, we show that Val234 acts as a crucial allosteric hub of PKG autoinhibition. TAAD-associated variants at Val234 disrupt PKG regulation through two distinct yet complementary allosteric mechanisms: by biasing the kinase toward active conformations that increase sensitivity to cGMP and by decreasing the folding stability of the regulatory domain, thereby weakening inhibitory contacts independently of cGMP control. Despite these differences, both mechanisms result in excessive PKG signaling at basal and intermediate cGMP levels, while maximal activity remains unaltered. Together, these findings explain how distal mutations can unpredictably rewire kinase allostery and drive pathogenic vascular signaling.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg1640&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg1640&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg1640&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg1640&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg1640&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg1640&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg1640&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg1640&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg1640&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 13</span><span class="badge b-relate">Relate</span><span class="score">3.87</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42696585/" target="_blank" rel="noopener">Elastic quantum coupling between free electrons and photons.</a></div>
+  <div class="title-cn">自由电子与光子之间的弹性量子耦合</div>
+  <div class="one-line">为解决自由电子与光子弹性耦合中的反作用问题，作者建立量子光学框架并提出“相位回踢”表述，发现可将其量化为自由电子折射率或色散哈密顿量。</div>
+  
+  <div class="meta">Science advances · 2026-09-04</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Zheng D, Kfir O</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1126/sciadv.aed3278">10.1126/sciadv.aed3278</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42696585/">https://pubmed.ncbi.nlm.nih.gov/42696585/</a></div><div class="d-block"><span class="lbl">推荐理由：</span>论文属于量子光学与电子显微成像方法研究，既不涉及演化或跨物种比较，也与脑/神经系统单细胞进化研究方向无直接关联。</div><div class="d-block"><span class="lbl">中文全摘要：</span>为揭示自由电子穿过强激光场时与光子弹性耦合中的隐藏反作用，作者建立了一个量子光学理论框架，提出电子对光学模态诱导“相位回踢”的描述，并将其量化为自由电子的折射率或表述为色散哈密顿量。该研究说明弹性散射可用于无损计数自由电子、构建电子数态，并为亚散粒噪声的埃尺度传感与成像提供理论基础。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The quantum coupling between free electrons and photons enables the application of quantum optics techniques in electron microscopy. For example, the phase of the electron wave function can be manipulated by passing the electron through an intense laser field. We develop here a quantum-optical framework for elastic coupling, which reveals the hidden back action: the phase shift that a passing electron induces on the photonic mode. The so-called &quot;phase kickback&quot; can be quantified as a refractive index of a free electron or be formulated as a dispersive Hamiltonian. This elastic scattering paves the way toward electron number states by counting free electrons nondestructively, and thus, allowing for subshot-noise sensing and imaging at the angstrom-scale.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aed3278&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aed3278&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aed3278&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aed3278&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aed3278&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aed3278&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aed3278&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aed3278&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aed3278&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 14</span><span class="badge b-relate">Relate</span><span class="score">3.87</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42696577/" target="_blank" rel="noopener">Discovery of CDK8/19 inhibitors as lead compounds for IL-6-dependent lymphoma enabled by the formal synthesis of cortistatin A.</a></div>
+  <div class="title-cn">通过可的松他汀A的形式合成发现用于IL-6依赖性淋巴瘤的CDK8/19抑制剂先导化合物</div>
+  <div class="one-line">为解决IL-6依赖性淋巴瘤治疗靶点问题，作者用可的松他汀A形式合成及转录组/机制分析，发现CA411抑制IL-6-JAK2-STAT3环路并抑瘤延寿。</div>
+  
+  <div class="meta">Science advances · 2026-09-04</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Wang W, Zhang N, Chen B, Chen Z, Zeng G, Luo T</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1126/sciadv.aeg8852">10.1126/sciadv.aeg8852</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42696577/">https://pubmed.ncbi.nlm.nih.gov/42696577/</a></div><div class="d-block"><span class="lbl">推荐理由：</span>该文聚焦CDK8/19抑制剂治疗IL-6依赖性淋巴瘤的化学生物学与疾病机制，缺乏演化、跨物种比较或神经系统起源相关视角。</div><div class="d-block"><span class="lbl">中文全摘要：</span>为开发IL-6依赖性淋巴瘤的新型治疗线索，作者通过晚期SmI2介导的oxa-bridge translocation策略完成海洋来源生物碱cortistatin A的形式合成，并获得简化类似物CA411。该化合物在38种细胞系中对DLBCL细胞OCI-Ly3表现出选择性抑制。时间序列转录组与机制研究表明，其可破坏自分泌IL-6-JAK2-STAT3信号环路，降低IL-6分泌、STAT3磷酸化及抗凋亡基因表达，并在小鼠模型中抑瘤、抗血管生成并延长生存。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>A formal synthesis of cortistatin A, a marine-derived steroidal alkaloid with potent anti-angiogenic and antileukemic activities, was achieved via a unique synthetic strategy that leveraged a late-stage SmI2-mediated oxa-bridge translocation. The de novo-synthesized simplified analog CA411 was evaluated across 38 cell lines, revealing potent and selective antiproliferative activity against a diffuse large B cell lymphoma (DLBCL) line OCI-Ly3. Time-course transcriptomics and mechanistic studies demonstrated that it disrupts an autocrine IL-6-JAK2-STAT3 signaling loop, reducing IL-6 secretion, STAT3 phosphorylation, and downstream anti-apoptotic genes, thereby inducing apoptosis. Not only this selectivity extends to other CDK8/19 inhibitors and IL-6-dependent models, but CA411 also suppressed OCI-Ly3 xenograft growth, diminished IL-6 expression, induced anti-angiogenic effects with vascular normalization, and prolonged survival in mouse models. These findings position CDK8/19 inhibitors like cortistatins as leads for IL-6-dependent lymphomas, highlighting a targetable vulnerability in cytokine-driven malignancies and bridging synthetic innovation with therapeutic discovery.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg8852&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg8852&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg8852&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg8852&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg8852&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg8852&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg8852&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg8852&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg8852&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 15</span><span class="badge b-relate">Relate</span><span class="score">3.87</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42696573/" target="_blank" rel="noopener">Reconstitution of multistep recruitment of ULK1 to membranes in autophagy.</a></div>
+  <div class="title-cn">自噬中ULK1向膜多步募集过程的重构</div>
+  <div class="one-line">为解决ULK1复合物如何被PI3P膜募集问题，作者用生化重构、分子动力学模拟和细胞实验，发现WIPI2/3、ATG13:ATG101与PVP基序协同将ULK1激酶结构域定位到膜附近。</div>
+  
+  <div class="meta">Science advances · 2026-09-04</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Duan Y, Lu Y, Paul S, Betz J, Wilhelm LP, Cook ASI, Ren X, Adriaenssens E, Martens S, Ganley IG, Hummer G, Hurley JH</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1126/sciadv.aeg3201">10.1126/sciadv.aeg3201</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42696573/">https://pubmed.ncbi.nlm.nih.gov/42696573/</a></div><div class="d-block"><span class="lbl">推荐理由：</span>本文聚焦人类自噬起始复合物ULK1的膜募集分子机制，不涉及演化、跨物种比较或神经系统/单细胞研究，对该研究者仅具非常有限的背景参考价值。</div><div class="d-block"><span class="lbl">中文全摘要：</span>为解释缺乏PI3P结合结构域的ULK1复合物如何被募集到膜上，作者研究人ULK1、FIP200、ATG13:ATG101与WIPI2/3的相互作用。结果显示ATG13:ATG101可与PI3P结合蛋白WIPI2和WIPI3形成复合体，并通过WF finger插入膜；分子动力学表明二者协同稳定膜结合。ULK1无序区近激酶结构域的PVP基序对接HORMA二聚体，使激酶结构域靠近膜面，促进ATG16L1磷酸化、自噬和线粒体自噬。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The human Unc51-like kinase 1 (ULK1) autophagy-initiating complex consists of ULK1, FIP200, and the Hop/Rev7/Mad2 (HORMA) domain heterodimer ATG13:ATG101. Phosphatidylinositol 3-phosphate (PI3P) is essential to recruit ULK1 complex (ULK1C) to membranes for ULK1, but ULK1C subunits do not contain PI3P-binding domains. Here, we show that the ATG13:ATG101 dimer forms a complex with the PI3P-binding protein WD40 interacting with phosphoinositide protein 3 (WIPI3), as well as WIPI2. Bound to WIPI2 and WIPI3, ATG13:ATG101 inserts its Trp-Phe (WF) finger into the membrane. Molecular dynamics simulations show that WIPIs and the WF finger cooperatively stabilize the complex on membranes. Biochemical reconstitution and cell-based assays show that WIPI3:ATG13 engagement promotes ATG16L1 phosphorylation, autophagy, and mitophagy. A kinase domain (KD)-proximal Pro-Val-Pro (PVP) motif in the ULK1 intrinsically disordered region docks onto the ATG13:ATG101 HORMA dimer brings the ULK1 KD close to the membrane. The PVP motif is essential for in vitro ULK1 phosphorylation of ATG16L1 and important for autophagy and mitophagy. These data establish a stepwise pathway for recruitment of the ULK1 KD to the vicinity of the membrane surface.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg3201&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg3201&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg3201&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg3201&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg3201&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg3201&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg3201&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg3201&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg3201&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<h2 class="trend-title">今日推荐文献价值总结</h2>
+<p class="trend-layer">趋势分析层 · 基于今日 Must Read/Important 论文 AI 生成（无则取评分 Top 5）</p>
+<div class="trend-overview">今日推荐文献分别聚焦哺乳动物大脑皮层下板的多功能角色重塑与家蚕胚胎发育的时空图谱构建。前者尤为引人注目：通过整合多模态技术，揭示了曾被视为&quot;瞬时结构&quot;的皮层下板在成年后仍持续参与觉醒、注意与脑状态调节，并可能支撑人类更高认知能力的演化。</div>
+<div class="trend-block"><div class="trend-block-title">聚焦方向</div><div class="trend-dir"><span class="trend-dir-no">一是</span>瞬时发育结构的持久功能：皮层下板从发育支架转变为成年期多功能调控中枢，在神经精神疾病中具潜在病因意义</div>
+<div class="trend-dir"><span class="trend-dir-no">二是</span>昆虫胚胎器官发生的时空解析：家蚕中肠谱系的细胞异质性与分化轨迹得到系统表征，为鳞翅目模式生物提供分子标记资源</div>
+<div class="trend-dir"><span class="trend-dir-no">三是</span>单细胞与空间组学驱动的图谱构建：两篇工作均以高分辨率组学技术为核心，推动从组织器官到系统层面的发育生物学研究</div></div>
+<div class="trend-block"><div class="trend-block-title">共同趋势</div><div class="trend-text">两篇论文共同体现了单细胞及空间转录组技术向非模式生物和传统发育研究领域的深度渗透。研究者不再满足于静态的细胞类型鉴定，而是追求细胞命运、空间位置与发育时间的多维整合，通过构建时空图谱揭示生物学过程的动态规律。这一方法学走向正推动发育神经科学与比较胚胎学从描述性研究向机制性、预测性研究转型。</div></div>
+<div class="trend-block"><div class="trend-block-title">对研究者的价值</div><div class="trend-text">对研究者而言，这批文献提供了可借鉴的技术路线与分析框架：在模式生物研究中，可借鉴皮层下板研究中的跨物种比较与功能转化思路，重新审视其他&quot;过渡性&quot;发育结构的潜在功能；在农业昆虫研究中，可直接利用家蚕胚胎图谱的分子标记资源开展基因功能验证。更广泛的启示在于，发育生物学研究需重视空间维度与时间维度的耦合分析，并关注细胞异质性背后的功能分化与演化意义。</div></div>
+
+<h2 class="submit-title">告诉我你想看什么</h2>
+<p class="submit-layer">提交后次日检索即生效 · 数据保存在本机（127.0.0.1:8710），经 GitHub 同步进入每日流水线</p>
+
+<div class="submit-card">
+  <h3>新增关键词</h3>
+  <p>有想看但没收到的方向？直接填写提交，次日检索即生效。<br>如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）</p>
+  <textarea id="kw-input" rows="2" placeholder="CRISPR 递送, 单细胞测序"></textarea>
+  <button class="submit-btn" id="kw-submit">提交关键词</button><span class="submit-status" id="kw-status"></span>
+</div>
+
+<div class="submit-card">
+  <h3>用文献优化关键词</h3>
+  <p>粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效。</p>
+  <textarea id="papers-input" rows="4" placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+  <button class="submit-btn" id="papers-submit">提交文献</button><span class="submit-status" id="papers-status"></span>
+</div>
+
+<p class="footer">Research Radar · 按日期归档：<a href="../index.html">全部日报列表</a><br>
+反馈数据写入仓库（云端 Worker 优先，本机 127.0.0.1:8710 回退），用于持续优化推荐与关键词权重</p>
+</div>
+
+<script>
+// 优先走 Cloudflare Worker（云端直写仓库），部署前占位符未替换时自动跳过；
+// Worker 不通时回退本机 feedback/server.py（127.0.0.1:8710）。
+var WORKER_URL = 'https://WORKER_URL_PLACEHOLDER.workers.dev';
+var WORKER_KEY = 'APP_KEY_PLACEHOLDER';
+var SERVERS = [];
+if (WORKER_URL.indexOf('PLACEHOLDER') === -1 && WORKER_KEY.indexOf('PLACEHOLDER') === -1) {
+  SERVERS.push({ base: WORKER_URL, key: WORKER_KEY });
+}
+SERVERS.push({ base: 'http://127.0.0.1:8710', key: null });
+var FAIL_HINT = '记录失败：云端与本机反馈服务均不可达（feedback/server.py）';
+
+// pathAndQuery 形如 '/feedback?paper_id=x&rating=good'；依次尝试各服务器，
+// 第一个成功的即返回，全部失败抛错。
+async function send(pathAndQuery) {
+  var lastErr = null;
+  for (var i = 0; i < SERVERS.length; i++) {
+    var s = SERVERS[i];
+    var url = s.base + pathAndQuery + (s.key ? '&k=' + encodeURIComponent(s.key) : '');
+    try {
+      var resp = await fetch(url, { method: 'GET' });
+      if (resp.ok || resp.status === 204) { return resp; }
+      lastErr = new Error('HTTP ' + resp.status);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw (lastErr || new Error('no server'));
+}
+
+// data-url 属性里存的是完整本机 URL，拆出 path+query 以适配多服务器。
+function pathOf(fullUrl) {
+  try {
+    var u = new URL(fullUrl);
+    return u.pathname + u.search;
+  } catch (e) {
+    return fullUrl;
+  }
+}
+
+document.querySelectorAll('.fb-btn').forEach(function (btn) {
+  btn.addEventListener('click', async function () {
+    var row = btn.closest('.fb-row');
+    var status = row.querySelector('.fb-status');
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(btn.dataset.url));
+      row.querySelectorAll('.fb-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录 ✓';
+      status.className = 'fb-status ok';
+      if (btn.dataset.url.indexOf('rating=bad') !== -1) {
+        var card = btn.closest('.card');
+        var rr = card ? card.querySelector('.reason-row') : null;
+        if (rr) { rr.style.display = 'flex'; }
+      }
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+});
+
+function wireReasonBtn(btn) {
+  btn.addEventListener('click', async function () {
+    var rr = btn.closest('.reason-row');
+    var status = rr.querySelector('.reason-status');
+    var url = btn.dataset.url;
+    if (btn.classList.contains('reason-custom')) {
+      var input = rr.querySelector('.reason-input');
+      var text = (input.value || '').trim();
+      if (!text) { status.textContent = '请先填写原因'; status.className = 'fb-status fail'; return; }
+      url = btn.dataset.base + encodeURIComponent(text);
+    }
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(url));
+      rr.querySelectorAll('.reason-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录原因 ✓';
+      status.className = 'fb-status ok';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+}
+document.querySelectorAll('.reason-btn').forEach(wireReasonBtn);
+
+function wireSubmit(btnId, inputId, statusId, path) {
+  var btn = document.getElementById(btnId);
+  if (!btn) { return; }
+  btn.addEventListener('click', async function () {
+    var input = document.getElementById(inputId);
+    var status = document.getElementById(statusId);
+    var text = (input.value || '').trim();
+    if (!text) { status.textContent = '请先填写内容'; status.className = 'submit-status fail'; return; }
+    status.textContent = '提交中…';
+    status.className = 'submit-status pending';
+    try {
+      await send(path + encodeURIComponent(text));
+      status.textContent = '已提交 ✓ 次日检索生效';
+      status.className = 'submit-status ok';
+      input.value = '';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'submit-status fail';
+    }
+  });
+}
+wireSubmit('kw-submit', 'kw-input', 'kw-status', '/keywords?text=');
+wireSubmit('papers-submit', 'papers-input', 'papers-status', '/keyword_papers?ids=');
+</script>
+</body>
+</html>
