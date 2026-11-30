@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Literature Intelligence Report · 2026-11-30</title>
+<style>
+  body { font-family: -apple-system, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+         background: #f2f4f8; color: #222; margin: 0; padding: 28px 16px 64px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .subtitle { color: #66788c; font-size: 13px; margin: 0 0 18px; line-height: 1.7; }
+  .overview { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+              border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.7;
+              margin-bottom: 22px; }
+  /* 分区标题（图谱/研究/计算）与图谱质量小字；section-empty 为空分区占位提示 */
+  .section-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px;
+                   padding-bottom: 6px; border-bottom: 1px solid #e3eaf3; }
+  .section-empty { font-size: 13px; color: #98a4b0; margin: 6px 0 16px; }
+  .atlas-info { font-size: 12px; color: #8a97a5; margin: 4px 0; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #e0e5ec; border-radius: 10px;
+          padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(20,40,80,.05); }
+  .card.c-must { border-left: 5px solid #c0392b; }
+  .card.c-important { border-left: 5px solid #e67e22; }
+  .card.c-relate { border-left: 5px solid #8a97a5; }
+  .card-head { font-size: 12px; color: #8a97a5; margin-bottom: 8px; }
+  .rank { font-weight: bold; color: #333; margin-right: 10px; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 10px;
+           color: #fff; font-weight: bold; vertical-align: middle; }
+  .badge.b-must { background: #c0392b; }
+  .badge.b-important { background: #e67e22; }
+  .badge.b-relate { background: #8a97a5; }
+  .score { color: #0b5cad; font-weight: bold; margin-left: 10px; }
+  .title-en { font-size: 16px; font-weight: bold; line-height: 1.5; margin: 6px 0; }
+  .title-en a { color: #112233; text-decoration: none; }
+  .title-en a:hover { color: #0b5cad; text-decoration: underline; }
+  .title-cn { font-size: 14px; color: #555; line-height: 1.6; margin: 2px 0 8px; }
+  .one-line { font-size: 14px; color: #333; line-height: 1.7; margin: 6px 0; }
+  .meta { color: #66788c; font-size: 12px; margin: 4px 0; line-height: 1.7; }
+  .meta a { color: #0b5cad; text-decoration: none; }
+  .keywords { color: #7a6f9b; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #e0e5ec; padding-top: 10px; }
+  details.card-details summary { cursor: pointer; font-size: 13px; color: #0b5cad;
+                                 user-select: none; }
+  .d-block { font-size: 14px; color: #333; line-height: 1.8; margin: 10px 0; }
+  .d-block .lbl { color: #0b5cad; font-weight: bold; }
+  .en-abstract { font-size: 13px; color: #666; line-height: 1.7; margin: 10px 0 4px;
+                 padding: 8px 12px; border-left: 4px solid #ccd6e2;
+                 background: #f7f9fc; border-radius: 0 6px 6px 0; }
+  .fb-row { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e0e5ec;
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fb-btn { font-size: 12px; padding: 5px 14px; border: 1px solid #0b5cad;
+            border-radius: 14px; color: #0b5cad; background: #fff; cursor: pointer; }
+  .fb-btn:hover { background: #eef4fb; }
+  .fb-btn.selected { background: #0b5cad; color: #fff; }
+  .reason-row { margin-top: 8px; display: none; flex-wrap: wrap; gap: 6px; align-items: center;
+                font-size: 12px; color: #66788c; }
+  .reason-btn { font-size: 12px; padding: 3px 10px; border: 1px solid #c9a0a0;
+                border-radius: 12px; color: #a05252; background: #fff; cursor: pointer; }
+  .reason-btn:hover { background: #faf0f0; }
+  .reason-btn.selected { background: #a05252; color: #fff; border-color: #a05252; }
+  .reason-input { font-size: 12px; padding: 3px 8px; border: 1px solid #d5dce4;
+                  border-radius: 6px; width: 130px; }
+  .fb-status { font-size: 12px; margin-left: 4px; }
+  .fb-status.ok { color: #1a7f37; }
+  .fb-status.fail { color: #c0392b; }
+  .fb-status.pending { color: #8a97a5; }
+  .trend-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px; }
+  .trend-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .trend-overview { font-size: 14px; line-height: 1.7; background: #fff;
+                    border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+                    border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 14px; }
+  .trend-block { background: #fff; border: 1px solid #e4e9ef; border-radius: 8px;
+                 padding: 12px 16px; margin: 12px 0; font-size: 14px; line-height: 1.7; }
+  .trend-block-title { font-size: 14px; font-weight: bold; color: #0b5cad; margin: 0 0 8px; }
+  .trend-dir { margin: 6px 0; }
+  .trend-dir-no { display: inline-block; font-weight: bold; color: #0b5cad; margin-right: 8px; }
+  .trend-text { margin: 0; }
+  .submit-title { font-size: 18px; color: #0b5cad; margin: 34px 0 4px; }
+  .submit-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .submit-card { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #1a7f37;
+                 border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+  .submit-card h3 { font-size: 15px; margin: 0 0 6px; color: #222; }
+  .submit-card p { font-size: 13px; color: #66788c; margin: 0 0 10px; line-height: 1.6; }
+  .submit-card textarea { width: 100%; box-sizing: border-box; font-size: 13px;
+                          padding: 8px 10px; border: 1px solid #d5dce4; border-radius: 6px;
+                          resize: vertical; font-family: inherit; }
+  .submit-btn { margin-top: 8px; font-size: 13px; padding: 6px 18px; border: none;
+                border-radius: 14px; color: #fff; background: #1a7f37; cursor: pointer; }
+  .submit-btn:hover { background: #15692e; }
+  .submit-status { font-size: 12px; margin-left: 10px; }
+  .submit-status.ok { color: #1a7f37; }
+  .submit-status.fail { color: #c0392b; }
+  .submit-status.pending { color: #8a97a5; }
+  .footer { text-align: center; color: #9aa5b1; font-size: 12px; margin-top: 40px;
+            line-height: 1.8; }
+  .footer a { color: #0b5cad; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Daily Literature Intelligence Report · 2026-11-30</h1>
+<p class="subtitle">论文详情卡片 · 每卡可展开详情，卡底一键反馈（点击即记录，不跳转页面）· 文末为今日推荐文献价值总结与关键词提交</p>
+
+<div class="overview">今日推送 15 篇（Must Read 0 · Important 3 · Relate 12）· 命中关键词 10 个</div>
+
+<h2 class="section-title">新物种单细胞图谱</h2>
+<p class="section-empty">今日暂无新物种单细胞图谱发布。</p>
+<h2 class="section-title">单细胞与空间生物学</h2>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 1</span><span class="badge b-important">Important</span><span class="score">5.0</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42275813/" target="_blank" rel="noopener">Reconfiguring brain networks via lightweight dynamic connectivity framework: An EEG-based stress validation.</a></div>
+  <div class="title-cn">通过轻量级动态连接框架重构脑网络：一项基于EEG的压力验证研究</div>
+  <div class="one-line">为解决EEG应激识别中静态连接不足问题，作者用轻量级动态TV-DTF框架结合多种ML模型，发现alpha-TV-DTF在压力分类中判别力最强。</div>
+  
+  <div class="meta">Computers in biology and medicine · 2026-08-15</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Acharya S, Khosravi A, Creighton D, Alizadehsani R, Acharya UR</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1016/j.compbiomed.2026.111801">10.1016/j.compbiomed.2026.111801</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42275813/">https://pubmed.ncbi.nlm.nih.gov/42275813/</a></div><div class="d-block keywords">命中关键词：brain, machine learning</div><div class="d-block"><span class="lbl">推荐理由：</span>该文为EEG应激分类与动态脑连接工程方法研究，不涉及演化、跨物种比较或单细胞细胞类型同源性问题。</div><div class="d-block"><span class="lbl">中文全摘要：</span>为改进压力研究中EEG特征对时变有向信息流刻画不足的问题，作者提出轻量级动态脑连接框架，利用TV-DTF估计不同频段EEG通道间的动态有效连接，并在32通道SAM 40数据集的心算任务试次上进行验证。结果显示，alpha-TV-DTF判别力最强，SVM在3分类中准确率达89.73%，XGBoost在2分类中达93.69%；其表现优于绝对功率和基于相位锁定的静态功能连接特征，且特征重要性提示额顶叶与额枕叶信息流在压力调控中更突出。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>In recent years, Electroencephalographic (EEG) analysis has gained prominence in stress research when combined with AI and Machine Learning (ML) models for validation. In this study, a lightweight dynamic brain connectivity framework for estimating Time-Varying Directed Transfer Function (TV-DTF) is proposed to capture dynamic effective connectivity in EEG signals. TV-DTF estimates the directional information flow between EEG channels across distinct frequency bands, thereby capturing temporal and directed influences that are often overlooked by static functional connectivity measures. EEG recordings from the 32-channel SAM 40 dataset were employed, focusing on mental arithmetic task trials. The discriminative capability of the dynamic EEG-based TV-DTF features was validated through ML -based experiments utilizing Support Vector Machine (SVM), Random Forest (RF), Gradient Boosting (GB), Adaptive Boosting (AdaBoost), and Extreme Gradient Boosting (XGBoost). Experimental results show that alpha-TV-DTF provides the strongest discriminative power, with SVM achieving 89.73% accuracy in 3-class classification and with XGBoost achieving 93.69% accuracy in 2-class classification. Relative to absolute power and phase locking-based functional connectivity features, alpha-TV-DTF and beta-TV-DTF achieved higher performance across the ML models, highlighting the advantages of dynamic over static measures. Feature importance analysis further highlighted prominent frontal-parietal and frontal-occipital informational influences, emphasizing the regulatory role of frontal regions under stress. These findings validate the lightweight TV-DTF as a robust framework, revealing spatiotemporal brain dynamics and directional influences across different stress levels.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.compbiomed.2026.111801&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.compbiomed.2026.111801&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.compbiomed.2026.111801&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.compbiomed.2026.111801&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.compbiomed.2026.111801&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.compbiomed.2026.111801&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.compbiomed.2026.111801&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.compbiomed.2026.111801&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.compbiomed.2026.111801&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 2</span><span class="badge b-important">Important</span><span class="score">5.0</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.08.12.744524" target="_blank" rel="noopener">Lognormal Neural Point Process Models for Interpretable Heartbeat Dynamics</a></div>
+  <div class="title-cn">用于可解释心跳动态的对数正态神经点过程模型</div>
+  <div class="one-line">为解决心跳节律动态估计问题，作者用对数正态混合神经时间点过程模型计算瞬时搏间期均值和标准差，发现其在保持合理精度的同时对噪声更稳健。</div>
+  
+  <div class="meta">bioRxiv · 2026-08-18</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Ravikumar, B.; Ramsundar, B.; Subramanian, S.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.08.12.744524">10.64898/2026.08.12.744524</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.08.12.744524">https://www.biorxiv.org/content/10.64898/2026.08.12.744524</a></div><div class="d-block keywords">命中关键词：neural, neural network</div><div class="d-block"><span class="lbl">推荐理由：</span>该文聚焦心跳时间点过程建模，既无演化或跨物种比较视角，也不涉及脑/神经细胞类型演化，仅可作为通用时序建模的边缘参考。</div><div class="d-block"><span class="lbl">中文全摘要：</span>针对心跳这一生理时间点过程的动态建模问题，作者采用密度型神经时间点过程，将神经网络的函数逼近能力与统计模型结合，构建对数正态混合NTPP，用于瞬时估计搏间期的均值与标准差。研究将其与Barbieri等提出的、更具生理学约束的逆高斯点过程模型比较，结果显示该NTPP在保持合理准确性的同时，对噪声具有更好的鲁棒性，说明其可作为心跳动态建模的一种可解释替代方案。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Neural temporal point processes (NTPPs) are powerful tools for modeling sequences of timestamped events with statistical temporal structure. Density-based NTPPs, in particular, are an interesting opportunity to merge the universal function approximation capability of neural networks with a defined statistical model in a way that has many potential applications. We demonstrate one such application to heartbeat dynamics, a physiologic point process. We specifically apply a lognormal mixture NTPP to compute instantaneous estimates of the mean and standard deviation of beat-to-beat intervals. We compare our results to the state of art (Barbieri et al.) point process model for heartbeat dynamics, which uses a more physiologically rigorous inverse Gaussian model. We find that the NTPP model maintains reasonable accuracy while improving upon robustness to noise.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.12.744524&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.12.744524&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.12.744524&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.12.744524&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.12.744524&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.12.744524&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.12.744524&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.12.744524&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.12.744524&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 3</span><span class="badge b-important">Important</span><span class="score">5.0</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42826712/" target="_blank" rel="noopener">The macaque IT cortex but not current artificial vision networks encode object position in perceptually aligned coordinates.</a></div>
+  <div class="title-cn">猕猴IT皮层而非当前人工视觉网络以感知对齐坐标编码物体位置</div>
+  <div class="one-line">为探究腹侧流物体位置信号是否为感知有意义的，作者利用运动后效错觉结合猕猴IT皮层颅内记录与人类心理物理学，发现运动适应诱导IT群体编码的方向拮抗位置偏倚匹配人类知觉报告，而人工神经网络缺乏此效应。</div>
+  
+  <div class="meta">Current biology : CB · 2026-10-02</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Yakubovskaya E, Ramezanpour H, Dunnhofer M, Kar K</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1016/j.cub.2026.09.019">10.1016/j.cub.2026.09.019</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42826712/">https://pubmed.ncbi.nlm.nih.gov/42826712/</a></div><div class="d-block keywords">命中关键词：neural, neural network</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为纯神经电生理与计算神经科学方向，聚焦猕猴IT皮层的视觉空间编码机制，完全缺乏演化、跨物种比较（除与人类行为对比外）、单细胞组学或发育视角，与研究者的核心研究方向无关。</div><div class="d-block"><span class="lbl">中文全摘要：</span>高效视觉交互需物体识别与定位。本研究利用运动后效错觉分离感知位置与视网膜位置，结合猕猴IT皮层记录与人类心理物理学，证明运动适应诱导IT群体编码的方向拮抗位置偏倚匹配人类知觉报告，且重塑表征几何。进一步发现，前馈、循环及前沿视频神经网络虽能编码物体位置，但均无适应诱导的位置偏移；而施加基于IT的变换可模拟该效应，揭示适应驱动的表征扭曲为生物与人工视觉的关键差异。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Efficient interaction with the visual world requires not only object identification but also localization of where objects are in space. While spatial (&quot;where&quot;) processing has classically been attributed to dorsal stream pathways, recent work has shown that object position can also be decoded from ventral stream responses, including the inferior temporal (IT) cortex. However, because object position in these paradigms is coupled to pixel-based location, it has remained unclear whether ventral stream position signals are perceptually meaningful or instead reflect incidental inheritance from retinotopic inputs. Here, we address this question by leveraging a visual illusion, the motion aftereffect, to dissociate perceived object position from retinal location while holding visual input constant. Combining intracortical recordings in macaque IT with matched human psychophysics, we show that motion adaptation induces direction-opponent biases in IT population codes for object position that mirror human perceptual reports, despite unchanged pixel-level input. Motion adaptation reshapes IT representational geometry that likely contributes to these perceptual biases. Extending these findings to artificial vision systems, we observe that feedforward, recurrent, and state-of-the-art video-based neural networks fail to exhibit adaptation-induced position shifts, despite accurately encoding object position. Interestingly, imposing empirically derived IT-based transformations on model features is sufficient to simulate the effect, revealing adaptation-driven representational warping as a missing computational ingredient in artificial vision systems. Together, these results identify IT as a candidate locus of perceptually aligned spatial coding, reveal adaptation-driven representational restructuring as a mechanism linking neural dynamics to perception, and expose a principled gap between biological and artificial vision.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cub.2026.09.019&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cub.2026.09.019&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cub.2026.09.019&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cub.2026.09.019&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cub.2026.09.019&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cub.2026.09.019&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cub.2026.09.019&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cub.2026.09.019&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cub.2026.09.019&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 4</span><span class="badge b-relate">Relate</span><span class="score">4.99</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42831976/" target="_blank" rel="noopener">Artificial intelligence in forensic genetics: a multi-database bibliometric and science-mapping analysis (2003-2026).</a></div>
+  <div class="title-cn">法医遗传学中的人工智能：基于多数据库的文献计量学与科学图谱分析（2003-2026）</div>
+  <div class="one-line">为理清法医遗传学中人工智能应用的文献结构与发展成熟度，作者对Scopus和Web of Science数据库进行双检索策略分析，发现该领域围绕DNA分型解释、表观遗传年龄估计和体液鉴定三大主题展开，但当代神经网络范式基本缺失。</div>
+  
+  <div class="meta">Forensic science, medicine, and pathology · 2026-10-05</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Sirago G, Sabato S, Solarino B, Dell&#x27;Erba A, Ferorelli D</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1007/s12024-026-01372-w">10.1007/s12024-026-01372-w</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42831976/">https://pubmed.ncbi.nlm.nih.gov/42831976/</a></div><div class="d-block keywords">命中关键词：neural, artificial intelligence, machine learning</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文属于法医遗传学领域，与演化生物学、神经发育、单细胞转录组学等研究者的核心方向完全无关，无任何演化或跨物种比较视角。</div><div class="d-block"><span class="lbl">中文全摘要：</span>人工智能与机器学习正渗透法医遗传学工作流程。作者于2026年9月通过 venue-anchored 与 topic-only 双检索策略，从Scopus和Web of Science获取728篇文献，经双盲筛选后形成520篇文献的语料库。分析显示该领域年增长率15.63%，但存在单一发表核心（占39.0%）与长尾分散结构；主题聚类揭示标记分型与概率解释、表观遗传年龄估计、测序与体液鉴定三大研究方向。研究发现深度学习等当代神经网络范式在该领域基本缺席，且此缺席源于学科本身特性而非发表渠道限制。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Artificial intelligence, machine learning and computational prediction are entering forensic genetic workflows, from probabilistic DNA-profile interpretation to the prediction of externally visible characteristics, biogeographical ancestry and age. This study maps the structure of that literature and interprets it in terms of translational maturity, to support research prioritisation and validation agendas. Two complementary retrieval arms were executed between 10 and 13 September 2026: a venue-anchored search of 80 forensic and genetics journals derived from the Scopus Source List, and a topic-only probe with no source restriction, both applied to Scopus and Web of Science. The probe was introduced to measure what a source-restricted strategy costs in recall, and was incorporated into the design once more than half of the additional records it returned proved eligible. All 728 unique records retrieved were screened for eligibility by two independent raters, with agreement computed on the independent codings (Cohen kappa 0.708 to 0.806). Analyses were computed on three corpora: performance indicators on all documents, conceptual structure on the records carrying index terms, and citation structure on Web of Science coverage. The corpus comprises 520 documents from 108 sources and 1,908 authors, with 15.63% annual growth over complete years and 23.86 citations per document; four documents in five were published from 2017 onwards. The literature is organised around a single publishing nucleus accounting for 39.0% of documents and forming the entire first Bradford zone, alongside a dispersed tail of 100 sources that is more recent and substantially less cited; a quarter of the eligible literature lies outside the venue-anchored frame. Index-term co-occurrence analysis resolves into three thematic neighbourhoods spanning marker-based profiling and probabilistic interpretation, epigenetic age estimation, and sequencing with body-fluid identification. The number of clusters depends on the resolution parameter and on the composition of the corpus, and is reported with a formal stability analysis rather than as a finding. Contemporary neural paradigms are largely absent, and the two-arm design shows this absence to be a property of the field rather than of where it publishes. Artificial intelligence has entered forensic genetics along distinct trajectories that differ in validation maturity, operational implementation and evidential admissibility. Validation conducted prospectively and across laboratories, uncertainty expressed in evidential terms, and reasoning that can be contested in court, rather than predictive performance alone, determine readiness for casework.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1007/s12024-026-01372-w&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1007/s12024-026-01372-w&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1007/s12024-026-01372-w&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1007/s12024-026-01372-w&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1007/s12024-026-01372-w&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1007/s12024-026-01372-w&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1007/s12024-026-01372-w&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1007/s12024-026-01372-w&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1007/s12024-026-01372-w&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 5</span><span class="badge b-relate">Relate</span><span class="score">4.98</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42574402/" target="_blank" rel="noopener">Information-Bottleneck Guided Hybrid Neural Architecture Search for Temporal Action Detection in Untrimmed Videos.</a></div>
+  <div class="title-cn">信息瓶颈引导的用于未剪辑视频时序动作检测的混合神经架构搜索</div>
+  <div class="one-line">为解决未剪辑视频时序动作检测中的时空特征融合问题，作者提出信息瓶颈引导的NAS-TAD架构搜索框架，并统一Mamba与Transformer搜索空间，在ActivityNet等数据集上获得有效结果。</div>
+  
+  <div class="meta">IEEE transactions on image processing : a publication of the IEEE Signal Processing Society · 2026-08-10</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Tang Y, Chen M, Chen L, Wang S, Liu M, Wang Y, Liu J</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1109/TIP.2026.3720512">10.1109/TIP.2026.3720512</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42574402/">https://pubmed.ncbi.nlm.nih.gov/42574402/</a></div><div class="d-block keywords">命中关键词：neural, transformer</div><div class="d-block"><span class="lbl">推荐理由：</span>该文是面向视频时序动作检测的神经架构搜索工程研究，不涉及演化、生物学或跨物种比较视角，对该研究者价值极低。</div><div class="d-block"><span class="lbl">中文全摘要：</span>针对未剪辑视频中的时序动作检测需要兼顾空间特征提取与时间边界定位的问题，作者提出首个TAD神经架构搜索框架NAS-TAD。其基于信息瓶颈理论设计时空NAS目标函数，用于量化任务相关特征并指导搜索；同时将Transformer自注意力重构为状态空间模型，实现与Mamba模块在统一共享权重搜索空间中的切换。该方法在ActivityNet、THUMOS14、HACS和FineAction上验证有效，为时空特征融合提供新思路。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Temporal Action Detection (TAD) in untrimmed videos requires effective spatial feature extraction for precise action classification and temporal feature modeling for accurate boundary localization. To achieve effective spatio-temporal feature integration, several works manually design rule-based (i.e., sequential or parallel) hybrid Mamba-Transformer networks for TAD. However, few studies explore diverse integration strategies and network topologies due to the inherent limitations of manual design. Therefore, we propose NAS-TAD, the first Neural Architecture Search framework for TAD, systematically exploring this untouched problem. Specifically, we develop a spatio-temporal NAS objective function based on information-bottleneck theory to quantify task-relevant spatio-temporal features, providing interpretable guidance for the network search and optimization process. Furthermore, we reformulate Transformer self-attention as a state-space model, thereby enabling seamless switching between Mamba and Transformer blocks in a unified weight-sharing search space. Consequently, comprehensive experiments on ActivityNet, THUMOS14, HACS and FineAction demonstrate the effectiveness of the searched hybrid architectures, providing new insights into temporal and spatial feature fusion for TAD. Code is available for reproduction at https://anonymous.4open.science/r/nastad.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/TIP.2026.3720512&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/TIP.2026.3720512&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/TIP.2026.3720512&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/TIP.2026.3720512&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/TIP.2026.3720512&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/TIP.2026.3720512&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/TIP.2026.3720512&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/TIP.2026.3720512&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/TIP.2026.3720512&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 6</span><span class="badge b-relate">Relate</span><span class="score">4.97</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/41525622/" target="_blank" rel="noopener">Multimodal Spiking Neural Network With Generalized Distributive Law for Biosignal and Sensory Fusion.</a></div>
+  <div class="title-cn">基于广义分配律的多模态脉冲神经网络用于生物信号与感官融合</div>
+  <div class="one-line">为解决多模态信号融合计算效率与生物可塑性不足问题，作者提出基于广义分配律的多模态脉冲神经网络（MSNN），采用结构自适应漏积分发放神经元动态优化稀疏连接，在DEAP情感解码（92.29%/91.08%）、WESAD压力检测（99.77%）及神经形态数据集上实现高性能低能耗融合。</div>
+  
+  <div class="meta">IEEE transactions on bio-medical engineering · 2026-10</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Huang Z, Guo B, Xu H, Ruan H, Guo D</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1109/TBME.2026.3653109">10.1109/TBME.2026.3653109</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/41525622/">https://pubmed.ncbi.nlm.nih.gov/41525622/</a></div><div class="d-block keywords">命中关键词：neuron, transformer, neural network</div><div class="d-block"><span class="lbl">推荐理由：</span>纯工程/计算神经科学论文，无演化、跨物种比较或单细胞组学内容，与研究者核心方向完全无关。</div><div class="d-block"><span class="lbl">中文全摘要：</span>多模态信号融合是生物医学工程与智能感知的基石，但现有Transformer架构计算成本高，而STDP驱动全连接层难以自主形成高效稀疏拓扑。本文提出多模态脉冲神经网络（MSNN），以广义分配律为融合模块核心，结合结构自适应漏积分发放（SALIF）神经元动态优化稀疏连接。该框架在DEAP情感数据集上实现效价/唤醒度分类准确率92.29%/91.08%，WESAD压力检测达99.77%，并在MNIST-DVS等神经形态数据集达99.98%，为生物医学多模态融合提供高能效解决方案。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Multimodal signal fusion is a cornerstone of biomedical engineering and intelligent sensing, enabling holistic analysis of heterogeneous sources such as electroencephalography (EEG), peripheral signals, speech, and imaging data. However, integrating diverse modalities in a computationally efficient and biologically plausible manner remains a significant challenge. Transformer-based fusion architectures rely on global cross-attention to integrate multimodal information but incur high computational costs. In contrast, STDP-driven fully connected layers adopt local learning rules, which restrict their ability to autonomously form efficient sparse topologies for complex multimodal tasks. To address these issues, we propose a novel end-to-end framework-the Multimodal Spiking Neural Network (MSNN)-featuring a fusion module grounded in the Generalized Distributive Law (GDL). This principled mechanism provides an efficient and interpretable means of integrating heterogeneous biomedical and sensory signals. The MSNN further incorporates structure-adaptive leaky integrate-and-fire (SALIF) neurons, enabling dynamic optimization of sparse connectivity to enhance fusion efficiency. The proposed MSNN is validated on a range of datasets, demonstrating strong versatility: it achieves binary classification accuracies of 92.29% (valence) and 91.08% (arousal) on the DEAP dataset for affective state decoding and 99.77% on the WESAD dataset for stress detection, while delivering state-of-the-art performance on standard pattern recognition tasks (MNIST &amp; TIDIGITS: 99.01% ) and event-driven neuromorphic datasets (MNIST-DVS &amp; N-TIDIGITS: 99.98% ). These results demonstrate that MSNN offers an effective and energy-efficient solution for multimodal sensor fusion in biomedical and intelligent sensing applications.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/TBME.2026.3653109&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/TBME.2026.3653109&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/TBME.2026.3653109&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/TBME.2026.3653109&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/TBME.2026.3653109&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/TBME.2026.3653109&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/TBME.2026.3653109&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/TBME.2026.3653109&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/TBME.2026.3653109&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 7</span><span class="badge b-relate">Relate</span><span class="score">4.95</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.08.20.745932" target="_blank" rel="noopener">Interpretable Decoding of Frequency-Resolved Functional Connectivity</a></div>
+  <div class="title-cn">频率分辨功能连接的可解释解码</div>
+  <div class="one-line">为解决基于MEG功能连接预测脑状态问题，作者用可解释深度学习框架FC-CNN解析频率分辨连接，发现其在Cam-CAN队列年龄预测上优于传统回归且幅度包络相关更优。</div>
+  
+  <div class="meta">bioRxiv · 2026-09-03</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Ruuskanen, S.; Saarro, E.; Caivano, C. M.; Parkkonen, L.; Zubarev, I.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.08.20.745932">10.64898/2026.08.20.745932</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.08.20.745932">https://www.biorxiv.org/content/10.64898/2026.08.20.745932</a></div><div class="d-block keywords">命中关键词：brain, deep learning</div><div class="d-block"><span class="lbl">推荐理由：</span>该文聚焦人类MEG功能连接与深度学习脑状态预测，缺乏演化或跨物种比较视角，对演化神经生物学研究者价值很低。</div><div class="d-block"><span class="lbl">中文全摘要：</span>针对全脑功能连接用于脑状态预测与生物标志物发现的需求，作者基于静息态MEG记录构建深度学习框架FC-CNN，利用频率分辨功能连接进行年龄预测，并在Cam-CAN队列576人中与传统回归方法比较幅度和相位连接指标。结果显示，FC-CNN整体优于传统方法，且幅度包络相关 consistently 优于相位同步；训练后模型权重还能支持对关键神经生理模式的解释，提示其适用于脑疾病预测标志物研究。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Whole-brain functional connectivity, estimated from magnetoencephalography (MEG) data, provides a compact representation of long-range neuronal communication, making it suitable for predictive biomarker discovery. In this work, we propose a deep learning framework (FC-CNN) for predicting brain states from frequency-resolved functional connectivity estimates derived from resting-state MEG recordings. We systematically compare the performance of FC-CNN to that of conventional regression methods using amplitude and phase-based functional connectivity in the well-studied age-prediction task on the Cam-CAN cohort (n=576). We show that FC-CNN outperforms conventional approaches, and that, compared to phase synchronization, amplitude envelope correlation consistently leads to higher prediction performance. Moreover, we present quantitative evidence that the weights of a trained deep learning model can enable neurophysiological interpretation of the activity patterns that inform successful predictions. Our work demonstrates that the proposed approach successfully decodes brain states from MEG functional connectivity and is promising for discovery of predictive biomarkers for brain disorders.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.20.745932&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.20.745932&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.20.745932&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.20.745932&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.20.745932&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.20.745932&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.20.745932&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.20.745932&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.20.745932&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 8</span><span class="badge b-relate">Relate</span><span class="score">4.94</span></div>
+  <div class="title-en"><a href="http://arxiv.org/abs/2609.39080v1" target="_blank" rel="noopener">Association profile conditioning in a set-temporal transformer for cross-session intracortical motor decoding</a></div>
+  <div class="title-cn">用于跨会话皮层内运动解码的集合-时序Transformer中的关联谱条件化</div>
+  <div class="one-line">为解决皮层内运动解码器在不同会话间性能下降的问题，作者提出APST方法，利用四维关联谱条件化集合注意力编码器，在猴子M1、M2脑区及FALCON数据集上实现高效解码。</div>
+  
+  <div class="meta">arXiv · 2026-09-30</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Xinyuan Zhang, Handong Mo, Pengfei Wen, Shuang Liang, Jichang Yang, Yan Zeng, Zhongrui Wang, Han Wang</div><div class="d-block meta">原文链接: <a href="http://arxiv.org/abs/2609.39080v1">http://arxiv.org/abs/2609.39080v1</a></div><div class="d-block keywords">命中关键词：neural, transformer</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为神经工程/脑机接口领域的算法研究，不涉及演化、跨物种比较或单细胞组学，与研究者的核心视角完全无关。</div><div class="d-block"><span class="lbl">中文全摘要：</span>皮层内运动解码器因记录神经元集合变化及持续神经元活动模式改变而在跨会话时性能下降。现有方法需更新网络权重或依赖无标记活动。本文提出APST（关联谱条件化集合-时序Transformer），在冻结所有网络权重条件下适应新会话。从少量标定试次中，APST以闭合形式计算四维关联谱，刻画各神经元发放与行为的关联；该谱条件化集合注意力编码器（接受任意数量和顺序的神经元），再接因果Transformer实现流式解码。在两只猴子的DANDI688数据集上，APST速度解码R²达0.78和0.81，显著优于仅用神经活动的变体（0.40和0.58），并匹配或超过同试次微调的RNN；在FALCON私有评测中，M1、M2、H1的R²分别为0.65、0.42和0.44。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Intracortical motor decoders degrade across sessions because the set of recorded units changes and persisting units can alter how their firing relates to behavior. Most existing methods update network weights on each new session or rely on unlabeled activity, which does not directly reveal such changes. We present APST, an Association Profile-conditioned Set-Temporal transformer that adapts to new sessions with all network weights frozen. From a few labeled calibration trials, APST summarizes how each unit&#x27;s firing relates to behavior in a four-dimensional association profile computed in closed form. The profiles condition a set-attention encoder that accepts any number and order of units, followed by a causal transformer for streaming decoding. On held-out DANDI688 sessions from two monkeys, APST reaches velocity $R^2$ of $0.78$ and $0.81$, versus $0.40$ and $0.58$ for a variant that uses neural activity alone, and matches or exceeds an RNN fine-tuned on the same trials. On FALCON private held-out evaluation, it attains $R^2$ of $0.65$, $0.42$, and $0.44$ on M1, M2, and H1.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=arxiv%3A2609.39080v1&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=arxiv%3A2609.39080v1&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=arxiv%3A2609.39080v1&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=arxiv%3A2609.39080v1&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=arxiv%3A2609.39080v1&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=arxiv%3A2609.39080v1&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=arxiv%3A2609.39080v1&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=arxiv%3A2609.39080v1&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=arxiv%3A2609.39080v1&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 9</span><span class="badge b-relate">Relate</span><span class="score">4.92</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42551560/" target="_blank" rel="noopener">Hands-free motor imagery EEG classification via LLM multi-agents.</a></div>
+  <div class="title-cn">通过LLM多智能体实现免手动的运动想象EEG分类</div>
+  <div class="one-line">为解决MI-EEG模型设计与调参依赖人工经验问题，作者用结合Q-learning与规则机制的LLM多智能体AutoMI自动迭代优化，发现其在IV2a、OpenBMI和ECUST-MI上准确率达77.62%、78.08%和83.02%。</div>
+  
+  <div class="meta">Journal of neuroscience methods · 2026-08-04</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Zhao R, Li S, He X, Wang X, Cichocki A, Lu Y, Jin J</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1016/j.jneumeth.2026.110871">10.1016/j.jneumeth.2026.110871</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42551560/">https://pubmed.ncbi.nlm.nih.gov/42551560/</a></div><div class="d-block keywords">命中关键词：brain, foundation model</div><div class="d-block"><span class="lbl">推荐理由：</span>该文聚焦运动想象EEG脑机接口的多智能体自动优化，属工程/电生理方法研究，缺乏演化或跨物种比较视角，对该研究者核心方向价值很低。</div><div class="d-block"><span class="lbl">中文全摘要：</span>运动想象脑机接口依赖准确的EEG分类，但现有MI-EEG模型设计、参数调优和优化方向高度依赖人工经验，且基础模型任务灵活性不足、多智能体长程迭代易退化。作者提出AutoMI框架，利用规划、执行和输出多智能体及预定义工具，结合Q-learning与确定性规则、经验追踪和回滚机制，实现自动快速迭代优化。在IV2a、OpenBMI和ECUST-MI数据集上，最终模型准确率分别达77.62%、78.08%和83.02%，相较自动优化算法亦有明显提升。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Motor imagery (MI) brain-computer interfaces (BCI) rely on precise electroencephalogram (EEG) classification. However, issues such as the reliance on extensive manual experience for MI-EEG model design, parameter tuning, and optimization directions, along with the poor task flexibility of foundation models and state degradation during long-term multi-agent iterations, severely restrict the state-of-the-art (SOTA) efficiency of MI-EEG. To address these challenges, we propose AutoMI, a novel framework that uses multi-agent automated rapid iterations to construct SOTA MI-EEG models. AutoMI introduces a hybrid decision mechanism that tightly couples Q-learning strategies with deterministic rules. By integrating planning, execution, and output agents with predefined tools, AutoMI ensures broad general applicability across various hyperparameter optimizations and structural improvements. Furthermore, AutoMI integrates experience tracking and rollback mechanisms to prevent ambiguous optimization. In evaluations on the IV2a, OpenBMI, and ECUST-MI datasets, the SOTA models finally constructed through AutoMI iterations achieve accuracies of 77.62%, 78.08%, and 83.02%, with maximum improvement reaching 24.69%, 23.35%, and 23.28% respectively. Furthermore, the average time per iteration for a single subject on the OpenBMI dataset is approximately 500 s. Compared with automated optimization algorithms, the accuracies increase by 18.42%, 9.27%, and 19.25% respectively, demonstrating the effectiveness of the proposed AutoMI framework and proving that its optimization capability reaches SOTA. Experimental results indicate that AutoMI provides a novel perspective and framework design reference for future BCI model optimization.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.jneumeth.2026.110871&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.jneumeth.2026.110871&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.jneumeth.2026.110871&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.jneumeth.2026.110871&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.jneumeth.2026.110871&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.jneumeth.2026.110871&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.jneumeth.2026.110871&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.jneumeth.2026.110871&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.jneumeth.2026.110871&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 10</span><span class="badge b-relate">Relate</span><span class="score">4.92</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.08.12.740174" target="_blank" rel="noopener">Cross-Recording Handwritten Digit Decoding from sEMG Using a Compact CNN-Transformer and Few-Shot Adaptation</a></div>
+  <div class="title-cn">基于紧凑型CNN-Transformer与小样本适配的跨记录sEMG手写数字解码</div>
+  <div class="one-line">为解决sEMG手写数字跨记录解码泛化差问题，作者用紧凑型CNN-Transformer结合小样本适配，发现LORO下宏平均F1由0.619提升至0.828/0.925。</div>
+  
+  <div class="meta">bioRxiv · 2026-08-18</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Makarova, A. V.; Golitsyna, M. V.; Lebedev, M. A.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.08.12.740174">10.64898/2026.08.12.740174</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.08.12.740174">https://www.biorxiv.org/content/10.64898/2026.08.12.740174</a></div><div class="d-block keywords">命中关键词：neural, transformer</div><div class="d-block"><span class="lbl">推荐理由：</span>该文属于sEMG信号解码与深度学习工程研究，不涉及演化、生物体跨物种比较或单细胞转录组学问题。</div><div class="d-block"><span class="lbl">中文全摘要：</span>表面肌电（sEMG）可作为静默、可穿戴输入方式，但不同用户和记录间差异限制了实际应用。作者构建紧凑型CNN-Transformer模型，整合可训练信号预处理、卷积特征提取和基于Transformer的时间建模，在5名参与者的10次记录、8通道sEMG上评估记录内分类、留一记录外（LORO）泛化和小样本适配性能。模型在记录可见条件下宏平均F1为0.924±0.059，零样本LORO为0.619±0.252；每个数字仅用2次标注试验适配后升至0.828±0.112，10次试验达0.925±0.053，且优于经典与神经网络基线，显示其适用于自适应sEMG输入系统。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Surface electromyography (sEMG) offers a silent and wearable input modality, but its practical use is limited by variability across users and recording sessions. This study presents a compact CNN-Transformer model for decoding isolated handwritten digits from eight-channel sEMG signals. The model combines trainable signal preprocessing, convolutional feature extraction, and Transformer-based temporal modeling. It was evaluated on ten recordings from five participants using recording-seen classification, leave-one-recording-out (LORO) generalization, and few-shot adaptation. The model achieved a mean macro F1 score of 0.924 +- 0.059 in the recording-seen setting and 0.619 +- 0.252 under zero-shot LORO evaluation. Adaptation using two labeled trials per digit increased macro F1 to 0.828 +- 0.112, while ten trials per digit achieved 0.925 +- 0.053. The proposed architecture also outperformed classical and neural baselines in the controlled LORO benchmark. These results indicate that compact CNN-Transformer models, combined with lightweight target-recording calibration, provide a promising basis for adaptive sEMG-based input systems.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.12.740174&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.12.740174&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.12.740174&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.12.740174&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.12.740174&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.12.740174&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.12.740174&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.12.740174&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.12.740174&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 11</span><span class="badge b-relate">Relate</span><span class="score">4.92</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.08.14.744921" target="_blank" rel="noopener">Fetal microglia show region-specific and morphology-dependent sex differences in their responsiveness to prenatal maternal stress</a></div>
+  <div class="title-cn">胎儿小胶质细胞在应对产前母体应激时表现出区域特异性和形态依赖性的性别差异</div>
+  <div class="one-line">为解决产前母体应激如何影响胎鼠小胶质细胞问题，作者用小鼠冷应激模型结合MicrogliaMorphology与流式检测，发现E15.5雄性PVN中小胶质细胞形态、吞噬和神经元互作发生特异改变。</div>
+  
+  <div class="meta">bioRxiv · 2026-08-19</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Lawson, A.; Rosin, M.; Rosin, J. M.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.08.14.744921">10.64898/2026.08.14.744921</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.08.14.744921">https://www.biorxiv.org/content/10.64898/2026.08.14.744921</a></div><div class="d-block keywords">命中关键词：neurodevelopment</div><div class="d-block"><span class="lbl">推荐理由：</span>论文聚焦小鼠胎儿小胶质细胞对产前母体应激的性别差异反应，缺乏演化或跨物种比较视角，对该研究者仅具有限的神经发育背景参考价值。</div><div class="d-block"><span class="lbl">中文全摘要：</span>为探究产前母体应激是否通过胎儿小胶质细胞影响神经发育，作者在小鼠中建立E11.5-E15.5孕期冷应激模型，分析E15.5胎儿下丘脑尤其室旁核（PVN）的小胶质细胞形态、与AVP神经元互作及吞噬行为，并将MicrogliaMorphology适配于胎儿样本，结合pHrodo生物颗粒和流式细胞术评估吞噬活性。结果显示，基线状态下胎儿下丘脑不同区域的小胶质细胞形态存在差异；冷应激诱导雄性PVN中小胶质细胞由变形虫样向分枝样转变，并增强分枝样小胶质细胞与AVP神经元互作及吞噬活性，雌性未见此变化。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The prevalence of neurodevelopmental disorders (NDDs) has increased dramatically, with growing evidence linking prenatal maternal stress exposure to NDDs. Across diverse maternal stressors, immune dysregulation emerges as a common feature, suggesting that fetal microglia may detect changes in the intrauterine environment and influence neurodevelopment. Accordingly, we utilized a mouse model of prenatal maternal cold stress to investigate the impact of maternal stress during pregnancy on fetal microglia morphology, cellular interactions, and phagocytic behaviors. Pregnant mice were exposed to cold stress from embryonic day 11.5 (E11.5) to E15.5 and fetal hypothalamic tissue was assessed from both male and female embryos. By adapting the morphology analysis toolset MicrogliaMorphology to assess fetal microglia, we demonstrate regional differences in microglial morphology in the fetal hypothalamus at baseline, with hypothalamic nuclei such as the paraventricular nucleus (PVN) containing fewer rod-like microglia compared to the broader hypothalamus. Interestingly, prenatal maternal cold stress induced a male-specific shift in microglial morphology from ameboid to ramified within the E15.5 PVN. Male embryos also displayed increased microglial-arginine vasopressin (AVP) neuronal interactions and microglial phagocytosis within the E15.5 PVN, but these changes were unique to microglia with a ramified morphology and were not observed when microglia with an ameboid or rod-like morphology were assessed. Using pHrodo bioparticles and flow cytometry, we further illustrate that prenatal maternal cold stress drives increased phagocytic activity in the E15.5 hypothalamus of male embryos, but not females. Together, these data demonstrate that prenatal maternal cold stress alters microglia morphology and drives morphology-dependent microglial interactions and phagocytic behaviors in male embryos which are unique to the hypothalamic PVN--a nuclei critical for social behaviors. Our findings also suggest that specific hypothalamic nuclei such as the PVN may be more sensitive to prenatal maternal stress, which has the potential to provide a cellular basis underlying the sex differences in microglia-dependent social deficits that were previously reported for this model.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.14.744921&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.14.744921&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.14.744921&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.14.744921&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.14.744921&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.14.744921&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.14.744921&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.14.744921&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.14.744921&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 12</span><span class="badge b-relate">Relate</span><span class="score">4.92</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42622254/" target="_blank" rel="noopener">Functional Mimicry of Neural Sensory Systems Using Nanoporous Graphene-Based Ionic Biomimetic Tactile Devices.</a></div>
+  <div class="title-cn">基于纳米多孔石墨烯离子型仿生触觉器件的神经感觉系统功能模拟</div>
+  <div class="one-line">为解决传统仿生触觉器件与生物离子传导机制不一致问题，作者用纳米多孔石墨烯离子选择膜与EKEC技术，发现器件可在压力下产生电信号并表征脉搏、声音和运动。</div>
+  
+  <div class="meta">ACS applied materials &amp; interfaces · 2026-08-20</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Ma Y, Liu Y, Zeng H, Wu N, Wang L</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1021/acsami.6c05813">10.1021/acsami.6c05813</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42622254/">https://pubmed.ncbi.nlm.nih.gov/42622254/</a></div><div class="d-block keywords">命中关键词：neural, artificial intelligence</div><div class="d-block"><span class="lbl">推荐理由：</span>该文属于纳米材料与仿生触觉器件工程研究，虽借用神经感觉系统概念，但不涉及演化、跨物种比较或单细胞细胞类型分析。</div><div class="d-block"><span class="lbl">中文全摘要：</span>触觉感知对机器人、可穿戴设备和医疗应用重要，但传统仿生触觉器件依赖电子运动，难以贴近生物组织的离子传导机制。作者构建了基于电动能转换（EKEC）的离子型仿生触觉器件，通过改性纳米多孔石墨烯并悬置于多孔聚碳酸酯蚀刻膜上，再封装于离子溶液中。实验验证其离子传输与EKEC性能，理论模拟表明电信号源于压力驱动下的选择性离子运输。器件还能表征脉搏、声音和运动，并在结合水凝胶后表现出学习与遗忘功能。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Tactile perception is essential for human interaction with the external world and holds significant potential in robotics, wearable devices, prosthetics, and healthcare. Conventional biomimetic tactile devices, which rely on electronic motion to generate electrical signals, deviate from the ionic transport mechanisms of biological systems, limiting their compatibility with biological tissues. This work proposed a biomimetic tactile device based on ionic transport mechanisms, leveraging electrokinetic energy conversion (EKEC) technology to generate electrical signals under pressure via an ion-selective membrane. The device was fabricated by modifying nanoporous graphene suspended on a porous polycarbonate track-etched polymer, followed by encapsulation in an ionic solution. Experimental results validated the device&#x27;s ionic transport properties and its capacity for electrokinetic energy conversion. Theoretical simulations revealed that the electrical signal stemmed from selective ion transport under applied pressure. Additionally, the device demonstrated the capability to characterize biomechanical parameters, such as pulse, sound, and motion, and exhibited learning and forgetting functionalities when integrated with a hydrogel. This work offers novel insights into the biomimicry of neural sensory systems and highlights potential applications in artificial intelligence, human-machine interaction, and healthcare.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1021/acsami.6c05813&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1021/acsami.6c05813&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1021/acsami.6c05813&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1021/acsami.6c05813&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1021/acsami.6c05813&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1021/acsami.6c05813&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1021/acsami.6c05813&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1021/acsami.6c05813&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1021/acsami.6c05813&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 13</span><span class="badge b-relate">Relate</span><span class="score">4.91</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42579584/" target="_blank" rel="noopener">Frequency-Gated Prompting for Enhancing Transformer-based EEG Decoding.</a></div>
+  <div class="title-cn">用于增强基于Transformer的EEG解码的频率门控提示</div>
+  <div class="one-line">为解决EEG解码中频域特征感知不足问题，作者用频率门控提示Transformer（含可学习稀疏频率prompt token），发现其在3个公开EEG数据集上提升多种Transformer基线性能与稳健性。</div>
+  
+  <div class="meta">IEEE journal of biomedical and health informatics · 2026-08-11</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Tan H, Wen S, Hu T, Li J, Zhang Z</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1109/JBHI.2026.3722744">10.1109/JBHI.2026.3722744</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42579584/">https://pubmed.ncbi.nlm.nih.gov/42579584/</a></div><div class="d-block keywords">命中关键词：neural, transformer</div><div class="d-block"><span class="lbl">推荐理由：</span>该文是面向EEG解码性能提升的Transformer工程方法研究，不涉及演化、跨物种比较或细胞类型同源性问题，对该研究者价值很低。</div><div class="d-block"><span class="lbl">中文全摘要：</span>针对EEG解码中难以从复杂时空信号中提取关键频域模式的问题，作者提出轻量级频率门控提示Transformer（FGPT）。该方法引入可学习的稀疏频率prompt token表征全局EEG节律，并通过门控融合机制将其与原始EEG序列共同纳入自注意力计算，实现时空与频域特征的联合建模且不破坏序列连续性。在3个公开EEG数据集上，FGPT提升了EEG-ViT、EEG-Conformer和EEG-Deformer等模型的解码性能与稳健性，显示出一定泛化潜力。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The fundamental problem in electroencephalogram (EEG) decoding centers on the extraction of meaningful neural patterns from complex spatio-temporal signals. Although Transformer models have garnered significant attention in this domain due to their exceptional temporal modeling capabilities, their lack of perception for critical frequency-domain features within EEG signals constrains further performance enhancement. To address this issue, this paper proposes a lightweight approach termed frequency-gated prompted Transformer (FGPT). FGPT adaptively represents global EEG rhythms by introducing learnable sparse frequency prompt tokens. Utilizing a gated fusion mechanism, it synergistically embeds these tokens with the original EEG sequence into the Transformer&#x27;s self-attention computation. This enables joint modeling of spatio-temporal and frequency-domain features without compromising sequence continuity. Experiments conducted on three public EEG datasets show that FGPT improves the decoding performance and robustness of the evaluated Transformer-based models (EEG-ViT, EEG-Conformer, and EEG-Deformer) on the selected baselines. With its lightweight design and observed potential for generalization on the datasets used, this approach explores a prompt learning method that may contribute to developing more efficient EEG decoding systems.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/JBHI.2026.3722744&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/JBHI.2026.3722744&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/JBHI.2026.3722744&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/JBHI.2026.3722744&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/JBHI.2026.3722744&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/JBHI.2026.3722744&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/JBHI.2026.3722744&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/JBHI.2026.3722744&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1109/JBHI.2026.3722744&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 14</span><span class="badge b-relate">Relate</span><span class="score">4.91</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42710032/" target="_blank" rel="noopener">Deep Learning to Infer Ocean Dynamics.</a></div>
+  <div class="title-cn">利用深度学习推断海洋动力学</div>
+  <div class="one-line">为解决海洋动力学推断困难问题，作者综述深度学习在多模态观测融合与神经数据同化中的应用进展，指出其在重建多尺度海洋场和预测方面表现突出。</div>
+  
+  <div class="meta">Annual review of marine science · 2026-09-08</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Manucharyan GE, Martin SA, Balwada D, Wang J</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1146/annurev-marine-040324-023244">10.1146/annurev-marine-040324-023244</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42710032/">https://pubmed.ncbi.nlm.nih.gov/42710032/</a></div><div class="d-block keywords">命中关键词：neural, deep learning</div><div class="d-block"><span class="lbl">推荐理由：</span>论文聚焦海洋动力学中的深度学习建模，不涉及演化、跨物种比较、神经系统或单细胞转录组研究。</div><div class="d-block"><span class="lbl">中文全摘要：</span>海洋动力学推断受多尺度非线性交互、观测稀疏和数值模型局限影响。本文综述深度学习在该领域的最新进展，包括卫星与原位数据的时空插值、未观测海洋变量估计、神经数据同化、海洋预报及混合模型中的涡旋参数化。相关方法在多模态观测融合、多尺度场重建和高效预测方面表现优异，但在不确定性量化、物理一致性、对未见条件的泛化及促进科学发现方面仍有提升空间。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Inferring ocean dynamics remains challenging due to the complexity of multiscale nonlinear interactions, sparsity of observations, and limitations of numerical models. Deep learning (DL) has emerged as a powerful data-driven framework that exploits nonlinear dependencies across heterogeneous datasets, complementing traditional approaches. Here, we review recent progress in applying DL to ocean dynamics, including spatiotemporal interpolation of satellite and in situ data, estimation of unobserved ocean variables, neural data assimilation, ocean forecasting, and the development of eddy parameterizations for hybrid models. DL methods have excelled at fusing multimodal observations, reconstructing multiscale fields, learning complex distributions, and providing computationally efficient predictions that often match or exceed those of conventional statistical approaches. Despite the rapid methodological progress, opportunities remain in uncertainty quantification, ensuring physical consistency, generalization to unseen conditions, and leveraging DL beyond obtaining operational gains to advance scientific discovery and human-level understanding of ocean dynamics.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1146/annurev-marine-040324-023244&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1146/annurev-marine-040324-023244&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1146/annurev-marine-040324-023244&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1146/annurev-marine-040324-023244&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1146/annurev-marine-040324-023244&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1146/annurev-marine-040324-023244&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1146/annurev-marine-040324-023244&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1146/annurev-marine-040324-023244&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1146/annurev-marine-040324-023244&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 15</span><span class="badge b-relate">Relate</span><span class="score">4.91</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42750504/" target="_blank" rel="noopener">A speculative argument against consciousness in AI (and perhaps some invertebrates).</a></div>
+  <div class="title-cn">反对人工智能（以及或许部分无脊椎动物）具有意识的一种推测性论证</div>
+  <div class="one-line">为解决AI及部分无脊椎动物是否具有意识问题，作者提出基于电化学处理驱动脑波的推测性论证，认为脑波可能是意识所必需条件。</div>
+  
+  <div class="meta">The Behavioral and brain sciences · 2026-09-17</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Block N</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1017/S0140525X25103567">10.1017/S0140525X25103567</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42750504/">https://pubmed.ncbi.nlm.nih.gov/42750504/</a></div><div class="d-block keywords">命中关键词：brain, artificial intelligence</div><div class="d-block"><span class="lbl">推荐理由：</span>论文聚焦AI与部分无脊椎动物的意识推测，缺乏演化或跨物种比较分析视角，与该研究者核心关注的脑与细胞类型演化关联很弱。</div><div class="d-block"><span class="lbl">中文全摘要：</span>该文讨论人工智能以及部分无脊椎动物是否具备意识这一问题。作者提出一种推测性观点：由电化学处理驱动的脑波可能是意识产生所必需的条件。如果这一前提成立，将对人工智能是否可能具有意识提出挑战，同时也可能否定部分无脊椎动物的意识可能性。论文以概念性论证为主，未体现演化比较或实证数据分析。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Brain waves driven by electrochemical processing may be necessary for consciousness, and if so, that will challenge consciousness in artificial intelligence (AI) and perhaps in some invertebrates.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1017/S0140525X25103567&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1017/S0140525X25103567&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1017/S0140525X25103567&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1017/S0140525X25103567&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1017/S0140525X25103567&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1017/S0140525X25103567&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1017/S0140525X25103567&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1017/S0140525X25103567&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1017/S0140525X25103567&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<h2 class="trend-title">今日推荐文献价值总结</h2>
+<p class="trend-layer">趋势分析层 · 基于今日 Must Read/Important 论文 AI 生成（无则取评分 Top 5）</p>
+<div class="trend-overview">今日推荐文献聚焦神经信号与感知表征的动态解析。三篇工作分别从脑电应激网络、心跳节律建模及视觉皮层位置编码切入，其中猕猴IT皮层利用运动后效揭示感知对齐坐标的工作尤为突出，为理解高级视觉区如何表征知觉空间提供了因果证据。</div>
+<div class="trend-block"><div class="trend-block-title">聚焦方向</div><div class="trend-dir"><span class="trend-dir-no">一是</span>脑电网络动态分析：针对传统静态连接难以捕捉应激状态演变的问题，轻量级动态框架结合时变有向传递函数，实现了更高判别力的压力分类。</div>
+<div class="trend-dir"><span class="trend-dir-no">二是</span>生理信号概率建模：采用对数正态混合神经点过程刻画心跳节律，在瞬时搏间期估计中平衡了解释性与抗噪性。</div>
+<div class="trend-dir"><span class="trend-dir-no">三是</span>视觉感知神经表征：通过行为错觉实验与颅内记录联用，揭示灵长类腹侧流皮层以知觉坐标编码物体位置，而当前人工视觉系统尚未复现该特性。</div></div>
+<div class="trend-block"><div class="trend-block-title">共同趋势</div><div class="trend-text">这些论文共同体现了从静态描述转向动态建模的方法学趋势，同时强调模型可解释性与生物合理性的平衡。研究者愈发倾向于将传统信号处理方法与概率生成模型、深度学习结合，并在验证环节引入跨物种比较或人类行为对照，以建立更严密的计算-神经-行为对应关系。</div></div>
+<div class="trend-block"><div class="trend-block-title">对研究者的价值</div><div class="trend-text">对研究者的借鉴在于：第一，动态网络分析可迁移至其他认知状态的脑电解码任务；第二，点过程框架为可穿戴设备的心跳异常监测提供了轻量且可解释的方案；第三，感知错觉与神经记录的联合范式为验证人工神经网络的生物保真度提供了标准工具，提示未来视觉模型需在空间编码层面引入知觉对齐机制。</div></div>
+
+<h2 class="submit-title">告诉我你想看什么</h2>
+<p class="submit-layer">提交后次日检索即生效 · 数据保存在本机（127.0.0.1:8710），经 GitHub 同步进入每日流水线</p>
+
+<div class="submit-card">
+  <h3>新增关键词</h3>
+  <p>有想看但没收到的方向？直接填写提交，次日检索即生效。<br>如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）</p>
+  <textarea id="kw-input" rows="2" placeholder="CRISPR 递送, 单细胞测序"></textarea>
+  <button class="submit-btn" id="kw-submit">提交关键词</button><span class="submit-status" id="kw-status"></span>
+</div>
+
+<div class="submit-card">
+  <h3>用文献优化关键词</h3>
+  <p>粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效。</p>
+  <textarea id="papers-input" rows="4" placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+  <button class="submit-btn" id="papers-submit">提交文献</button><span class="submit-status" id="papers-status"></span>
+</div>
+
+<p class="footer">Research Radar · 按日期归档：<a href="../index.html">全部日报列表</a><br>
+反馈数据写入仓库（云端 Worker 优先，本机 127.0.0.1:8710 回退），用于持续优化推荐与关键词权重</p>
+</div>
+
+<script>
+// 优先走 Cloudflare Worker（云端直写仓库），部署前占位符未替换时自动跳过；
+// Worker 不通时回退本机 feedback/server.py（127.0.0.1:8710）。
+var WORKER_URL = 'https://WORKER_URL_PLACEHOLDER.workers.dev';
+var WORKER_KEY = 'APP_KEY_PLACEHOLDER';
+var SERVERS = [];
+if (WORKER_URL.indexOf('PLACEHOLDER') === -1 && WORKER_KEY.indexOf('PLACEHOLDER') === -1) {
+  SERVERS.push({ base: WORKER_URL, key: WORKER_KEY });
+}
+SERVERS.push({ base: 'http://127.0.0.1:8710', key: null });
+var FAIL_HINT = '记录失败：云端与本机反馈服务均不可达（feedback/server.py）';
+
+// pathAndQuery 形如 '/feedback?paper_id=x&rating=good'；依次尝试各服务器，
+// 第一个成功的即返回，全部失败抛错。
+async function send(pathAndQuery) {
+  var lastErr = null;
+  for (var i = 0; i < SERVERS.length; i++) {
+    var s = SERVERS[i];
+    var url = s.base + pathAndQuery + (s.key ? '&k=' + encodeURIComponent(s.key) : '');
+    try {
+      var resp = await fetch(url, { method: 'GET' });
+      if (resp.ok || resp.status === 204) { return resp; }
+      lastErr = new Error('HTTP ' + resp.status);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw (lastErr || new Error('no server'));
+}
+
+// data-url 属性里存的是完整本机 URL，拆出 path+query 以适配多服务器。
+function pathOf(fullUrl) {
+  try {
+    var u = new URL(fullUrl);
+    return u.pathname + u.search;
+  } catch (e) {
+    return fullUrl;
+  }
+}
+
+document.querySelectorAll('.fb-btn').forEach(function (btn) {
+  btn.addEventListener('click', async function () {
+    var row = btn.closest('.fb-row');
+    var status = row.querySelector('.fb-status');
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(btn.dataset.url));
+      row.querySelectorAll('.fb-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录 ✓';
+      status.className = 'fb-status ok';
+      if (btn.dataset.url.indexOf('rating=bad') !== -1) {
+        var card = btn.closest('.card');
+        var rr = card ? card.querySelector('.reason-row') : null;
+        if (rr) { rr.style.display = 'flex'; }
+      }
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+});
+
+function wireReasonBtn(btn) {
+  btn.addEventListener('click', async function () {
+    var rr = btn.closest('.reason-row');
+    var status = rr.querySelector('.reason-status');
+    var url = btn.dataset.url;
+    if (btn.classList.contains('reason-custom')) {
+      var input = rr.querySelector('.reason-input');
+      var text = (input.value || '').trim();
+      if (!text) { status.textContent = '请先填写原因'; status.className = 'fb-status fail'; return; }
+      url = btn.dataset.base + encodeURIComponent(text);
+    }
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(url));
+      rr.querySelectorAll('.reason-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录原因 ✓';
+      status.className = 'fb-status ok';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+}
+document.querySelectorAll('.reason-btn').forEach(wireReasonBtn);
+
+function wireSubmit(btnId, inputId, statusId, path) {
+  var btn = document.getElementById(btnId);
+  if (!btn) { return; }
+  btn.addEventListener('click', async function () {
+    var input = document.getElementById(inputId);
+    var status = document.getElementById(statusId);
+    var text = (input.value || '').trim();
+    if (!text) { status.textContent = '请先填写内容'; status.className = 'submit-status fail'; return; }
+    status.textContent = '提交中…';
+    status.className = 'submit-status pending';
+    try {
+      await send(path + encodeURIComponent(text));
+      status.textContent = '已提交 ✓ 次日检索生效';
+      status.className = 'submit-status ok';
+      input.value = '';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'submit-status fail';
+    }
+  });
+}
+wireSubmit('kw-submit', 'kw-input', 'kw-status', '/keywords?text=');
+wireSubmit('papers-submit', 'papers-input', 'papers-status', '/keyword_papers?ids=');
+</script>
+</body>
+</html>
