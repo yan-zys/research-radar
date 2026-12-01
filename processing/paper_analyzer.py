@@ -80,19 +80,25 @@ def dump_failure(paper_id: str, content) -> None:
     (logs / f"ai_fail_{safe}_{ts}.txt").write_text(str(content), encoding="utf-8")
 
 
-def select_candidates(conn, max_n: int, month: str = None) -> list:
+def select_candidates(conn, max_n: int, month: str = None, run_date: str = None) -> list:
     """第一批：关键词过滤通过、未评 AI 的论文（rule_score 降序）。
 
-    month（YYYY-MM）：只取该月发表的论文（回溯合集用，避免全库候选挤占额度）。"""
-    sql = ("SELECT p.paper_id, p.title, p.abstract FROM papers p "
+    month（YYYY-MM）：只取该月发表的论文（回溯合集用，避免全库候选挤占额度）。
+    run_date（YYYY-MM-DD）：优先取该日期的论文，当日不足时从历史补。"""
+    sql = ("SELECT p.paper_id, p.title, p.abstract, p.date FROM papers p "
            "JOIN paper_scores s ON p.paper_id = s.paper_id "
            "WHERE s.passed_filter = 1 AND s.ai_score IS NULL ")
     params = []
     if month:
         sql += "AND p.date LIKE ? "
         params.append(month + "%")
-    sql += "ORDER BY s.rule_score DESC LIMIT ?"
-    params.append(max_n)
+    # 优先取当日论文：先按日期匹配度排序（当日优先），再按 rule_score
+    if run_date:
+        sql += "ORDER BY CASE WHEN p.date = ? THEN 0 ELSE 1 END, s.rule_score DESC LIMIT ?"
+        params.extend([run_date, max_n])
+    else:
+        sql += "ORDER BY s.rule_score DESC LIMIT ?"
+        params.append(max_n)
     return conn.execute(sql, params).fetchall()
 
 
@@ -164,19 +170,20 @@ def select_ceiling_candidates(conn, max_n: int, min_ceiling: float = 7.0,
 
 
 def run(conn, max_n: int, max_tj: int = 30, month: str = None,
-        workers: int = 1, min_ceiling: float = None) -> dict:
+        workers: int = 1, min_ceiling: float = None, run_date: str = None) -> dict:
     """分两批调用 AI 并写回 paper_scores，返回统计。
 
     workers>1 时用线程池并行调用模型（IO 密集；回溯合集提速用），
     数据库写回始终在主线程按完成顺序逐条提交（崩溃不丢进度）。
     min_ceiling 设定时改用 ceiling 预筛（Must Read-only 模式，两通道合并，
     忽略 max_tj）。
+    run_date（YYYY-MM-DD）：优先评分当日论文。
     """
     if min_ceiling is not None:
         rows = list(select_ceiling_candidates(conn, max_n, min_ceiling, month))
         print(f"[ceiling] ≥{min_ceiling} 候选 {len(rows)} 篇", flush=True)
     else:
-        rows = list(select_candidates(conn, max_n, month))
+        rows = list(select_candidates(conn, max_n, month, run_date=run_date))
         tj_rows = list(select_top_journal_candidates(conn, max_tj, month=month))
         seen = {r["paper_id"] for r in rows}
         rows += [r for r in tj_rows if r["paper_id"] not in seen]
@@ -254,8 +261,10 @@ def main():
 
     conn = get_conn(args.db)
     init_db(conn)
+    # 日常流程优先评分当日论文
+    today = date.today().isoformat()
     stats = run(conn, args.max, args.max_tj, month=args.month,
-                workers=args.workers, min_ceiling=args.min_ceiling)
+                workers=args.workers, min_ceiling=args.min_ceiling, run_date=today)
     conn.close()
     print(f"AI 评分完成：候选 {stats['candidates']} / 成功 {stats['done']} / 失败 {stats['failed']}")
 

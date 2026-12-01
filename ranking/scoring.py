@@ -274,7 +274,11 @@ def run(conn, weights: dict, kw_config: dict, run_date=None, top_n: int = 15,
     trend_ctx = build_trend_ctx(conn, d, offline=offline)
     tj_names = trend_ctx["tj_names"]
 
-    def fetch(where=None, params=()):
+    def fetch(where=None, params=(), date_filter=None):
+        """获取候选论文。
+        
+        date_filter: None=限制为run_date, 'all'=不限制日期(用于D层历史补充)
+        """
         sql = ("SELECT p.paper_id, p.title, p.abstract, p.journal, "
                "s.rule_score, s.ai_score, s.passed_filter, s.section "
                "FROM papers p JOIN paper_scores s ON p.paper_id = s.paper_id")
@@ -283,8 +287,14 @@ def run(conn, weights: dict, kw_config: dict, run_date=None, top_n: int = 15,
             params = (pub_date,) + tuple(params)
             if where:
                 sql += " AND " + where
-        elif where:
-            sql += " WHERE " + where
+        elif date_filter == 'all':
+            if where:
+                sql += " WHERE " + where
+        else:
+            sql += " WHERE p.date = ?"
+            params = (d,) + tuple(params)
+            if where:
+                sql += " AND " + where
         return conn.execute(sql, params).fetchall()
 
     def layered(rows, hist_titles=None) -> list:
@@ -350,11 +360,10 @@ def run(conn, weights: dict, kw_config: dict, run_date=None, top_n: int = 15,
                 # atlas（新动物单细胞图谱）：必推送、排最前
                 tier = "A0"
             elif section_of(r) in ("off_scope", "other"):
-                # AI 判定与用户方向无关（纯临床/农学/材料等）：不推荐、不占 Top N，
-                # 即使命中 core 关键词也剔除——AI 已结合摘要判定全文无关，规则匹配
-                # 只是词面命中（2026-10-15 用户要求：日报只保留图谱/研究/计算三个
-                # 分区，无"其他"；"other" 为旧 prompt 的历史标记，同等剔除）。
-                tier = None
+                # AI 判定与用户方向无关，但若关键词过滤通过或顶刊，仍进 C 层兜底
+                # （2026-11-30 放宽：关键词命中的论文即使 AI 判 off_scope 也展示，
+                # 避免 AI 过度过滤导致日报为空）。
+                tier = "C" if (r["passed_filter"] == 1 or is_tj) else None
             elif core_hit(r["paper_id"]):
                 # core 命中与 atlas 同级：必推送、排最前
                 tier = "A0"
@@ -399,7 +408,7 @@ def run(conn, weights: dict, kw_config: dict, run_date=None, top_n: int = 15,
         d_dedup = ("p.paper_id NOT IN (SELECT paper_id FROM recommendations "
                    "WHERE date >= date(?, '-90 days') AND date < ?)")
         d_hist = hist_titles("r.date >= date(?, '-90 days') AND r.date < ?", (d, d))
-        for e in layered(fetch(d_dedup, (d, d)), d_hist):
+        for e in layered(fetch(d_dedup, (d, d), date_filter='all'), d_hist):
             if len(top) >= top_n:
                 break
             if e["paper_id"] in chosen:
