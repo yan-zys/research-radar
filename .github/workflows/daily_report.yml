@@ -37,7 +37,15 @@ jobs:
           venv/bin/pip install -r requirements.txt
 
       - name: 写入 .env（来自 Secret ENV_FILE，内容为整份 .env 文本）
-        run: printf '%s\n' "${{ secrets.ENV_FILE }}" > .env
+        run: |
+          # 直接写入 .env 文件（ENV_FILE secret 内容为整份 .env 文本）
+          echo "$ENV_FILE_CONTENT" > .env
+          # 验证关键配置是否写入
+          echo "=== .env 文件内容（脱敏）==="
+          grep -E "^(KIMI_API_KEY|SMTP_|MAIL_TO|USER_NAME)" .env | sed 's/=.*$/=***/' || echo "警告：关键配置可能未写入"
+          echo "=== 配置完成 ==="
+        env:
+          ENV_FILE_CONTENT: ${{ secrets.ENV_FILE }}
 
       - name: 运行日报流水线（抓取→过滤→评分→排序→日报/周报/月报→反馈学习）
         run: bash daily_run.sh
