@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Literature Intelligence Report · 2026-12-03</title>
+<style>
+  body { font-family: -apple-system, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+         background: #f2f4f8; color: #222; margin: 0; padding: 28px 16px 64px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .subtitle { color: #66788c; font-size: 13px; margin: 0 0 18px; line-height: 1.7; }
+  .overview { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+              border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.7;
+              margin-bottom: 22px; }
+  /* 分区标题（图谱/研究/计算）与图谱质量小字；section-empty 为空分区占位提示 */
+  .section-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px;
+                   padding-bottom: 6px; border-bottom: 1px solid #e3eaf3; }
+  .section-empty { font-size: 13px; color: #98a4b0; margin: 6px 0 16px; }
+  .atlas-info { font-size: 12px; color: #8a97a5; margin: 4px 0; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #e0e5ec; border-radius: 10px;
+          padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(20,40,80,.05); }
+  .card.c-must { border-left: 5px solid #c0392b; }
+  .card.c-important { border-left: 5px solid #e67e22; }
+  .card.c-relate { border-left: 5px solid #8a97a5; }
+  .card-head { font-size: 12px; color: #8a97a5; margin-bottom: 8px; }
+  .rank { font-weight: bold; color: #333; margin-right: 10px; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 10px;
+           color: #fff; font-weight: bold; vertical-align: middle; }
+  .badge.b-must { background: #c0392b; }
+  .badge.b-important { background: #e67e22; }
+  .badge.b-relate { background: #8a97a5; }
+  .score { color: #0b5cad; font-weight: bold; margin-left: 10px; }
+  .title-en { font-size: 16px; font-weight: bold; line-height: 1.5; margin: 6px 0; }
+  .title-en a { color: #112233; text-decoration: none; }
+  .title-en a:hover { color: #0b5cad; text-decoration: underline; }
+  .title-cn { font-size: 14px; color: #555; line-height: 1.6; margin: 2px 0 8px; }
+  .one-line { font-size: 14px; color: #333; line-height: 1.7; margin: 6px 0; }
+  .meta { color: #66788c; font-size: 12px; margin: 4px 0; line-height: 1.7; }
+  .meta a { color: #0b5cad; text-decoration: none; }
+  .keywords { color: #7a6f9b; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #e0e5ec; padding-top: 10px; }
+  details.card-details summary { cursor: pointer; font-size: 13px; color: #0b5cad;
+                                 user-select: none; }
+  .d-block { font-size: 14px; color: #333; line-height: 1.8; margin: 10px 0; }
+  .d-block .lbl { color: #0b5cad; font-weight: bold; }
+  .en-abstract { font-size: 13px; color: #666; line-height: 1.7; margin: 10px 0 4px;
+                 padding: 8px 12px; border-left: 4px solid #ccd6e2;
+                 background: #f7f9fc; border-radius: 0 6px 6px 0; }
+  .fb-row { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e0e5ec;
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fb-btn { font-size: 12px; padding: 5px 14px; border: 1px solid #0b5cad;
+            border-radius: 14px; color: #0b5cad; background: #fff; cursor: pointer; }
+  .fb-btn:hover { background: #eef4fb; }
+  .fb-btn.selected { background: #0b5cad; color: #fff; }
+  .reason-row { margin-top: 8px; display: none; flex-wrap: wrap; gap: 6px; align-items: center;
+                font-size: 12px; color: #66788c; }
+  .reason-btn { font-size: 12px; padding: 3px 10px; border: 1px solid #c9a0a0;
+                border-radius: 12px; color: #a05252; background: #fff; cursor: pointer; }
+  .reason-btn:hover { background: #faf0f0; }
+  .reason-btn.selected { background: #a05252; color: #fff; border-color: #a05252; }
+  .reason-input { font-size: 12px; padding: 3px 8px; border: 1px solid #d5dce4;
+                  border-radius: 6px; width: 130px; }
+  .fb-status { font-size: 12px; margin-left: 4px; }
+  .fb-status.ok { color: #1a7f37; }
+  .fb-status.fail { color: #c0392b; }
+  .fb-status.pending { color: #8a97a5; }
+  .trend-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px; }
+  .trend-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .trend-overview { font-size: 14px; line-height: 1.7; background: #fff;
+                    border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+                    border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 14px; }
+  .trend-block { background: #fff; border: 1px solid #e4e9ef; border-radius: 8px;
+                 padding: 12px 16px; margin: 12px 0; font-size: 14px; line-height: 1.7; }
+  .trend-block-title { font-size: 14px; font-weight: bold; color: #0b5cad; margin: 0 0 8px; }
+  .trend-dir { margin: 6px 0; }
+  .trend-dir-no { display: inline-block; font-weight: bold; color: #0b5cad; margin-right: 8px; }
+  .trend-text { margin: 0; }
+  .submit-title { font-size: 18px; color: #0b5cad; margin: 34px 0 4px; }
+  .submit-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .submit-card { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #1a7f37;
+                 border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+  .submit-card h3 { font-size: 15px; margin: 0 0 6px; color: #222; }
+  .submit-card p { font-size: 13px; color: #66788c; margin: 0 0 10px; line-height: 1.6; }
+  .submit-card textarea { width: 100%; box-sizing: border-box; font-size: 13px;
+                          padding: 8px 10px; border: 1px solid #d5dce4; border-radius: 6px;
+                          resize: vertical; font-family: inherit; }
+  .submit-btn { margin-top: 8px; font-size: 13px; padding: 6px 18px; border: none;
+                border-radius: 14px; color: #fff; background: #1a7f37; cursor: pointer; }
+  .submit-btn:hover { background: #15692e; }
+  .submit-status { font-size: 12px; margin-left: 10px; }
+  .submit-status.ok { color: #1a7f37; }
+  .submit-status.fail { color: #c0392b; }
+  .submit-status.pending { color: #8a97a5; }
+  .footer { text-align: center; color: #9aa5b1; font-size: 12px; margin-top: 40px;
+            line-height: 1.8; }
+  .footer a { color: #0b5cad; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Daily Literature Intelligence Report · 2026-12-03</h1>
+<p class="subtitle">论文详情卡片 · 每卡可展开详情，卡底一键反馈（点击即记录，不跳转页面）· 文末为今日推荐文献价值总结与关键词提交</p>
+
+<div class="overview">今日推送 5 篇（Must Read 1 · Important 3 · Relate 1）· 命中关键词 18 个</div>
+
+<h2 class="section-title">新物种单细胞图谱</h2>
+
+<div class="card c-must">
+  <div class="card-head"><span class="rank">Rank 1</span><span class="badge b-must">Must Read</span><span class="score">4.92</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42685689/" target="_blank" rel="noopener">Tabula Sapiens 2.0: A comprehensive transcriptomic atlas of human cell types.</a></div>
+  <div class="title-cn">Tabula Sapiens 2.0：人类细胞类型的综合转录组图谱</div>
+  <div class="one-line">为构建更全面的人类细胞参考图谱，作者在原有Tabula Sapiens基础上新增9名供体数据使细胞数翻倍，并新增4种组织，利用单细胞RNA测序技术整合多组织单细胞转录组数据，发现人类几乎所有转录因子的细胞类型特异性表达模式，并揭示细胞衰老相关基因的异质性表达特征，为人体基因调控和衰老研究提供参考资源，但缺乏跨物种比较视角。</div>
+  <div class="atlas-info">人类（Homo sapiens）单细胞图谱；细胞数约100万级别（较1.0翻倍）；单细胞RNA测序技术；含脑区/多种器官细胞类型区分，但仅局限于人类单一物种。</div>
+  <div class="meta">Cell · 2026-09-02</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Tabula Sapiens Consortium. Electronic address: steve@quake-lab.org, Tabula Sapiens Consortium</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1016/j.cell.2026.08.010">10.1016/j.cell.2026.08.010</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42685689/">https://pubmed.ncbi.nlm.nih.gov/42685689/</a></div><div class="d-block keywords">命中关键词：transcriptomic atlas, Cell atlas</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文仅为人类单细胞参考图谱的扩展版本，无跨物种比较或演化视角，与该研究者聚焦的两侧动物脑演化及细胞类型同源比较核心方向不符。</div><div class="d-block"><span class="lbl">背景：</span>构建全面的人类细胞参考图谱对于理解人体细胞异质性、基因调控和疾病机制至关重要。第一代Tabula Sapiens提供了多器官单细胞转录组数据，但仍需扩大样本量和组织覆盖范围以提高其作为参考标准的价值，同时控制个体差异和年龄等因素的影响。</div><div class="d-block"><span class="lbl">研究方法：</span>采用单细胞RNA测序技术，从9名新增供体（包括4名多器官供体）的多种组织获取单细胞转录组数据，构建扩展的人类细胞图谱。对转录因子进行细胞类型特异性分析，并对细胞衰老相关标记基因的表达模式进行转录组学解析。</div><div class="d-block"><span class="lbl">研究结果：</span>Tabula Sapiens 2.0细胞数量翻倍，新增4种组织，覆盖更广泛的遗传背景和年龄范围。图谱包含几乎全部人类转录因子的表达信息，揭示了其细胞类型特异性分布。衰老相关分析显示细胞衰老具有高度异质性和情境依赖性特征。</div><div class="d-block"><span class="lbl">研究意义：</span>该图谱为人体细胞生物学、基因调控研究和衰老机制探索提供了重要参考资源。然而，该研究完全局限于单一物种（人类），未涉及跨物种比较、细胞类型同源推断或演化分析，对于理解细胞类型的演化起源和保守性缺乏直接贡献。</div><div class="d-block"><span class="lbl">中文全摘要：</span>Tabula Sapiens是包含二十多种器官和组织的单细胞转录组参考图谱。本研究报道Tabula Sapiens 2.0，新增9名供体、细胞数翻倍、增加4种新组织，其中4名供体贡献多个器官，控制了遗传背景、年龄和表观遗传效应。研究展示了该数据在基因调控和衰老等领域的应用，包含几乎所有人类转录因子的转录本，提供了细胞类型特异性信息，并分析了细胞衰老相关基因的转录组异质性。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The Tabula Sapiens is a reference human cell atlas containing single-cell transcriptomic data from more than two dozen organs and tissues. Here, we report Tabula Sapiens 2.0, which includes data from nine new donors, doubles the number of cells, and adds four new tissues. These new data include four donors with multiple organs contributed, thus providing a unique dataset in which genetic background, age, and epigenetic effects are controlled for. We illustrate applications of the Tabula Sapiens data in areas as diverse as gene regulation and aging. The Tabula Sapiens contains transcripts from nearly all human transcription factors, thereby providing putative cell-type specificity for nearly every human transcription factor and insights into their potential regulatory roles. We also analyze the transcriptomes of cells expressing canonical genes relating to cellular senescence, revealing the heterogeneity and context-dependent nature of senescence and providing new hypotheses into senescence-associated pathways.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cell.2026.08.010&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cell.2026.08.010&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cell.2026.08.010&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cell.2026.08.010&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cell.2026.08.010&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cell.2026.08.010&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cell.2026.08.010&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cell.2026.08.010&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cell.2026.08.010&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+<h2 class="section-title">单细胞与空间生物学</h2>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 2</span><span class="badge b-important">Important</span><span class="score">6.19</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43122534/" target="_blank" rel="noopener">Analysis of RNA processing directly from spatial transcriptomics data reveals previously unknown regulation.</a></div>
+  
+  <div class="one-line">（暂无中文总结）</div>
+  
+  <div class="meta">eLife · 2026-12-02</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Olivieri JE, Salzman J</div><div class="d-block meta">DOI: <a href="https://doi.org/10.7554/eLife.87211">10.7554/eLife.87211</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43122534/">https://pubmed.ncbi.nlm.nih.gov/43122534/</a></div><div class="d-block keywords">命中关键词：brain, scRNA-seq, Visium, Spatial transcriptomics</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Technical advances have led to an explosion in the amount of biological data available in recent years, especially in the field of RNA sequencing. Specifically, spatial transcriptomics (ST) datasets, which allow each RNA molecule to be mapped to the 2D location it originated from within a tissue, have become readily available. Due to computational challenges, ST data have rarely been used to study RNA processing such as splicing or differential UTR usage. We apply the ReadZS and the SpliZ, methods, developed to analyze RNA process in scRNA-seq data, to analyze spatial localization of RNA processing directly from ST data for the first time. Using mouse ST data and Moran&#x27;s I metric for spatial autocorrelation, we identify genes with spatially regulated RNA processing in the mouse brain and kidney, re-discovering known spatial regulation in Myl6 and identifying previously unknown spatial regulation in genes such as Rps24, Gng13, Slc8a1, Gpm6a, Gpx3, Actb, Rps8, and S100a9. The rich set of discoveries made here from commonly used reference datasets provides a small taste of what can be learned by applying this technique more broadly to the large quantity of Visium data currently being created.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.87211&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.87211&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.87211&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.87211&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.87211&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.87211&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.87211&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.87211&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.87211&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 3</span><span class="badge b-important">Important</span><span class="score">5.78</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42686746/" target="_blank" rel="noopener">Self-organization of vascularized muscle from bovine embryonic stem cells.</a></div>
+  <div class="title-cn">牛胚胎干细胞自组织形成血管化肌肉</div>
+  <div class="one-line">为解决培养牛排需多细胞分别制备并复杂组装问题，作者用牛胚胎干细胞经PSM无血清快速共诱导，形成含肌肉、神经和内皮的自组织组织样结构。</div>
+  
+  <div class="meta">Nature communications · 2026-09-02</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Sanaki-Matsumiya M, Sanaki Y, Villava C, Rappez L, Gritti N, Nakaki F, Sharpe J, Haase K, Wu J, Ebisuya M</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1038/s41467-026-76569-2">10.1038/s41467-026-76569-2</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42686746/">https://pubmed.ncbi.nlm.nih.gov/42686746/</a></div><div class="d-block keywords">命中关键词：neuron, neural</div><div class="d-block"><span class="lbl">推荐理由：</span>论文聚焦牛胚胎干细胞工程化自组织肌肉与血管化培养肉构建，虽涉及神经共诱导，但缺乏演化或跨物种比较视角，对该研究者仅具边缘方法参考价值。</div><div class="d-block"><span class="lbl">中文全摘要：</span>培养牛肉常依赖成体干细胞，但其增殖和分化能力有限，且构建牛排通常需分别制备多种细胞后再精细组装。作者提出基于牛胚胎干细胞的无血清快速共诱导方案，经体节前中胚层（PSM）分步诱导肌肉，并同步产生神经和内皮细胞，在二维和三维培养中形成组织样结构。15天内出现具肌节的肌纤维，并表现出响应共诱导牛神经元输入的钙振荡；内皮细胞则形成均一血管网络。该方法推动了具血管与神经整合的自组织培养牛排构建。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Cultured beef offers a promising alternative to traditional meat. While adult stem cells are commonly used as the cell source for cultured beef, their proliferation and differentiation capacities are limited. Current manufacturing processes for cultured beef steaks often require separate preparation of multiple cell types and their intricate assembly. In this study, we propose and report the co-induction of muscle, neural, and endothelial cells from bovine embryonic stem cells (ESCs), accompanied by the formation of tissue-like structures in two- and three-dimensional cultures. Bovine myocytes are induced in a stepwise manner through the induction of presomitic mesoderm (PSM) from bovine ESCs. Muscle fibers with sarcomeres appear within 15 days, displaying calcium oscillations responsive to inputs from co-induced bovine neurons. Bovine endothelial cells are also co-induced via PSM, forming uniform vessel networks inside tissues. Our serum-free, rapid co-induction protocols represent a milestone toward self-organizing beef steaks with integrated vasculature and innervation.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-76569-2&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-76569-2&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-76569-2&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-76569-2&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-76569-2&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-76569-2&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-76569-2&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-76569-2&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-76569-2&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 4</span><span class="badge b-important">Important</span><span class="score">5.51</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42686885/" target="_blank" rel="noopener">Glutamate concentration tunes AMPA receptor function through conductance-state occupancy.</a></div>
+  <div class="title-cn">谷氨酸浓度通过调节电导状态占据来调谐AMPA受体功能</div>
+  <div class="one-line">为解决突触谷氨酸浓度是否调控AMPAR功能问题，作者结合小鼠中间神经元记录、单通道AMPAR记录与数值模拟，发现[glutamate]可决定整流、聚胺阻断和Ca2+通透性等性质。</div>
+  
+  <div class="meta">Nature neuroscience · 2026-09-02</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Banumurthy G, Pennock RL, Coddington LT, Yan X, Smith GN, Overstreet-Wadiche L, Wadiche JI</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1038/s41593-026-02414-w">10.1038/s41593-026-02414-w</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42686885/">https://pubmed.ncbi.nlm.nih.gov/42686885/</a></div><div class="d-block keywords">命中关键词：brain, neural</div><div class="d-block"><span class="lbl">推荐理由：</span>该文聚焦小鼠中间神经元突触的AMPAR电生理机制，缺乏演化或跨物种比较视角，对脑演化与细胞类型同源性研究帮助很有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>AMPA受体介导脑内兴奋性突触传递，但突触周围谷氨酸浓度是否调控其功能尚不清楚。作者在小鼠中间神经元突触中发现，较低[glutamate]会降低AMPAR的电流-电压整流、聚胺阻断和Ca2+通透性等典型特征。结合分离AMPAR记录与数值模拟，研究揭示不同电导状态对spermine亲和力不同，说明谷氨酸浓度而非仅亚基组成也是决定受体行为的关键因素，从而扩展了对兴奋性输入编码机制的理解。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>α-amino-3-hydroxy-5-methyl-4-isoxazolepropionic acid receptors (AMPARs) mediate excitatory synaptic transmission across the brain and exhibit distinct modes of opening depending on how much glutamate is bound. Despite extensive work on AMPAR conductance states and subunit composition, whether changes in glutamate levels at and around synapses regulate AMPAR function is unknown. Here we show that glutamate concentration ([glutamate]) at mouse interneuron synapses governs key biophysical features of AMPARs that are commonly used to infer subunit composition. Lower [glutamate] reduces hallmark AMPAR properties, including current-voltage rectification, polyamine block and Ca2+ permeability, highlighting a strong dependence of receptor function on synaptic [glutamate]. Recordings from isolated AMPARs combined with numerical simulations reveal differential spermine affinity across distinct conductance states and establish [glutamate], rather than solely subunit composition, as a key determinant of receptor behavior. These findings uncover a previously unrecognized mechanism through which the synaptic glutamate landscape dynamically shapes AMPAR signaling, broadening the framework for how excitatory input is encoded within neural circuits.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41593-026-02414-w&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41593-026-02414-w&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41593-026-02414-w&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41593-026-02414-w&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41593-026-02414-w&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41593-026-02414-w&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41593-026-02414-w&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41593-026-02414-w&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41593-026-02414-w&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+<h2 class="section-title">计算生物学</h2>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 5</span><span class="badge b-relate">Relate</span><span class="score">3.52</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.01.06.698060" target="_blank" rel="noopener">Accessible and reproducible deployment reveals the practical boundaries of single-cell foundation models</a></div>
+  <div class="title-cn">可及且可重复的部署揭示单细胞基础模型的实用边界</div>
+  <div class="one-line">为解决单细胞基础模型(scFM)部署碎片化、可重复性差的问题，作者开发了一个统一自动化框架，系统评估了13个scFM在近100个数据集上的表现，发现模型规模与下游性能无一致正相关，其优势主要体现在极少监督下的罕见细胞注释和开放集检测，而在多数场景下传统方法仍具竞争力，为理性选择单细胞分析方法提供了实证依据。</div>
+  
+  <div class="meta">bioRxiv · 2026-09-02</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Hou, S.; Yang, P.; Ma, W.; Xiang, J.; Wang, J. X.; Wan, H.; Ma, Y.; Zhou, X.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.01.06.698060">10.64898/2026.01.06.698060</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.01.06.698060">https://www.biorxiv.org/content/10.64898/2026.01.06.698060</a></div><div class="d-block keywords">命中关键词：cell state, foundation model</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦单细胞基础模型的标准化部署与评估，虽涉及单细胞转录组学方法，但完全缺乏演化或跨物种比较视角，且未涉及任何动物物种的图谱构建，与该研究者的核心演化生物学问题关联度有限。</div><div class="d-block"><span class="lbl">背景：</span>单细胞基础模型(scFM)作为近年来兴起的计算范式，声称通过大规模预训练实现跨数据集、跨物种的普适性转录组分析。然而，其技术实现存在高度异质性，包括不同的预处理流程、计算环境依赖和训练方案，严重阻碍了标准化应用和独立验证。尽管学界对scFM的潜力寄予厚望，但关于其预训练收益是否普适、何时优于传统方法等核心问题，仍缺乏系统的大规模实证研究。</div><div class="d-block"><span class="lbl">研究方法：</span>作者开发了一个统一、自动化且可重复的框架，用于标准化部署和受控评估scFM，涵盖数据集集成、计算环境配置、训练方案管理和下游分析流程。利用该框架，对13个代表性scFM及多种传统方法进行了系统性基准测试，涉及近100个涵盖不同生物学背景的数据集，并从嵌入几何属性、监督条件依赖、任务类型匹配性等多维度进行比较分析。</div><div class="d-block"><span class="lbl">研究结果：</span>研究发现：第一，增加模型规模、架构复杂度、预训练语料量或改进输入编码并不一致提升下游性能，嵌入几何的可测量属性可模型无关地解释不同模型家族的零样本性能差异；第二，预训练表征的效益强烈依赖于生物学背景和监管程度，scFM在极少监督下对罕见细胞注释和源缺失细胞状态开放集检测优势最明显，而传统方法在大多数其他场景保持竞争力或更优；第三，scFM表征向空间域恢复任务转移不一致，基因嵌入捕获宽泛功能相关性但未能可靠恢复情境特异性调控关系。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究确立了scFM实用价值既非普适也非仅由模型规模决定，而是随学习表征几何、生物学背景和监管条件变化的认识，为单细胞分析领域提供了理性决策框架。然而，该工作完全聚焦于技术方法学评估，未涉及任何演化生物学问题、跨物种比较或特定物种的生物学发现，对该研究者的核心研究议程直接贡献有限；其标准化部署框架或可为未来大规模跨物种比较研究中的技术选型提供参考。</div><div class="d-block"><span class="lbl">中文全摘要：</span>单细胞基础模型(scFM)被广泛推广为转录组分析的统一范式，但其大规模预训练能否转化为可重复的生物学优势尚不明确。作者开发了统一自动化框架，系统评估13个scFM及传统方法在近100个数据集上的表现，发现模型规模、架构复杂度、预训练数据量或输入编码的增加并不一致提升下游性能，而嵌入几何的可测量属性可解释零样本性能差异；scFM优势主要在极有限监督下的罕见细胞注释和源缺失细胞状态检测，传统方法在多数场景仍具竞争力，为理性应用scFM提供了基础。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Single-cell foundation models (scFMs) have been widely promoted as a unifying paradigm for transcriptomic analysis, yet whether large-scale pretraining translates into reproducible biological advantages remains unclear. Their adoption is further hindered by heterogeneous implementations, preprocessing requirements, and computational environments. Here we develop a unified, automated, and reproducible framework for standardized deployment and controlled evaluation of scFMs across datasets, computational environments, training regimes, and downstream analyses, substantially lowering the technical barriers to their use. Leveraging this framework, we systematically investigate thirteen scFMs alongside established methods across nearly one hundred datasets spanning diverse biological contexts. Our analyses reveal clear practical boundaries to scFM utility. First, increased model scale, architectural complexity, pretraining corpus size, or input encoding does not consistently translate into superior downstream performance. Instead, measurable properties of embedding geometry provide a model-agnostic, representation-level explanation for differences in zero-shot performance across diverse model families. Second, the benefits of pretrained representations depend strongly on the biological and supervision regime: scFMs provide their clearest advantages under extremely limited supervision, particularly for rare-cell annotation and open-set detection of source-absent cell states, whereas established methods remain competitive or preferable in most other settings. Task-matched analyses further show that scFM representations transfer inconsistently to spatial-domain recovery, while their gene embeddings capture broad functional relatedness without reliably recovering context-specific regulatory relationships. Together, these results establish that scFM utility is neither universal nor determined simply by model scale alone, but varies with learned representation geometry, biological context, and supervision. By combining reproducible deployment with large-scale empirical and mechanistic investigation, our framework provides a principled foundation for determining when foundation-model pretraining offers genuine practical value and when simpler approaches remain sufficient.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.01.06.698060&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.01.06.698060&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.01.06.698060&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.01.06.698060&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.01.06.698060&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.01.06.698060&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.01.06.698060&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.01.06.698060&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.01.06.698060&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<h2 class="trend-title">今日推荐文献价值总结</h2>
+<p class="trend-layer">趋势分析层 · 基于今日 Must Read/Important 论文 AI 生成（无则取评分 Top 5）</p>
+<div class="trend-overview">今日暂无足够的评分数据生成趋势总结，以下为按综合评分排序的推荐文献。</div>
+
+<h2 class="submit-title">告诉我你想看什么</h2>
+<p class="submit-layer">提交后次日检索即生效 · 数据保存在本机（127.0.0.1:8710），经 GitHub 同步进入每日流水线</p>
+
+<div class="submit-card">
+  <h3>新增关键词</h3>
+  <p>有想看但没收到的方向？直接填写提交，次日检索即生效。<br>如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）</p>
+  <textarea id="kw-input" rows="2" placeholder="CRISPR 递送, 单细胞测序"></textarea>
+  <button class="submit-btn" id="kw-submit">提交关键词</button><span class="submit-status" id="kw-status"></span>
+</div>
+
+<div class="submit-card">
+  <h3>用文献优化关键词</h3>
+  <p>粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效。</p>
+  <textarea id="papers-input" rows="4" placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+  <button class="submit-btn" id="papers-submit">提交文献</button><span class="submit-status" id="papers-status"></span>
+</div>
+
+<p class="footer">Research Radar · 按日期归档：<a href="../index.html">全部日报列表</a><br>
+反馈数据写入仓库（云端 Worker 优先，本机 127.0.0.1:8710 回退），用于持续优化推荐与关键词权重</p>
+</div>
+
+<script>
+// 优先走 Cloudflare Worker（云端直写仓库），部署前占位符未替换时自动跳过；
+// Worker 不通时回退本机 feedback/server.py（127.0.0.1:8710）。
+var WORKER_URL = 'https://WORKER_URL_PLACEHOLDER.workers.dev';
+var WORKER_KEY = 'APP_KEY_PLACEHOLDER';
+var SERVERS = [];
+if (WORKER_URL.indexOf('PLACEHOLDER') === -1 && WORKER_KEY.indexOf('PLACEHOLDER') === -1) {
+  SERVERS.push({ base: WORKER_URL, key: WORKER_KEY });
+}
+SERVERS.push({ base: 'http://127.0.0.1:8710', key: null });
+var FAIL_HINT = '记录失败：云端与本机反馈服务均不可达（feedback/server.py）';
+
+// pathAndQuery 形如 '/feedback?paper_id=x&rating=good'；依次尝试各服务器，
+// 第一个成功的即返回，全部失败抛错。
+async function send(pathAndQuery) {
+  var lastErr = null;
+  for (var i = 0; i < SERVERS.length; i++) {
+    var s = SERVERS[i];
+    var url = s.base + pathAndQuery + (s.key ? '&k=' + encodeURIComponent(s.key) : '');
+    try {
+      var resp = await fetch(url, { method: 'GET' });
+      if (resp.ok || resp.status === 204) { return resp; }
+      lastErr = new Error('HTTP ' + resp.status);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw (lastErr || new Error('no server'));
+}
+
+// data-url 属性里存的是完整本机 URL，拆出 path+query 以适配多服务器。
+function pathOf(fullUrl) {
+  try {
+    var u = new URL(fullUrl);
+    return u.pathname + u.search;
+  } catch (e) {
+    return fullUrl;
+  }
+}
+
+document.querySelectorAll('.fb-btn').forEach(function (btn) {
+  btn.addEventListener('click', async function () {
+    var row = btn.closest('.fb-row');
+    var status = row.querySelector('.fb-status');
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(btn.dataset.url));
+      row.querySelectorAll('.fb-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录 ✓';
+      status.className = 'fb-status ok';
+      if (btn.dataset.url.indexOf('rating=bad') !== -1) {
+        var card = btn.closest('.card');
+        var rr = card ? card.querySelector('.reason-row') : null;
+        if (rr) { rr.style.display = 'flex'; }
+      }
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+});
+
+function wireReasonBtn(btn) {
+  btn.addEventListener('click', async function () {
+    var rr = btn.closest('.reason-row');
+    var status = rr.querySelector('.reason-status');
+    var url = btn.dataset.url;
+    if (btn.classList.contains('reason-custom')) {
+      var input = rr.querySelector('.reason-input');
+      var text = (input.value || '').trim();
+      if (!text) { status.textContent = '请先填写原因'; status.className = 'fb-status fail'; return; }
+      url = btn.dataset.base + encodeURIComponent(text);
+    }
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(url));
+      rr.querySelectorAll('.reason-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录原因 ✓';
+      status.className = 'fb-status ok';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+}
+document.querySelectorAll('.reason-btn').forEach(wireReasonBtn);
+
+function wireSubmit(btnId, inputId, statusId, path) {
+  var btn = document.getElementById(btnId);
+  if (!btn) { return; }
+  btn.addEventListener('click', async function () {
+    var input = document.getElementById(inputId);
+    var status = document.getElementById(statusId);
+    var text = (input.value || '').trim();
+    if (!text) { status.textContent = '请先填写内容'; status.className = 'submit-status fail'; return; }
+    status.textContent = '提交中…';
+    status.className = 'submit-status pending';
+    try {
+      await send(path + encodeURIComponent(text));
+      status.textContent = '已提交 ✓ 次日检索生效';
+      status.className = 'submit-status ok';
+      input.value = '';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'submit-status fail';
+    }
+  });
+}
+wireSubmit('kw-submit', 'kw-input', 'kw-status', '/keywords?text=');
+wireSubmit('papers-submit', 'papers-input', 'papers-status', '/keyword_papers?ids=');
+</script>
+</body>
+</html>
