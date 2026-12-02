@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Literature Intelligence Report · 2026-12-02</title>
+<style>
+  body { font-family: -apple-system, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+         background: #f2f4f8; color: #222; margin: 0; padding: 28px 16px 64px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .subtitle { color: #66788c; font-size: 13px; margin: 0 0 18px; line-height: 1.7; }
+  .overview { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+              border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.7;
+              margin-bottom: 22px; }
+  /* 分区标题（图谱/研究/计算）与图谱质量小字；section-empty 为空分区占位提示 */
+  .section-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px;
+                   padding-bottom: 6px; border-bottom: 1px solid #e3eaf3; }
+  .section-empty { font-size: 13px; color: #98a4b0; margin: 6px 0 16px; }
+  .atlas-info { font-size: 12px; color: #8a97a5; margin: 4px 0; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #e0e5ec; border-radius: 10px;
+          padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(20,40,80,.05); }
+  .card.c-must { border-left: 5px solid #c0392b; }
+  .card.c-important { border-left: 5px solid #e67e22; }
+  .card.c-relate { border-left: 5px solid #8a97a5; }
+  .card-head { font-size: 12px; color: #8a97a5; margin-bottom: 8px; }
+  .rank { font-weight: bold; color: #333; margin-right: 10px; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 10px;
+           color: #fff; font-weight: bold; vertical-align: middle; }
+  .badge.b-must { background: #c0392b; }
+  .badge.b-important { background: #e67e22; }
+  .badge.b-relate { background: #8a97a5; }
+  .score { color: #0b5cad; font-weight: bold; margin-left: 10px; }
+  .title-en { font-size: 16px; font-weight: bold; line-height: 1.5; margin: 6px 0; }
+  .title-en a { color: #112233; text-decoration: none; }
+  .title-en a:hover { color: #0b5cad; text-decoration: underline; }
+  .title-cn { font-size: 14px; color: #555; line-height: 1.6; margin: 2px 0 8px; }
+  .one-line { font-size: 14px; color: #333; line-height: 1.7; margin: 6px 0; }
+  .meta { color: #66788c; font-size: 12px; margin: 4px 0; line-height: 1.7; }
+  .meta a { color: #0b5cad; text-decoration: none; }
+  .keywords { color: #7a6f9b; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #e0e5ec; padding-top: 10px; }
+  details.card-details summary { cursor: pointer; font-size: 13px; color: #0b5cad;
+                                 user-select: none; }
+  .d-block { font-size: 14px; color: #333; line-height: 1.8; margin: 10px 0; }
+  .d-block .lbl { color: #0b5cad; font-weight: bold; }
+  .en-abstract { font-size: 13px; color: #666; line-height: 1.7; margin: 10px 0 4px;
+                 padding: 8px 12px; border-left: 4px solid #ccd6e2;
+                 background: #f7f9fc; border-radius: 0 6px 6px 0; }
+  .fb-row { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e0e5ec;
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fb-btn { font-size: 12px; padding: 5px 14px; border: 1px solid #0b5cad;
+            border-radius: 14px; color: #0b5cad; background: #fff; cursor: pointer; }
+  .fb-btn:hover { background: #eef4fb; }
+  .fb-btn.selected { background: #0b5cad; color: #fff; }
+  .reason-row { margin-top: 8px; display: none; flex-wrap: wrap; gap: 6px; align-items: center;
+                font-size: 12px; color: #66788c; }
+  .reason-btn { font-size: 12px; padding: 3px 10px; border: 1px solid #c9a0a0;
+                border-radius: 12px; color: #a05252; background: #fff; cursor: pointer; }
+  .reason-btn:hover { background: #faf0f0; }
+  .reason-btn.selected { background: #a05252; color: #fff; border-color: #a05252; }
+  .reason-input { font-size: 12px; padding: 3px 8px; border: 1px solid #d5dce4;
+                  border-radius: 6px; width: 130px; }
+  .fb-status { font-size: 12px; margin-left: 4px; }
+  .fb-status.ok { color: #1a7f37; }
+  .fb-status.fail { color: #c0392b; }
+  .fb-status.pending { color: #8a97a5; }
+  .trend-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px; }
+  .trend-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .trend-overview { font-size: 14px; line-height: 1.7; background: #fff;
+                    border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+                    border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 14px; }
+  .trend-block { background: #fff; border: 1px solid #e4e9ef; border-radius: 8px;
+                 padding: 12px 16px; margin: 12px 0; font-size: 14px; line-height: 1.7; }
+  .trend-block-title { font-size: 14px; font-weight: bold; color: #0b5cad; margin: 0 0 8px; }
+  .trend-dir { margin: 6px 0; }
+  .trend-dir-no { display: inline-block; font-weight: bold; color: #0b5cad; margin-right: 8px; }
+  .trend-text { margin: 0; }
+  .submit-title { font-size: 18px; color: #0b5cad; margin: 34px 0 4px; }
+  .submit-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .submit-card { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #1a7f37;
+                 border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+  .submit-card h3 { font-size: 15px; margin: 0 0 6px; color: #222; }
+  .submit-card p { font-size: 13px; color: #66788c; margin: 0 0 10px; line-height: 1.6; }
+  .submit-card textarea { width: 100%; box-sizing: border-box; font-size: 13px;
+                          padding: 8px 10px; border: 1px solid #d5dce4; border-radius: 6px;
+                          resize: vertical; font-family: inherit; }
+  .submit-btn { margin-top: 8px; font-size: 13px; padding: 6px 18px; border: none;
+                border-radius: 14px; color: #fff; background: #1a7f37; cursor: pointer; }
+  .submit-btn:hover { background: #15692e; }
+  .submit-status { font-size: 12px; margin-left: 10px; }
+  .submit-status.ok { color: #1a7f37; }
+  .submit-status.fail { color: #c0392b; }
+  .submit-status.pending { color: #8a97a5; }
+  .footer { text-align: center; color: #9aa5b1; font-size: 12px; margin-top: 40px;
+            line-height: 1.8; }
+  .footer a { color: #0b5cad; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Daily Literature Intelligence Report · 2026-12-02</h1>
+<p class="subtitle">论文详情卡片 · 每卡可展开详情，卡底一键反馈（点击即记录，不跳转页面）· 文末为今日推荐文献价值总结与关键词提交</p>
+
+<div class="overview">今日推送 4 篇（Must Read 0 · Important 4 · Relate 0）· 命中关键词 12 个</div>
+
+<h2 class="section-title">新物种单细胞图谱</h2>
+<p class="section-empty">今日暂无新物种单细胞图谱发布。</p>
+<h2 class="section-title">单细胞与空间生物学</h2>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 1</span><span class="badge b-important">Important</span><span class="score">5.77</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42372683/" target="_blank" rel="noopener">Early-life low-dose lead exposure impairs synaptic development via epigenetic repression of the PI3K/AKT/mTOR signaling pathway.</a></div>
+  <div class="title-cn">生命早期低剂量铅暴露通过表观遗传抑制PI3K/AKT/mTOR信号通路损害突触发育</div>
+  <div class="one-line">为解决慢性低水平铅暴露如何损害小鼠脑发育问题，作者用整合转录组、表观基因组和形态学方法，发现其通过表观遗传抑制PI3K/AKT/mTOR通路并导致突触与认知缺陷。</div>
+  
+  <div class="meta">Ecotoxicology and environmental safety · 2026-06-29</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Choi Y, Oh JM, Lee SM, Kim N, Jung H, Choi HJ, Kim Y</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1016/j.ecoenv.2026.120438">10.1016/j.ecoenv.2026.120438</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42372683/">https://pubmed.ncbi.nlm.nih.gov/42372683/</a></div><div class="d-block keywords">命中关键词：brain development, neurodevelopment, brain, neuron</div><div class="d-block"><span class="lbl">推荐理由：</span>论文聚焦小鼠铅暴露导致的神经发育毒性与表观遗传机制，与脑演化、跨物种细胞类型同源及单细胞比较研究关联很弱。</div><div class="d-block"><span class="lbl">中文全摘要：</span>针对低于现行安全标准的慢性低剂量铅暴露是否影响脑发育这一问题，作者在小鼠中结合行为学、海马CA1神经元形态分析以及整合转录组和表观基因组分析展开研究。结果显示，50 ppm饮水铅暴露使血铅达3.6±1.6 ng/dL，并导致活动下降、重复行为改变和工作记忆受损；同时引起CA1基底树突缩短与分支减少。分子层面出现神经发育基因高甲基化和下调，PI3K/AKT/mTOR轴及突触蛋白表达受抑，提示痕量铅即可通过非炎症机制干扰神经发育。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>High-dose lead (Pb) exposure is known to trigger neuroinflammation and glial activation; however, underlying the effects of chronic, low-level Pb exposure affects brain development remain poorly understood. In this study, we investigated whether exposure to a sub-threshold concentration of Pb (50 ppm in drinking water), resulting in blood Pb levels (3.6 ± 1.6 ng/dL) well below current international safety standards, can impair neurodevelopment in mice using an integrative multi-omic and morphological approach. Chronic early-life exposure led to significant behavioral abnormalities, including reduced locomotor activity, altered repetitive behaviors, and deficits in working memory. Morphological analyses revealed region-specific dendritic atrophy in hippocampal CA1 neurons, characterized by shortened and less-branched basal dendrites, consistent with impaired hippocampal circuitry. Integrated transcriptomic and epigenomic profiling identified coordinated hypermethylation and downregulation of neurodevelopmental genes such as Rpl26, and Ube2r2. These epigenetic changes converged on suppression of the PI3K/AKT/mTOR signaling axis, as evidenced by the reduced phosphorylation of PI3K, AKT, mTOR, and GSK-3β, alongside reduced expression of essential synaptic proteins (Synapsin I, PSD95, and TrkB). In parallel, the downregulation of NF-κB and COX-2 indicated that these molecular and behavioral abnormalities arose through a non-inflammatory mechanism distinct from classical Pb-induced gliosis. Together, our findings demonstrate that even trace Pb exposure can disrupt neurodevelopment through epigenetic repression and signaling dysregulation, resulting in lasting synaptic and cognitive deficits. These results highlight the exceptional vulnerability of the developing brain to environmental Pb levels and underscore the urgent need to re-evaluate current global safety thresholds to ensure neurodevelopmental protection.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.ecoenv.2026.120438&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.ecoenv.2026.120438&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.ecoenv.2026.120438&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.ecoenv.2026.120438&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.ecoenv.2026.120438&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.ecoenv.2026.120438&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.ecoenv.2026.120438&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.ecoenv.2026.120438&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.ecoenv.2026.120438&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 2</span><span class="badge b-important">Important</span><span class="score">5.5</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42493662/" target="_blank" rel="noopener">A versatile platform for two-photon neuronal population voltage imaging across cortical depths.</a></div>
+  <div class="title-cn">一种可在不同皮层深度进行双光子神经元群体电压成像的多功能平台</div>
+  <div class="one-line">为解决GEVI信噪比低、漂白快、难规模化问题，作者开发侧向-时间复用的FlatMux双光子平台，实现2kHz高速、500µm深层及双平面皮层放电成像。</div>
+  
+  <div class="meta">Nature methods · 2026-07-23</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Guo J, Barber K, Frechou MA, Lu S, Demas J, Chen D, Yang S, McDonald AJ, Land MA, St-Pierre F, Vaziri A</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1038/s41592-026-03158-y">10.1038/s41592-026-03158-y</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42493662/">https://pubmed.ncbi.nlm.nih.gov/42493662/</a></div><div class="d-block keywords">命中关键词：brain, neuron</div><div class="d-block"><span class="lbl">推荐理由：</span>该文为哺乳动物皮层双光子电压成像的光学技术平台，与研究者关注的脑演化、单细胞转录组及跨物种细胞类型同源性研究几乎无交集。</div><div class="d-block"><span class="lbl">中文全摘要：</span>基因编码电压指示剂（GEVI）可高时空分辨记录遗传特异性神经元群体放电，但快动态、低信噪比、易光漂白及采集方案不足限制其规模化。作者提出基于灵活侧向-时间复用（FlatMux）的双光子成像系统，可重构为大视场、2 kHz高速、500 µm深层、L2/3与L4双平面同步及高信噪比亚阈值记录等模式，并最小化像素串扰与漂白，有望推动哺乳动物皮层大群体神经元单放电、单试次水平的复杂脑功能研究。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Genetically encoded voltage indicators have emerged as a tool for resolving neuronal spiking activity with high spatiotemporal resolution within genetically specific populations; however, their fast temporal dynamics, low signal-to-noise ratio (SNR) and fast photobleaching have posed substantial challenges limiting their broader utility and, together with suboptimal optical acquisition schemes, preventing their efficient scale-up to larger neuronal populations. Here we introduce a versatile, scalable, spatiotemporally and energetically efficient two-photon optical imaging system scheme based on a flexible lateral-temporal multiplexing (FlatMux) platform. We demonstrate FlatMux&#x27;s capability and its flexible reconfigurability for meeting different recording requirements. This includes a large field-of-view mode, a 2-kHz high-speed mode, a deep-tissue imaging mode allowing recordings of cortical spiking activity at up to 500-µm depth, a dual-plane imaging mode allowing for simultaneous recording of population spiking activity of neurons in cortical L2/3 and L4, and a high-SNR imaging mode for recording of subthreshold neuronal activity and high-SNR spiking activity, all while minimizing pixel crosstalk and bleaching. Thus, FlatMux meets the challenging demands of multiphoton voltage imaging across the mammalian cortex and can be expected to enable a range of studies of complex brain functions at single-spike and single-trial level for large neuronal populations.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41592-026-03158-y&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41592-026-03158-y&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41592-026-03158-y&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41592-026-03158-y&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41592-026-03158-y&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41592-026-03158-y&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41592-026-03158-y&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41592-026-03158-y&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41592-026-03158-y&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 3</span><span class="badge b-important">Important</span><span class="score">5.49</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42487023/" target="_blank" rel="noopener">Cross-task, explainable and real-time decoding of human emotion states by integrating gray and white matter intracranial neural activity.</a></div>
+  <div class="title-cn">整合灰质与白质颅内神经活动实现跨任务、可解释、实时的人类情绪状态解码</div>
+  <div class="one-line">为解决情绪状态颅内解码性能、泛化性与实时性不足问题，作者基于18人iEEG构建个性化深度学习模型并融合灰质与白质信号，实现高效价-唤醒度跨任务解码及中脑边缘-丘脑-皮层亚网络解析。</div>
+  
+  <div class="meta">Nature computational science · 2026-07-22</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Yang Y, Chen W, Chen Y, Ding L, Zhang C, Jiang H, Zhu Z, Guo X, Wang S, Pan G, Wei N, Hu S, Zhu J, Wang Y</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1038/s43588-026-01021-w">10.1038/s43588-026-01021-w</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42487023/">https://pubmed.ncbi.nlm.nih.gov/42487023/</a></div><div class="d-block keywords">命中关键词：brain, neural, deep learning</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦人类颅内脑电情绪解码与脑机接口应用，与研究者的脑演化、单细胞转录组及跨物种细胞类型同源比较方向基本无关。</div><div class="d-block"><span class="lbl">中文全摘要：</span>情感脑机接口需要高性能、跨任务泛化、可解释且可实时运行的解码模型。作者同步记录18名个体两项情绪诱发任务中的颅内脑电（iEEG）及效价-唤醒自评分，构建个性化深度学习解码模型，连续解码效价与唤醒状态并超越既往EEG/iEEG方法；整合灰质与白质信号显著提升性能并实现跨任务泛化，揭示编码效价与唤醒的共享及偏好的中脑边缘-丘脑-皮层亚网络，并在4名新个体中实现稳健实时解码，为闭环情感障碍治疗与可部署脑机接口奠定基础。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Decoding human emotion states from intracranial neural activity is key in developing affective brain-computer interfaces and new therapies for affective disorders. However, real-world application of decoding requires high performance that integrates neural activity from both gray and white matter, stable generalization across different contexts, sufficient neural encoding explainability and robust real-time implementation, all of which remain elusive. Here we simultaneously recorded intracranial electroencephalogram (iEEG) and abundant self-rated valence and arousal scores across two emotion-eliciting tasks in 18 individuals. We then developed personalized decoding models within a deep learning framework, achieving high-performance decoding of continuous valence and arousal states and improving on the performance of prior EEG and iEEG decoding. Critically, the models substantially improved performance by integrating gray and white matter signals and demonstrated cross-task generalization. The models further revealed shared and preferred mesolimbic-thalamo-cortical subnetworks encoding valence and arousal, showing neurophysiological explainability. Finally, the models realized robust real-time decoding in four new individuals. Our results have implications for advancing emotion decoding neurotechnology toward deployable affective brain-computer interfaces and closed-loop therapeutic systems for affective disorders.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s43588-026-01021-w&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s43588-026-01021-w&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s43588-026-01021-w&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s43588-026-01021-w&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s43588-026-01021-w&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s43588-026-01021-w&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s43588-026-01021-w&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s43588-026-01021-w&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s43588-026-01021-w&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 4</span><span class="badge b-important">Important</span><span class="score">5.46</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42490440/" target="_blank" rel="noopener">Neuromorphic tissues: Soft biomolecular networks for brain-inspired temporal computing.</a></div>
+  <div class="title-cn">类神经形态组织：用于类脑时序计算的软生物分子网络</div>
+  <div class="one-line">为解决物理储备池缺乏内在递归、难以处理时序信号的问题，作者构建由含电压门控离子通道的脂质膜互连水性微腔的软生物分子网络，实现无外部反馈的物理递归并准确预测NARMA-10与Lorenz吸引子。</div>
+  
+  <div class="meta">Science advances · 2026-07-24</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Armendarez NX, Mohamed AS, Hasan MS, Najem JS</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1126/sciadv.aed0971">10.1126/sciadv.aed0971</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42490440/">https://pubmed.ncbi.nlm.nih.gov/42490440/</a></div><div class="d-block keywords">命中关键词：brain, neuron</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文属类脑计算与软材料工程领域，仅以脑启发原理构建仿生离子通道网络，不涉及脑演化、细胞类型同源或单细胞转录组学，与研究者方向基本无关。</div><div class="d-block"><span class="lbl">中文全摘要：</span>大脑依靠密集互连与递归反馈高效处理时序信息。受此启发，作者提出类神经形态组织——由细胞大小的水性隔室经含电压门控离子通道的脂质膜互连构成的软生物分子网络。电流刺激使界面膜极化直至通道激活，瞬态转变为导电突触以耦合相邻节点，产生内在物理递归，无需外部反馈电路即可编码、传播与重构时变信号。实验与建模表明其具有储备池计算的非线性、衰退记忆与递归动力学特征，可准确预测NARMA-10和Lorenz吸引子，提示空间互连可增强物理储备池计算能力，软自组装材料是构建此类系统的有前景平台。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Brains achieve extraordinary efficiency in processing temporal information through dense interconnectivity and recurrent feedback among neurons. Inspired by this principle, we introduce neuromorphic tissues-soft biomolecular networks comprising cell-sized aqueous compartments interconnected by lipid membranes containing voltage-gated ion channels. When a compartment is electrically stimulated by current injection, the membranes separating it from neighboring compartments polarize until channel activation occurs, transiently transforming the interface into a conductive synapse that couples adjacent nodes. These dynamics generate intrinsic physical recurrence, enabling the network to encode, propagate, and reconstruct time-dependent signals without external feedback circuitry. Experiments and modeling demonstrate nonlinear, fading-memory, and recurrent dynamics characteristic of reservoir computing, enabling accurate prediction of nonlinear and chaotic sequences such as NARMA-10 and the Lorenz attractor. This work suggests that spatial interconnectivity can enhance the computational capabilities of physical reservoirs and highlights soft, self-assembled materials as a promising platform for implementing such interconnected systems.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aed0971&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aed0971&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aed0971&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aed0971&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aed0971&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aed0971&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aed0971&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aed0971&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aed0971&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<h2 class="trend-title">今日推荐文献价值总结</h2>
+<p class="trend-layer">趋势分析层 · 基于今日 Must Read/Important 论文 AI 生成（无则取评分 Top 5）</p>
+<div class="trend-overview">今日暂无足够的评分数据生成趋势总结，以下为按综合评分排序的推荐文献。</div>
+
+<h2 class="submit-title">告诉我你想看什么</h2>
+<p class="submit-layer">提交后次日检索即生效 · 数据保存在本机（127.0.0.1:8710），经 GitHub 同步进入每日流水线</p>
+
+<div class="submit-card">
+  <h3>新增关键词</h3>
+  <p>有想看但没收到的方向？直接填写提交，次日检索即生效。<br>如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）</p>
+  <textarea id="kw-input" rows="2" placeholder="CRISPR 递送, 单细胞测序"></textarea>
+  <button class="submit-btn" id="kw-submit">提交关键词</button><span class="submit-status" id="kw-status"></span>
+</div>
+
+<div class="submit-card">
+  <h3>用文献优化关键词</h3>
+  <p>粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效。</p>
+  <textarea id="papers-input" rows="4" placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+  <button class="submit-btn" id="papers-submit">提交文献</button><span class="submit-status" id="papers-status"></span>
+</div>
+
+<p class="footer">Research Radar · 按日期归档：<a href="../index.html">全部日报列表</a><br>
+反馈数据写入仓库（云端 Worker 优先，本机 127.0.0.1:8710 回退），用于持续优化推荐与关键词权重</p>
+</div>
+
+<script>
+// 优先走 Cloudflare Worker（云端直写仓库），部署前占位符未替换时自动跳过；
+// Worker 不通时回退本机 feedback/server.py（127.0.0.1:8710）。
+var WORKER_URL = 'https://WORKER_URL_PLACEHOLDER.workers.dev';
+var WORKER_KEY = 'APP_KEY_PLACEHOLDER';
+var SERVERS = [];
+if (WORKER_URL.indexOf('PLACEHOLDER') === -1 && WORKER_KEY.indexOf('PLACEHOLDER') === -1) {
+  SERVERS.push({ base: WORKER_URL, key: WORKER_KEY });
+}
+SERVERS.push({ base: 'http://127.0.0.1:8710', key: null });
+var FAIL_HINT = '记录失败：云端与本机反馈服务均不可达（feedback/server.py）';
+
+// pathAndQuery 形如 '/feedback?paper_id=x&rating=good'；依次尝试各服务器，
+// 第一个成功的即返回，全部失败抛错。
+async function send(pathAndQuery) {
+  var lastErr = null;
+  for (var i = 0; i < SERVERS.length; i++) {
+    var s = SERVERS[i];
+    var url = s.base + pathAndQuery + (s.key ? '&k=' + encodeURIComponent(s.key) : '');
+    try {
+      var resp = await fetch(url, { method: 'GET' });
+      if (resp.ok || resp.status === 204) { return resp; }
+      lastErr = new Error('HTTP ' + resp.status);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw (lastErr || new Error('no server'));
+}
+
+// data-url 属性里存的是完整本机 URL，拆出 path+query 以适配多服务器。
+function pathOf(fullUrl) {
+  try {
+    var u = new URL(fullUrl);
+    return u.pathname + u.search;
+  } catch (e) {
+    return fullUrl;
+  }
+}
+
+document.querySelectorAll('.fb-btn').forEach(function (btn) {
+  btn.addEventListener('click', async function () {
+    var row = btn.closest('.fb-row');
+    var status = row.querySelector('.fb-status');
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(btn.dataset.url));
+      row.querySelectorAll('.fb-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录 ✓';
+      status.className = 'fb-status ok';
+      if (btn.dataset.url.indexOf('rating=bad') !== -1) {
+        var card = btn.closest('.card');
+        var rr = card ? card.querySelector('.reason-row') : null;
+        if (rr) { rr.style.display = 'flex'; }
+      }
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+});
+
+function wireReasonBtn(btn) {
+  btn.addEventListener('click', async function () {
+    var rr = btn.closest('.reason-row');
+    var status = rr.querySelector('.reason-status');
+    var url = btn.dataset.url;
+    if (btn.classList.contains('reason-custom')) {
+      var input = rr.querySelector('.reason-input');
+      var text = (input.value || '').trim();
+      if (!text) { status.textContent = '请先填写原因'; status.className = 'fb-status fail'; return; }
+      url = btn.dataset.base + encodeURIComponent(text);
+    }
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(url));
+      rr.querySelectorAll('.reason-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录原因 ✓';
+      status.className = 'fb-status ok';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+}
+document.querySelectorAll('.reason-btn').forEach(wireReasonBtn);
+
+function wireSubmit(btnId, inputId, statusId, path) {
+  var btn = document.getElementById(btnId);
+  if (!btn) { return; }
+  btn.addEventListener('click', async function () {
+    var input = document.getElementById(inputId);
+    var status = document.getElementById(statusId);
+    var text = (input.value || '').trim();
+    if (!text) { status.textContent = '请先填写内容'; status.className = 'submit-status fail'; return; }
+    status.textContent = '提交中…';
+    status.className = 'submit-status pending';
+    try {
+      await send(path + encodeURIComponent(text));
+      status.textContent = '已提交 ✓ 次日检索生效';
+      status.className = 'submit-status ok';
+      input.value = '';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'submit-status fail';
+    }
+  });
+}
+wireSubmit('kw-submit', 'kw-input', 'kw-status', '/keywords?text=');
+wireSubmit('papers-submit', 'papers-input', 'papers-status', '/keyword_papers?ids=');
+</script>
+</body>
+</html>
