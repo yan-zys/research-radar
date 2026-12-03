@@ -36,10 +36,18 @@ jobs:
           python -m venv venv
           venv/bin/pip install -r requirements.txt
 
-      - name: 写入 .env（来自 Secret ENV_FILE，内容为整份 .env 文本）
+      - name: 写入 .env（来自独立 Secret）
         run: |
-          # 使用 base64 解码将 secret 内容写入 .env 文件，避免多行 env 变量被截断
-          echo "${{ secrets.ENV_FILE }}" | base64 -d > .env
+          # 从独立 Secret 写入 .env 文件，避免多行 env 变量被截断
+          cat > .env << 'EOF'
+          KIMI_API_KEY=${{ secrets.KIMI_API_KEY }}
+          SMTP_HOST=${{ secrets.SMTP_HOST }}
+          SMTP_PORT=${{ secrets.SMTP_PORT }}
+          SMTP_USER=${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD=${{ secrets.SMTP_PASSWORD }}
+          MAIL_TO=${{ secrets.MAIL_TO }}
+          USER_NAME=${{ secrets.USER_NAME }}
+          EOF
           # 验证关键配置是否写入
           echo "=== .env 文件内容（脱敏）==="
           grep -E "^(KIMI_API_KEY|SMTP_|MAIL_TO|USER_NAME)" .env | sed 's/=.*$/=***/' || echo "警告：关键配置可能未写入"
