@@ -38,20 +38,14 @@ jobs:
 
       - name: 写入 .env（来自 Secret ENV_FILE，内容为整份 .env 文本）
         run: |
-          # 使用 Python 写入 .env 文件，避免 shell 转义问题
-          python3 -c "
-          import os
-          content = os.environ.get('ENV_FILE_CONTENT', '')
-          with open('.env', 'w', encoding='utf-8') as f:
-              f.write(content)
-          print(f'.env 文件已写入，大小: {len(content)} 字节')
-          "
+          # 直接将 secret 内容写入 .env 文件
+          cat > .env << 'ENV_EOF'
+          ${{ secrets.ENV_FILE }}
+          ENV_EOF
           # 验证关键配置是否写入
           echo "=== .env 文件内容（脱敏）==="
           grep -E "^(KIMI_API_KEY|SMTP_|MAIL_TO|USER_NAME)" .env | sed 's/=.*$/=***/' || echo "警告：关键配置可能未写入"
           echo "=== 配置完成 ==="
-        env:
-          ENV_FILE_CONTENT: ${{ secrets.ENV_FILE }}
 
       - name: 运行日报流水线（抓取→过滤→评分→排序→日报/周报/月报→反馈学习）
         run: bash daily_run.sh
