@@ -224,8 +224,13 @@ def compute_scores(rows, weights: dict, kw_config: dict, ai_veto: float = 3.0,
         tv = {}
     max_rule = max((e["rule_score"] for e in enriched), default=0) or 1
     for e in enriched:
+        # AI 语义高度相关（≥9）时，rule_score 保底：取原始 rule_score 与
+        # max_rule*0.6 的较大值，避免关键词未命中导致 research_relevance 被严重拉低
+        raw_rule = e["rule_score"]
+        if float(e["ai_score"]) >= 9.0:
+            raw_rule = max(raw_rule, max_rule * 0.6)
         dims = {
-            "research_relevance": e["rule_score"] / max_rule * 10,
+            "research_relevance": raw_rule / max_rule * 10,
             "ai_semantic_relevance": float(e["ai_score"]),
             "journal_influence": journal_score(e["journal"]),
             "trend_value": tv.get(e["paper_id"], 0.0),
