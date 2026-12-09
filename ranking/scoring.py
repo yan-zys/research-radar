@@ -112,7 +112,7 @@ ATLAS_TITLE_BLOCK = (
 
 def is_atlas_candidate(title: str, text_lower: str) -> bool:
     """新动物单细胞图谱的标题启发式兜底（AI 分区 section=="atlas" 之外的保险）：
-    标题含 atlas + 文本命中单细胞组学锚点 + 文本命中领域信号（神经系统/演化/
+    标题含 atlas 或 cell type + 文本命中单细胞组学锚点 + 文本命中领域信号（神经系统/演化/
     非模式动物/全生物体）且标题无排除信号（植物/微生物/计算方法/人类疾病）。
 
     图谱论文若未过 paper_analyzer（section 为 NULL），不能仅凭关键词分被埋成
@@ -120,9 +120,15 @@ def is_atlas_candidate(title: str, text_lower: str) -> bool:
     只匹配标题（摘要里 evolution/origin/comparative 太常见，会误捞人类关节
     图谱、植物种子图谱等——同日二版启发式的教训）；未命中领域信号的模式
     动物组织图谱（如 mouse ovary）走正常评分。
+    
+    2026-12-08 扩展：标题含 "cell type" + 单细胞组学锚点 + 领域信号 也视为图谱候选
+    （如 "Rapid diversification of neural cell types during evolution" 是半索动物
+    单细胞图谱，标题无 atlas 但有 cell type）。
     """
     t = (title or "").lower()
-    return ("atlas" in t
+    # 图谱标题信号：atlas 或 cell type（须同时命中组学锚点和领域信号）
+    title_signal = "atlas" in t or "cell type" in t
+    return (title_signal
             and any(a in text_lower for a in ATLAS_SC_ANCHORS)
             and any(a in t for a in ATLAS_DOMAIN)
             and not any(a in t for a in ATLAS_TITLE_BLOCK))
@@ -360,6 +366,7 @@ def run(conn, weights: dict, kw_config: dict, run_date=None, top_n: int = 15,
         for r in rows:
             is_tj = (r["journal"] or "").strip().lower() in tj_names
             veto = r["ai_score"] is not None and float(r["ai_score"]) < ai_veto
+            ai_high = r["ai_score"] is not None and float(r["ai_score"]) >= 9.0
             if (section_of(r) == "atlas"
                     or is_atlas_candidate(r["title"], texts[r["paper_id"]])):
                 # atlas（新动物单细胞图谱）：必推送、排最前
@@ -371,6 +378,10 @@ def run(conn, weights: dict, kw_config: dict, run_date=None, top_n: int = 15,
                 tier = "C" if (r["passed_filter"] == 1 or is_tj) else None
             elif core_hit(r["paper_id"]):
                 # core 命中与 atlas 同级：必推送、排最前
+                tier = "A0"
+            elif ai_high and section_of(r) == "research":
+                # AI 语义高度相关（≥9）且分区为 research 的论文：强制进入 A0 层
+                # 避免关键词未命中但 AI 判定高度相关的论文被埋没（2026-12-08 用户反馈）
                 tier = "A0"
             elif veto:
                 tier = "C" if (r["passed_filter"] == 1 or is_tj) else None
@@ -419,6 +430,43 @@ def run(conn, weights: dict, kw_config: dict, run_date=None, top_n: int = 15,
             if e["paper_id"] in chosen:
                 continue
             e["tier"] = "D"
+            top.append(e)
+            chosen.add(e["paper_id"])
+    # E 层：AI 高评分（≥9）且分区为 research/atlas 的历史论文，绕过 90 天限制
+    # 允许推送之前遗漏的重要论文（2026-12-08 用户反馈：高相关论文首次未推送）
+    if len(top) < top_n:
+        chosen = {e["paper_id"] for e in top}
+        e_rows = conn.execute(
+            "SELECT p.paper_id, p.title, p.abstract, p.journal, p.date as pub_date, "
+            "s.rule_score, s.ai_score, s.passed_filter, s.section "
+            "FROM papers p JOIN paper_scores s ON p.paper_id = s.paper_id "
+            "WHERE s.ai_score >= 9.0 AND s.section IN ('research', 'atlas') "
+            "AND p.paper_id NOT IN (SELECT paper_id FROM recommendations WHERE date = ?) "
+            "AND p.date < ? "
+            "ORDER BY s.ai_score DESC, p.date DESC LIMIT ?",
+            (d, d, top_n - len(top))
+        ).fetchall()
+        for r in e_rows:
+            if r["paper_id"] in chosen:
+                continue
+            e = {
+                "paper_id": r["paper_id"], "title": r["title"], "journal": r["journal"],
+                "rule_score": r["rule_score"] or 0, "ai_score": r["ai_score"],
+                "section": r["section"], "tier": "E",
+            }
+            # 计算总分（使用相同的 compute_scores 逻辑）
+            max_rule = max((ee["rule_score"] for ee in top), default=0) or 1
+            raw_rule = e["rule_score"]
+            if float(e["ai_score"]) >= 9.0:
+                raw_rule = max(raw_rule, max_rule * 0.6)
+            total = round(
+                raw_rule / max_rule * 10 * weights.get("research_relevance", 0) +
+                float(e["ai_score"]) * weights.get("ai_semantic_relevance", 0) +
+                journal_score(e["journal"]) * weights.get("journal_influence", 0),
+                2
+            )
+            e["total_score"] = total
+            e["grade"] = grade_of(total)
             top.append(e)
             chosen.add(e["paper_id"])
     conn.execute("DELETE FROM recommendations WHERE date = ?", (d,))
