@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Literature Intelligence Report · 2026-12-10</title>
+<style>
+  body { font-family: -apple-system, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+         background: #f2f4f8; color: #222; margin: 0; padding: 28px 16px 64px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .subtitle { color: #66788c; font-size: 13px; margin: 0 0 18px; line-height: 1.7; }
+  .overview { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+              border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.7;
+              margin-bottom: 22px; }
+  /* 分区标题（图谱/研究/计算）与图谱质量小字；section-empty 为空分区占位提示 */
+  .section-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px;
+                   padding-bottom: 6px; border-bottom: 1px solid #e3eaf3; }
+  .section-empty { font-size: 13px; color: #98a4b0; margin: 6px 0 16px; }
+  .atlas-info { font-size: 12px; color: #8a97a5; margin: 4px 0; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #e0e5ec; border-radius: 10px;
+          padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(20,40,80,.05); }
+  .card.c-must { border-left: 5px solid #c0392b; }
+  .card.c-important { border-left: 5px solid #e67e22; }
+  .card.c-relate { border-left: 5px solid #8a97a5; }
+  .card-head { font-size: 12px; color: #8a97a5; margin-bottom: 8px; }
+  .rank { font-weight: bold; color: #333; margin-right: 10px; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 10px;
+           color: #fff; font-weight: bold; vertical-align: middle; }
+  .badge.b-must { background: #c0392b; }
+  .badge.b-important { background: #e67e22; }
+  .badge.b-relate { background: #8a97a5; }
+  .score { color: #0b5cad; font-weight: bold; margin-left: 10px; }
+  .title-en { font-size: 16px; font-weight: bold; line-height: 1.5; margin: 6px 0; }
+  .title-en a { color: #112233; text-decoration: none; }
+  .title-en a:hover { color: #0b5cad; text-decoration: underline; }
+  .title-cn { font-size: 14px; color: #555; line-height: 1.6; margin: 2px 0 8px; }
+  .one-line { font-size: 14px; color: #333; line-height: 1.7; margin: 6px 0; }
+  .meta { color: #66788c; font-size: 12px; margin: 4px 0; line-height: 1.7; }
+  .meta a { color: #0b5cad; text-decoration: none; }
+  .keywords { color: #7a6f9b; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #e0e5ec; padding-top: 10px; }
+  details.card-details summary { cursor: pointer; font-size: 13px; color: #0b5cad;
+                                 user-select: none; }
+  .d-block { font-size: 14px; color: #333; line-height: 1.8; margin: 10px 0; }
+  .d-block .lbl { color: #0b5cad; font-weight: bold; }
+  .en-abstract { font-size: 13px; color: #666; line-height: 1.7; margin: 10px 0 4px;
+                 padding: 8px 12px; border-left: 4px solid #ccd6e2;
+                 background: #f7f9fc; border-radius: 0 6px 6px 0; }
+  .fb-row { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e0e5ec;
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fb-btn { font-size: 12px; padding: 5px 14px; border: 1px solid #0b5cad;
+            border-radius: 14px; color: #0b5cad; background: #fff; cursor: pointer; }
+  .fb-btn:hover { background: #eef4fb; }
+  .fb-btn.selected { background: #0b5cad; color: #fff; }
+  .reason-row { margin-top: 8px; display: none; flex-wrap: wrap; gap: 6px; align-items: center;
+                font-size: 12px; color: #66788c; }
+  .reason-btn { font-size: 12px; padding: 3px 10px; border: 1px solid #c9a0a0;
+                border-radius: 12px; color: #a05252; background: #fff; cursor: pointer; }
+  .reason-btn:hover { background: #faf0f0; }
+  .reason-btn.selected { background: #a05252; color: #fff; border-color: #a05252; }
+  .reason-input { font-size: 12px; padding: 3px 8px; border: 1px solid #d5dce4;
+                  border-radius: 6px; width: 130px; }
+  .fb-status { font-size: 12px; margin-left: 4px; }
+  .fb-status.ok { color: #1a7f37; }
+  .fb-status.fail { color: #c0392b; }
+  .fb-status.pending { color: #8a97a5; }
+  .trend-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px; }
+  .trend-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .trend-overview { font-size: 14px; line-height: 1.7; background: #fff;
+                    border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+                    border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 14px; }
+  .trend-block { background: #fff; border: 1px solid #e4e9ef; border-radius: 8px;
+                 padding: 12px 16px; margin: 12px 0; font-size: 14px; line-height: 1.7; }
+  .trend-block-title { font-size: 14px; font-weight: bold; color: #0b5cad; margin: 0 0 8px; }
+  .trend-dir { margin: 6px 0; }
+  .trend-dir-no { display: inline-block; font-weight: bold; color: #0b5cad; margin-right: 8px; }
+  .trend-text { margin: 0; }
+  .submit-title { font-size: 18px; color: #0b5cad; margin: 34px 0 4px; }
+  .submit-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .submit-card { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #1a7f37;
+                 border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+  .submit-card h3 { font-size: 15px; margin: 0 0 6px; color: #222; }
+  .submit-card p { font-size: 13px; color: #66788c; margin: 0 0 10px; line-height: 1.6; }
+  .submit-card textarea { width: 100%; box-sizing: border-box; font-size: 13px;
+                          padding: 8px 10px; border: 1px solid #d5dce4; border-radius: 6px;
+                          resize: vertical; font-family: inherit; }
+  .submit-btn { margin-top: 8px; font-size: 13px; padding: 6px 18px; border: none;
+                border-radius: 14px; color: #fff; background: #1a7f37; cursor: pointer; }
+  .submit-btn:hover { background: #15692e; }
+  .submit-status { font-size: 12px; margin-left: 10px; }
+  .submit-status.ok { color: #1a7f37; }
+  .submit-status.fail { color: #c0392b; }
+  .submit-status.pending { color: #8a97a5; }
+  .footer { text-align: center; color: #9aa5b1; font-size: 12px; margin-top: 40px;
+            line-height: 1.8; }
+  .footer a { color: #0b5cad; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Daily Literature Intelligence Report · 2026-12-10</h1>
+<p class="subtitle">论文详情卡片 · 每卡可展开详情，卡底一键反馈（点击即记录，不跳转页面）· 文末为今日推荐文献价值总结与关键词提交</p>
+
+<div class="overview">今日推送 10 篇（Must Read 1 · Important 3 · Relate 6）· 命中关键词 18 个</div>
+
+<h2 class="section-title">新物种单细胞图谱</h2>
+
+<div class="card c-must">
+  <div class="card-head"><span class="rank">Rank 1</span><span class="badge b-must">Must Read</span><span class="score">6.28</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.07.772088" target="_blank" rel="noopener">Molecular transitions across adolescence in the rat orbitofrontal cortex</a></div>
+  <div class="title-cn">大鼠眶额叶皮层青春期的分子转变</div>
+  <div class="one-line">为揭示青春期大脑发育的分子程序，作者对出生后30至120天大鼠眶额叶皮层进行单核RNA测序，构建包含超过170,000个核的高分辨率细胞图谱，鉴定26种细胞类型及3,000余个年龄相关基因，发现L2/3 IT投射神经元和少突胶质细胞经历最大的转录组变化，为理解青春期皮层成熟提供了细胞类型分辨的转录组资源。</div>
+  <div class="atlas-info">大鼠（Rattus norvegicus）/ 170,000+ 核 / 单核RNA-seq（snRNA-seq）/ 涵盖眶额叶皮层26种细胞类型，包括兴奋性神经元、抑制性神经元、胶质细胞等，具有脑区及细胞类型区分。</div>
+  <div class="meta">bioRxiv · 2026-12-09</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Udachina, A.; Vera Cruz, D.; Minogue, M.; Elhajjaoui, N.; Hill, J.; Simpson, S.; Groman, S.; Zhang, Z.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.07.772088">10.64898/2026.12.07.772088</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.07.772088">https://www.biorxiv.org/content/10.64898/2026.12.07.772088</a></div><div class="d-block keywords">命中关键词：brain development, brain, neuron</div><div class="d-block"><span class="lbl">推荐理由：</span>该研究构建了高质量的大鼠前额叶皮层单核转录组图谱，其 adolescent 脑发育的时间序列分析方法和细胞类型特异性基因调控网络推断技术对该研究者在非模式动物中开展比较脑发育研究具有方法学参考价值，但缺乏跨物种比较或演化视角。</div><div class="d-block"><span class="lbl">背景：</span>青春期是大脑发育的关键敏感窗口，此阶段高级认知功能迅速成熟，同时也是多种精神疾病首次发病的高峰期。然而，与胚胎期及早期产后阶段相比，青春期脑发育的分子调控机制研究相对滞后。眶额叶皮层作为参与决策、冲动控制和社交行为的关键高级脑区，其青春期发育的分子基础亟待深入解析。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者采用单核RNA测序技术（single-nucleus RNA-seq）对Sprague-Dawley大鼠眶额叶皮层进行时间序列采样，覆盖出生后第30、45、60、75、90和120天六个时间点。通过严格的质量控制和细胞类型注释流程，构建细胞类型分辨的转录组图谱，并运用差异表达分析、功能富集分析和基因调控网络推断等方法解析青春期发育的分子动态。</div><div class="d-block"><span class="lbl">研究结果：</span>研究共获得超过170,000个高质量细胞核数据，鉴定出26种转录组 distinct 的细胞类型。发现超过3,000个基因存在显著的年龄相关性表达变化，其中L2/3层内端脑投射（IT）神经元和少突胶质细胞在青春期经历了最剧烈的转录组重塑。细胞类型特异性基因调控网络分析揭示了伴随这些变化的生物学过程和调控程序。</div><div class="d-block"><span class="lbl">研究意义：</span>该图谱首次为青春期大鼠皮层发育提供了高分辨率、细胞类型分辨的转录组资源，为解析青春期皮层成熟的分子基础提供了框架。尽管该研究局限于单一物种且缺乏演化视角，但其单细胞图谱构建方法、时间序列分析策略以及基因调控网络推断技术可为非模式动物脑发育比较研究提供方法学参考。</div><div class="d-block"><span class="lbl">中文全摘要：</span>青春期是高级认知成熟和精神疾病出现的关键窗口，但其分子程序远未被充分定义。本研究通过单核RNA-seq构建发育中大鼠眶额叶皮层图谱，覆盖P30至P120六个时间点共170,000余个核，解析26种细胞类型，鉴定超3,000个年龄相关差异表达基因。L2/3 IT神经元与少突胶质细胞表现出最显著的青春期转录转变，结合功能富集与细胞类型特异性基因调控网络推断揭示了伴随这些变化的生物学过程。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Adolescence is a sensitive window for the maturation of higher-order cognition and for the emergence of psychiatric disorders, yet the molecular programs underlying adolescent brain development remain poorly defined compared with embryonic and early postnatal stages. Here, we generated a single-nucleus RNA-seq atlas of the developing rat orbitofrontal cortex (OFC), profiling over 170,000 nuclei across six timepoints from postnatal day 30 to 120 that span behaviorally relevant adolescent stages into adulthood. We resolved 26 transcriptionally distinct cell types and identified more than 3,000 genes with significant age-associated expression changes. Among all cell types, L2/3 intratelencephalic (IT) projection neurons and oligodendrocytes underwent the largest adolescent transcriptional shifts. Functional enrichment of age-associated genes and inference of cell-type-specific gene regulatory networks revealed the biological processes and regulatory programs that accompany these changes. Together, this atlas provides the first high-resolution, cell-type-resolved transcriptomic resource of the developing adolescent rat brain and a framework for dissecting the molecular basis of adolescent cortical maturation during this period.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.07.772088&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.07.772088&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.07.772088&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.07.772088&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.07.772088&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.07.772088&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.07.772088&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.07.772088&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.07.772088&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+<h2 class="section-title">单细胞与空间生物学</h2>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 2</span><span class="badge b-important">Important</span><span class="score">6.78</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43161379/" target="_blank" rel="noopener">An advanced head-to-tail mouse embryo model with hypoxia-mediated neural patterning.</a></div>
+  <div class="title-cn">具有缺氧介导神经模式化的先进头尾轴小鼠胚胎模型</div>
+  <div class="one-line">为探究微环境信号对早期胚胎发育的影响，作者基于小鼠胚胎干细胞构建了模块化的头尾轴（AP）组装策略，在缺氧条件下培养获得hypoxic AP-gastruloids；发现限时缺氧暴露可促进前脑神经命运和脑区模式化，形成具有前脑和中脑转录特征、包含中脑-后脑边界等空间组织者区域的前神经组织；该模型为研究前后轴表型提供了模块化平台。</div>
+  
+  <div class="meta">Nature cell biology · 2026-12-09</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Balaskas A, Kraus I, Özgüldez HÖ, Omgba PA, Bouabdallah S, Buschow R, Bolondi A, Grimme A, Berlad I, Hanna JH, Kretzmer H, Bulut-Karslıoğlu A</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1038/s41556-026-02146-w">10.1038/s41556-026-02146-w</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43161379/">https://pubmed.ncbi.nlm.nih.gov/43161379/</a></div><div class="d-block keywords">命中关键词：cell type diversification, brain, neural</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦小鼠胚胎干细胞模型的神经模式化机制，虽涉及神经发育和单细胞相关技术，但缺乏跨物种比较、演化视角或细胞类型同源性的分析，且完全局限于小鼠单一模型物种。</div><div class="d-block"><span class="lbl">背景：</span>哺乳动物早期胚胎发育受微环境信号精密调控，氧气浓度作为关键环境因子，其限制性供应（缺氧）已被发现有利于细胞类型多样化。然而，缺氧在神经模式化和脑区特化中的具体作用机制，以及如何利用体外模型系统模拟体内神经发育过程，仍是发育生物学中的重要问题。基于胚胎干细胞的类胚胎模型为研究这些过程提供了可控的实验平台。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者采用小鼠胚胎干细胞（ESCs），开发了一种模块化的前后轴（anteroposterior, AP）组装策略，在缺氧条件下培养构建hypoxic AP-gastruloids。通过遗传扰动（基因操作）和环境扰动（氧气浓度调控）相结合，分析缺氧暴露时机长对神经命运决定的影响。利用转录组学等方法验证前神经组织的转录身份和空间组织者区域的分子特征。</div><div class="d-block"><span class="lbl">研究结果：</span>缺氧AP-gastruloids展现出与体内发育阶段匹配的前神经组织，形态上重现了前脑和中脑的组织结构，并包含中脑-后脑边界等关键的空间组织者区域。这些前部组织与神经管、体节和肠内胚层衍共同发育。遗传和环境扰动实验证实，限时缺氧暴露能够增强前脑神经命运并促进脑区的正确模式化，而非缺氧条件则无法实现这一效果。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究建立了首个具有头尾轴特征的模块化小鼠胚胎模型，强调了缺氧在早期神经发育中的关键作用。该模型为研究前后轴表型提供了独特的实验系统，具有基础研究和转化应用的潜力。然而，该工作完全局限于小鼠单一物种，未涉及跨物种比较、细胞类型演化或神经系统的演化起源问题。</div><div class="d-block"><span class="lbl">中文全摘要：</span>发育中的哺乳动物胚胎受母体组织及微环境信号调控，其中缺氧作为有利因素可增强早期发育中的细胞类型多样化。本研究通过缺氧条件下的前后轴（AP）组装策略，基于胚胎干细胞构建了模块化的头尾轴小鼠胚胎发生模型。所得的缺氧AP-gastruloids具有适当前神经组织，重现了前脑和中脑的形态组织与转录特征，包括中脑-后脑边界等空间组织者区域。遗传和环境扰动实验表明，限时缺氧暴露促进前脑神经命运和脑区正确模式化。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The developing mammalian embryo is guided by the continuously changing signals that it receives from maternal tissues and its microenvironment. Among the latter, restricted oxygen (hypoxia) has emerged as a beneficial factor enhancing cell type diversification in early development. Here we built a modular embryonic stem cell-based head-to-tail model of mouse embryogenesis by developing an anteroposterior (AP) assembly strategy under hypoxia. The resulting hypoxic AP-gastruloids feature stage-appropriate anterior neural tissues that recapitulate the morphological organization and transcriptional identity of the fore- and midbrain, including spatial organizer regions such as the midbrain-hindbrain boundary. These anterior tissues develop along with a neural tube, somites and gut endoderm derivatives. We show via genetic and environmental perturbations that timed hypoxia exposure boosts anterior neural fates and proper patterning in the brain domain. These results underline the key role of hypoxia in early development and offer a uniquely modular system to investigate AP phenotypes for basic discovery and translation.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41556-026-02146-w&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41556-026-02146-w&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41556-026-02146-w&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41556-026-02146-w&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41556-026-02146-w&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41556-026-02146-w&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41556-026-02146-w&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41556-026-02146-w&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41556-026-02146-w&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 3</span><span class="badge b-important">Important</span><span class="score">5.53</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.06.771676" target="_blank" rel="noopener">Neural progenitors adjust cell-cell communication and their cell cycle after tissue perturbation to ensure normal brain development</a></div>
+  <div class="title-cn">神经前体细胞在组织扰动后调整细胞间通讯及其细胞周期以确保正常大脑发育</div>
+  <div class="one-line">为揭示神经前体细胞如何在组织扰动后维持大脑发育稳态，作者利用人源嵌合脑类器官模型结合显微成像、流式细胞术、时间分辨转录组学和谱系解析单细胞RNA测序，发现扰动后的神经前体通过加速细胞周期进程和重塑发育性及细胞外基质配体-受体信号通路来实现补偿性增殖，并鉴定出pleiotrophin作为前体补充的支持因子，为理解神经组织损伤修复和发育神经生物学提供了新见解。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-09</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Lopez-Amo Calvo, B.; Harringer, L.; Greisch, J.; Gabassi, E.; Spathopoulou, A.; Novak, M.; Amberg, N.; Edenhofer, F.; Esk, C.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.06.771676">10.64898/2026.12.06.771676</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.06.771676">https://www.biorxiv.org/content/10.64898/2026.12.06.771676</a></div><div class="d-block keywords">命中关键词：brain development, brain, neural</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦于人类单一物种的神经前体细胞发育调控机制，缺乏跨物种比较或演化视角，虽涉及单细胞转录组学技术但物种局限性大，对该研究者的核心演化比较研究方向参考价值有限。</div><div class="d-block"><span class="lbl">背景：</span>大脑发育过程中，细胞谱系持续受到遗传和环境扰动的影响，但神经组织能够维持整体发育的稳定性，这主要依赖于神经前体细胞的增殖可塑性。然而，神经前体细胞如何实现这种补充性响应的细胞和分子基础仍知之甚少。理解这一机制对于发育神经生物学和再生医学策略具有重要意义。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者建立了人源嵌合脑类器官模型，通过受控的靶向细胞耗竭来模拟组织扰动。采用多种技术组合包括显微成像、流式细胞术、时间分辨转录组学以及谱系解析的单细胞RNA测序，系统分析扰动后神经前体细胞的响应机制。</div><div class="d-block"><span class="lbl">研究结果：</span>研究发现部分扰动的类器官能够保留整体细胞类型组成和时序命运获得，同时快速扩增补充性高速生长谱系。该响应由加速的细胞周期进程和广泛的细胞间通讯重塑驱动，涉及发育性和细胞外基质配体-受体通路的重布线。研究还鉴定出胞外信号分子pleiotrophin作为支持前体补充的因子。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究揭示了神经前体细胞恢复组织稳态的补偿性策略：并非通过对称性自我扩增，而是通过动态调整增殖速度和信号相互作用，同时广泛保留发育时序。这些发现为理解组织介导的生长控制以及人类神经组织如何承受和修复结构破坏提供了新见解，对发育神经生物学和再生策略具有潜在意义。</div><div class="d-block"><span class="lbl">中文全摘要：</span>人类大脑发育中，遗传和环境扰动不断改变细胞谱系，但神经前体细胞(NPCs)的增殖可塑性维持了整体发育。本研究利用人源嵌合脑类器官模型，结合显微成像、流式细胞术、时间分辨转录组学和谱系解析单细胞RNA测序，发现部分扰动的类器官在保留整体细胞类型组成和时序命运获得的同时，快速扩增补充性高速生长谱系。该响应由加速的细胞周期进程和发育性及细胞外基质配体-受体通路的广泛重塑驱动，并鉴定出胞外信号分子pleiotrophin为前体补充的支持因子。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>During human brain development, cellular lineages are constantly altered by genetic and environmental perturbations, yet overall brain development is largely maintained due to neural progenitor cells&#x27; (NPCs) proliferation plasticity. How neural progenitors carry out this replenishment response remains poorly understood. Here, we use a human chimeric brain organoid model of controlled, targeted cellular depletion to dissect the cellular and molecular basis of tissue-mediated growth control. Using microscopy, flow cytometry, time-resolved transcriptomics and lineage-resolved single cell RNA sequencing, we demonstrate that partially perturbed organoids preserve overall cell type composition and temporal fate acquisition while undergoing a rapid expansion of replenishing, fast-growing lineages. This response is driven by accelerated cell-cycle progression and extensive rewiring of cell-cell communication by developmental and extracellular matrix ligand-receptor pathways. We identify the extracellular signaling molecule pleiotrophin as a supportive factor for progenitor replenishment. Our findings reveal a compensatory strategy in which neural progenitors restore tissue homeostasis not via symmetric self-expansion, but by dynamically adjusting proliferative speed and signaling interactions while broadly preserving developmental timing. These insights provide an understanding of tissue-mediated growth control and how human neural tissue withstands and repairs structural disruption, with implications for developmental neurobiology and regenerative strategies.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771676&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771676&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771676&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771676&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771676&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771676&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771676&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771676&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771676&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 4</span><span class="badge b-important">Important</span><span class="score">5.13</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43159249/" target="_blank" rel="noopener">A systematic cross-modal approach identifies astrocytic VCAM1 as a regulator of hippocampal synapse development.</a></div>
+  <div class="title-cn">系统性跨模态方法鉴定星形胶质细胞VCAM1为海马突触发育的调控因子</div>
+  <div class="one-line">为揭示星形胶质细胞调控突触发育的分子机制，作者采用单细胞空间转录组学与抗体筛选相结合的方法，在小鼠海马中鉴定出GPR37L1、HepaCAM和VCAM1三种星形胶质细胞周突触表面蛋白；通过亲和纯化-质谱、CRISPR-Cas9基因敲除及重组蛋白实验，发现VCAM1缺失损害兴奋性突触发育而外源添加则增加兴奋性突触密度，为理解胶质细胞-神经元互作在突触形成中的作用提供了新靶点。</div>
+  
+  <div class="meta">Cell reports · 2026-12-09</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Geyskens C, Kotoula E, Bogaert K, Leysen E, Vandenbempt J, Pestana F, Lefever L, Magalhães P, Dascenco D, de Wit J</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1016/j.celrep.2026.118456">10.1016/j.celrep.2026.118456</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43159249/">https://pubmed.ncbi.nlm.nih.gov/43159249/</a></div><div class="d-block keywords">命中关键词：neuron, Spatial transcriptomics</div><div class="d-block"><span class="lbl">推荐理由：</span>虽采用单细胞空间转录组技术，但聚焦小鼠海马突触发育的分子机制，无跨物种比较或演化视角，且局限于单一模式物种的突触生理学。</div><div class="d-block"><span class="lbl">背景：</span>星形胶质细胞在突触处的细胞间相互作用对神经回路形成具有关键作用，但这类胶质细胞如何通过细胞表面蛋白调控突触发育的分子机制仍缺乏系统性解析。 hippocampal tripartite synapse（突触前膜、突触后膜及包绕的星形胶质细胞末梢）是研究胶质-神经元互作的重要结构模型。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者整合单细胞空间转录组学（基于既往海马突触数据集）、系统性抗体筛选、亲和纯化-质谱（AP-MS）互作组分析、自定义多参数图像分析流程，以及CRISPR-Cas9介导的基因敲除和重组蛋白外源添加实验。</div><div class="d-block"><span class="lbl">研究结果：</span>鉴定出GPR37L1、HepaCAM和VCAM1三种星形胶质细胞周突触细胞表面蛋白；AP-MS揭示GPR37L1与VCAM1各自独特的海马突触互作组；CRISPR-Cas9敲除显示GPR37L1缺失对兴奋性与抑制性突触影响不显著，而VCAM1缺失特异性损害兴奋性突触发育；重组VCAM1可增加培养海马神经元的兴奋性突触密度。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究建立了从单细胞空间组学筛选到功能验证的完整技术链条，为胶质细胞调控突触发育提供了新的分子靶点VCAM1，对理解神经发育障碍中突触异常的细胞机制具有参考价值；但该工作完全局限于小鼠单一物种，未涉及跨物种比较或演化视角。</div><div class="d-block"><span class="lbl">中文全摘要：</span>星形胶质细胞介导的突触处细胞间相互作用对回路形成至关重要，但其调控突触发育的机制尚不完全清楚。本研究采用系统性跨模态方法，结合单细胞空间转录组学（靶向既往海马突触数据集）与系统性抗体分析，鉴定GPR37L1、HepaCAM和VCAM1为星形胶质细胞周突触细胞表面蛋白。亲和纯化-质谱揭示两种蛋白各自独特的海马突触互作组。多指标图像分析联合CRISPR-Cas9敲除显示，VCAM1缺失损害兴奋性突触发育，而重组VCAM1可增加培养海马神经元兴奋性突触密度。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Astrocyte-mediated cell-cell interactions at synapses are essential for circuit formation, but how they regulate synapse development remains incompletely characterized. Here, we take a systematic cross-modal approach to identify uncharacterized astrocytic cell-surface proteins (CSPs) at the hippocampal tripartite synapse. Combining single-cell spatial transcriptomics targeting a previous hippocampal synaptic dataset with systematic antibody-based profiling establishes GPR37L1, HepaCAM, and VCAM1 as astrocytic perisynaptic CSPs. Mapping synaptic interaction partners using affinity purification-mass spectrometry reveals distinct hippocampal synaptic interactomes for GPR37L1 and VCAM1. A custom multi-metric image-based synapse analysis pipeline, combined with CRISPR-Cas9-mediated gene knockout, further shows that while loss of GPR37L1 does not substantially affect excitatory and inhibitory synapses, VCAM1 loss impairs excitatory hippocampal synapse development. Conversely, the addition of recombinant VCAM1 to cultured hippocampal neurons increases the density of excitatory synapses. Together, these results identify astrocytic VCAM1 as a regulator of hippocampal synapse development.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.celrep.2026.118456&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.celrep.2026.118456&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.celrep.2026.118456&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.celrep.2026.118456&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.celrep.2026.118456&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.celrep.2026.118456&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.celrep.2026.118456&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.celrep.2026.118456&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.celrep.2026.118456&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 5</span><span class="badge b-relate">Relate</span><span class="score">4.75</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.06.771733" target="_blank" rel="noopener">Spatial mapping reveals neuron-enriched circular RNAs in the human dorsal root ganglia</a></div>
+  <div class="title-cn">空间定位揭示人类背根神经节中富集于神经元的环状RNA</div>
+  <div class="one-line">为揭示人类感觉神经节中环状RNA的表达特征与细胞分布，作者对35例捐献者背根神经节进行总RNA测序并结合三种检测算法，同时设计跨越反向剪接接点的探针进行空间转录组分析，发现人类背根神经节含30,057种高可信度circRNA且神经元中circRNA含量最高，但仅少量circRNA在人与啮齿类间保守，为理解circRNA在感觉神经系统中的功能提供了资源。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-09</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Koch, M. R.; Campomayor, N. B. A.; Bustillos-Lopez, M.; Demeter, J. B.; Montoya, J.; Leyrita, Q. J.; Ehsanian, R.; Price, T. J.; de la Pena, J. B. I.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.06.771733">10.64898/2026.12.06.771733</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.06.771733">https://www.biorxiv.org/content/10.64898/2026.12.06.771733</a></div><div class="d-block keywords">命中关键词：brain, neuron, Spatial transcriptomics</div><div class="d-block"><span class="lbl">推荐理由：</span>研究聚焦人类感觉神经节circRNA的空间表达特征，虽涉及神经系统但局限于单一物种的分子特征描述，无跨物种比较、演化视角或单细胞图谱构建。</div><div class="d-block"><span class="lbl">背景：</span>环状RNA（circRNA）是一类具有共价闭合环状结构的非编码RNA，在神经系统中高度富集，被认为参与神经发育、突触功能和神经退行性疾病等过程。背根神经节（DRG）是躯体感觉信息传递的关键中继站，包含多种感觉神经元亚型，但人类DRG中circRNA的全景图谱及其细胞特异性表达模式仍不明确。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者对35例器官捐献者的背根神经节进行总RNA测序，采用三种不同的circRNA检测算法（CIRCexplorer2、find_circ和CircRNAFinder）进行鉴定，并设计跨越反向剪接接点的定制探针进行空间转录组分析（空间分辨率为55μm）。通过比较人类DRG与小鼠、大鼠的circRNA保守性，评估其演化保守程度。</div><div class="d-block"><span class="lbl">研究结果：</span>研究定义了30,057种高可信度人类DRG circRNA目录，其表达谱与脊髓和脑最为相似。空间分析显示神经元中circRNA含量为其他细胞类型的3.6–9倍，且不同神经元亚型间存在差异。仅少数人类circRNA与小鼠或大鼠共享反向剪接接点，但最丰富的circRNA（如CDR1as）更为保守，且在培养的人DRG神经元中稳定保留。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究提供了人类感觉神经节circRNA的综合目录和空间分布图谱，揭示了circRNA在神经元中的高度富集及其亚型特异性，为理解circRNA在感觉神经系统的功能作用提供了基础资源。然而，研究局限于单一物种（人类）的描述性分析，缺乏跨物种比较或演化视角，对该研究者关注的核心科学问题——脑/神经系统的演化起源与细胞类型同源性——直接贡献有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>环状RNA是神经系统中富集的稳定转录本，但人类感觉神经节表达哪些circRNA及其细胞分布尚不清楚。本研究结合35例捐献者背根神经节的总RNA测序（三种检测算法分析）与基于定制接点跨越探针的空间转录组学，鉴定出30,057种高可信度人类背根神经节circRNA。神经元circRNA含量为其他细胞类型的3.6–9倍，且不同神经元亚型间存在差异。仅少数人类circRNA与小鼠或大鼠共享反向剪接接点，而如CDR1as等最丰富的circRNA更为保守。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Circular RNAs (circRNAs) are stable transcripts enriched in the nervous system, but which circRNAs human sensory ganglia express, and in which cells, is largely unknown. Here we combined total RNA sequencing of dorsal root ganglia (DRG) from 35 organ donors, analyzed with three detection algorithms, with spatial transcriptomics using a custom panel of junction-spanning probes. We define a high-confidence catalog of 30,057 human DRG circRNAs whose most abundant species are largely circular and whose profile is most similar to spinal cord and brain. In sections from ten donors, neurons contained 3.6- to 9-fold more circRNA per cell than any other cell class, and circRNA content differed between neuron subtypes. Only a small fraction of human circRNAs shared their back-splice junction with mouse or rat, whereas the most abundant circRNAs, led by CDR1as, were more often conserved and retained in cultured human DRG neurons. These data are available as an interactive resource.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771733&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771733&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771733&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771733&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771733&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771733&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771733&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771733&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771733&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 6</span><span class="badge b-relate">Relate</span><span class="score">4.63</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.08.04.741185" target="_blank" rel="noopener">Coexistence of phasmid sensory neurons and caudal glands offers a new perspective on cell type evolution in nematodes</a></div>
+  <div class="title-cn">感觉神经元与尾腺的共存为线虫细胞类型演化提供新视角</div>
+  <div class="one-line">为验证线虫由水生向陆生过渡时phasmid感觉神经元是否由尾腺演化而来的假说，作者利用光镜和电镜对早期分支的Dorylaimia谱系物种Mononchus aquaticus进行形态学分析，发现phasmid感觉神经元与尾腺能够共存，否定了两者互斥演化的假说，提示phasmid感觉器官可能是线虫门的祖先性状，为理解线虫细胞类型演化提供了新证据。</div>
+  
+  <div class="meta">bioRxiv · 2026-08-09</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Yim, H.; Nguyen, K. C.; Geiger, L. T.; Hall, D. H.; Schroeder, N.; Hobert, O.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.08.04.741185">10.64898/2026.08.04.741185</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.08.04.741185">https://www.biorxiv.org/content/10.64898/2026.08.04.741185</a></div><div class="d-block keywords">命中关键词：cell type evolution, neuron, ancestral</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文探讨了细胞类型演化假说的验证与修正，涉及phasmid感觉神经元与尾腺的细胞类型演化关系，具有演化视角，但缺乏单细胞组学方法和跨物种比较，且仅聚焦线虫一个非研究者优先物种。</div><div class="d-block"><span class="lbl">背景：</span>线虫因其高度保守的体节模式成为研究细胞类型演化的理想模型。早期分支的水生线虫通常具有用于水下附着的尾腺，但被认为缺乏phasmid感觉器官，而陆生线虫则相反。这种互斥分布模式导致phasmid神经元可能由尾腺演化而来的假说，但该假说缺乏直接形态学验证。</div><div class="d-block"><span class="lbl">研究方法：</span>作者采用光学显微镜和电子显微镜技术，对早期分支的Dorylaimia谱系物种Mononchus aquaticus进行超微结构观察，以确定phasmid感觉神经元与尾腺的共存关系。研究未使用单细胞转录组学或比较基因组学方法。</div><div class="d-block"><span class="lbl">研究结果：</span>研究证实Mononchus aquaticus同时具有phasmid感觉神经元和尾腺，两者在形态上可明确区分且共存于同一物种。这一发现直接否定了phasmid神经元由尾腺演化而来的假说，并支持phasmid感觉器官作为线虫门祖先性状的系统发育地位。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究修正了线虫细胞类型演化的经典假说，强调形态学验证在演化推断中的重要性，为理解水生-陆生过渡中感觉系统的演化提供了新视角。但研究局限于单一物种的形态学描述，未开展跨物种比较或分子机制探索，与研究者核心的单细胞比较图谱方法学存在距离。</div><div class="d-block"><span class="lbl">中文全摘要：</span>线虫高度保守的体节模式使其成为研究细胞类型演化的优秀模型。早期分支的水生线虫被认为具有尾腺但缺乏phasmid感觉器官，而陆生线虫则相反，导致phasmid神经元可能由尾腺演化的假说。本研究通过光镜和电镜分析早期分支的Dorylaimia物种Mononchus aquaticus，发现phasmid感觉神经元与尾腺可共存，否定了该假说，提示phasmid感觉器官可能是线虫门的祖先性状。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The highly conserved body plan of nematodes makes members of this phylum excellent models to study cell type evolution. Early branching nematode lineages, mostly occupying aquatic habitats, usually contain caudal glands deployed for underwater attachment to a substrate, but have been thought to lack phasmid sensory organs, resulting in their historical classification as Aphasmidia. With the transition to a terrestrial environment, nematodes lost caudal glands and gained phasmid sensory neurons. The supposed mutually exclusive existence of caudal glands and phasmids has led to the suggestion that phasmid neurons may have evolved from caudal glands. Here, we rule out this possibility through light and electron microscopical analysis of Mononchus aquaticus, a member of the early branching Dorylaimia lineage, showing that phasmid sensory neurons and caudal glands do coexist. This observation not only argues against a proposed cell type evolution scenario accompanying aquatic-to-terrestrial transitions but also indicates that the presence of phasmid sensory organs may have been an ancestral trait of the nematode phylum.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.04.741185&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.04.741185&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.04.741185&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.04.741185&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.04.741185&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.04.741185&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.04.741185&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.04.741185&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.04.741185&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 7</span><span class="badge b-relate">Relate</span><span class="score">3.22</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.03.771161" target="_blank" rel="noopener">An Iroquois homeobox gene paces reproductive aging through a non-cell-autonomous support-cell circuit</a></div>
+  <div class="title-cn">一个Iroquois同源框基因通过非细胞自主的支持细胞回路调控生殖衰老</div>
+  <div class="one-line">为揭示生殖衰老的上游调控机制，作者以长寿但两年内丧失生育能力的淡水涡虫Schmidtea mediterranea为模型，通过RNA干扰和基因表达分析，发现Smed-irx-1a基因随年龄增长表达下降，其通过调控SOSd+分泌细胞的分化维持vitelline细胞，从而限制生殖周期；该研究将Iroquois基因家族功能拓展至生殖衰老领域，但属于器官衰老而非神经演化研究。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-08</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Lin, P.; Dai, X.; Sun, M.; Wang, J.; Li, X.; Guo, L.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.03.771161">10.64898/2026.12.03.771161</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.03.771161">https://www.biorxiv.org/content/10.64898/2026.12.03.771161</a></div><div class="d-block keywords">命中关键词：RNA interference, planarian</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文虽涉及planarian模型和Iroquois homeobox基因（该基因家族在神经发育中重要），但核心聚焦生殖衰老而非神经/脑系统，且无单细胞转录组学、跨物种比较或演化视角。</div><div class="d-block"><span class="lbl">背景：</span>Iroquois同源框基因家族在动物发育中广泛参与体轴形成和神经发育调控，但其在家族成员在其他器官系统的功能仍待探索。生殖衰老的分子机制在模式动物中研究较少，而淡水涡虫Schmidtea mediterranea因其极端长寿但相对快速丧失生育力的特性，为研究保守的生殖衰老调控提供了独特模型。</div><div class="d-block"><span class="lbl">研究方法：</span>本研究以Schmidtea mediterranea为模型，通过基因克隆和表达分析鉴定Smed-irx-1a，利用RNA干扰技术进行功能缺失实验，通过细胞标记和谱系追踪分析SOSd+分泌细胞及sp5+祖细胞来源的vitelline细胞，并构建支持细胞调控回路模型。</div><div class="d-block"><span class="lbl">研究结果：</span>研究发现Smed-irx-1a表达随涡虫年龄增长而下降，该基因是SOSd+分泌细胞分化所必需的；irx-1a或SOSd的RNAi敲低均缩短生殖周期；两基因可非细胞自主地维持vitelline细胞；b-catenin缺失导致vitelline细胞前位扩展和分裂，揭示了限制生殖周期的支持细胞回路。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究首次将Iroquois同源框基因家族与生殖衰老生物学联系起来，建立了涡虫中支持细胞调控生殖寿命的分子回路，为在哺乳动物性腺中验证类似机制提供了理论基础，但其研究范畴属于生殖生物学而非神经演化领域。</div><div class="d-block"><span class="lbl">中文全摘要：</span>女性生殖系统较其他器官衰老更快，但其上游调控因子尚不清楚。本研究以长寿但两年内丧失生育能力的淡水涡虫Schmidtea mediterranea为模型，发现Iroquois同源框基因Smed-irx-1a表达随衰老进行性下降，该基因是SOSd+分泌细胞分化所必需，而此类细胞也随年龄下调。对可育成虫进行irx-1a或SOSd的RNA干扰敲低可缩短生殖周期，且两基因均能非细胞自主地维持由sp5+祖细胞分化而来的vitelline细胞。sp5调控因子b-catenin缺失导致vitelline细胞前位扩展及分裂。该发现揭示了限制生殖周期的支持细胞回路，并将Iroquois基因家族功能拓展至生殖衰老生物学。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>In women, the reproductive system ages faster than other organs. The upstream regulators that set the pace of this decline remain largely unknown. The sexual planarian Schmidtea mediterranea is exceptionally long-lived but loses fertility within two years, providing a tractable model in which to dissect the conserved molecular control of reproductive aging. Here, we identify Smed-irx-1a, an Iroquois homeobox gene, as a regulator whose expression progressively declines during planarian aging. Irx-1a is required for the differentiation of SOSd+ secretory cells, an uncharacterized population that is itself downregulated with age. RNA interference-mediated knockdown of either irx-1a or SOSd in fecund adults shortens the reproductive span. We further show that both genes can act non-cell-autonomously to maintain vitelline cells, which differentiate from sp5+ progenitors and are essential for fertility. Loss of b-catenin, a sp5 regulator, resulted in anterior expansion of vitelline cells and fission. Our findings uncover a support-cell circuit that limits the reproductive span and extend the long-studied Iroquois family into the biology of reproductive aging, motivating tests of an analogous role in the mammalian gonad.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.03.771161&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.03.771161&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.03.771161&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.03.771161&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.03.771161&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.03.771161&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.03.771161&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.03.771161&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.03.771161&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+<h2 class="section-title">计算生物学</h2>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 8</span><span class="badge b-relate">Relate</span><span class="score">4.01</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2025.11.30.691399" target="_blank" rel="noopener">Pseudodynamics+: Reconstructing Population Dynamics from Time-Resolved Single Cell Landscapes with Physics Informed Neural Networks</a></div>
+  <div class="title-cn">Pseudodynamics+：基于物理信息神经网络从时间分辨单细胞景观重建群体动态</div>
+  <div class="one-line">为解决单细胞轨迹推断忽视群体规模变化的问题，作者开发物理信息神经网络框架pseudodynamics+，求解高维流方程以整合单细胞基因组学与群体动态，在T细胞成熟、LARRY条码造血克隆和骨髓造血数据中验证，发现增殖爆发和分化率动态变化，揭示祖细胞命运偏好转变可解释组织输出从巨核细胞偏向到平衡的转变。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-09</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Zheng, W.; Barile, M.; Wilson, N. K.; Huang, Y.; Theis, F. J.; Gottgens, B.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2025.11.30.691399">10.64898/2025.11.30.691399</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2025.11.30.691399">https://www.biorxiv.org/content/10.64898/2025.11.30.691399</a></div><div class="d-block keywords">命中关键词：cell state, Single-cell genomics, neural network</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文提出单细胞时间序列数据的物理信息神经网络方法，可用于重建细胞状态轨迹和群体动态，虽非演化研究但可借鉴用于跨物种细胞类型分化速率比较。</div><div class="d-block"><span class="lbl">背景：</span>单细胞技术能捕获发育、再生和疾病中的细胞异质性状态，但传统轨迹推断方法存在局限：它们通常忽略总体群体规模的变化，导致增殖或死亡率的改变被错误解读为细胞迁移或转分化的结果。这一方法论缺陷在分析动态生物学过程时尤为关键，因为细胞数量的增减直接影响对细胞命运决策的理解。</div><div class="d-block"><span class="lbl">研究方法：</span>作者开发pseudodynamics+框架，将物理信息神经网络应用于求解高维流方程，以处理复杂分支的单细胞景观。该方法整合单细胞基因组数据与群体动态信息，估计状态依赖和时间依赖的生长、分化和扩散参数，并在多种验证系统中进行测试。</div><div class="d-block"><span class="lbl">研究结果：</span>pseudodynamics+成功在T细胞成熟数据中重现增殖爆发模式，其预测的分化率与LARRY条码追踪的克隆行为一致。在骨髓造血的时间分辨持续标记数据中，该方法重建了与已知分子特征对齐的连续组织流动态。基于估计参数的模拟揭示祖细胞输出从巨核细胞偏向转变为平衡状态，这由祖细胞状态的演化命运偏好所解释。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究为单细胞时间序列分析提供了新的计算框架，克服了传统方法忽略群体动态的局限。虽然其当前应用集中于造血系统，但该方法原则上可拓展至神经系统发育和演化研究，例如比较不同物种神经发生过程中的细胞分化速率和模式，为跨物种细胞类型动态比较提供潜在工具。</div><div class="d-block"><span class="lbl">中文全摘要：</span>单细胞分析提供异质性状态快照，但现有轨迹重建方法常忽略群体规模变化导致增殖/死亡被误释为迁移。作者提出pseudodynamics+，用物理信息神经网络在复杂分支景观上求解高维流方程，估计状态和时间依赖的生长、分化和扩散参数。该模型在T细胞成熟中重现增殖爆发，预测与克隆行为一致的分化率，并在骨髓造血中重建与分子特征对齐的连续组织流。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Single-cell profiling provides snapshots of heterogeneous states that characterise development, organ regeneration and disease progression. Methods for reconstructing cell state trajectories commonly neglect population sizes. However, changes in overall population size confound observed trajectories, so changes in proliferation or death rates can be misinterpreted as changes in cellular migration. We introduce pseudodynamics+, a physics-informed neural network framework that solves high-dimensional flow equations on complex, branching landscapes. By integrating single-cell genomics with population dynamics, pseudodynamics+ estimates state- and time-dependent growth, differentiation and diffusion parameters. The model recapitulates proliferation bursts during T-cell maturation and predicts differentiation rates consistent with clonal behaviour in LARRY-barcoded data. In time-resolved persistent-labelling data of in vivo mouse bone marrow haematopoiesis, it reconstructs continuous tissue flows with dynamic parameters aligned with known molecular signatures. Simulations with the estimated parameters revealed a shift from megakaryocyte-biased to balanced progenitor output, explained by evolving fate preferences of progenitor states.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2025.11.30.691399&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2025.11.30.691399&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2025.11.30.691399&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2025.11.30.691399&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2025.11.30.691399&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2025.11.30.691399&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2025.11.30.691399&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2025.11.30.691399&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2025.11.30.691399&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 9</span><span class="badge b-relate">Relate</span><span class="score">3.53</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.06.771744" target="_blank" rel="noopener">GenomeSafeBench: Membership-Inference Auditing of Synthetic Single-Cell Expression Data</a></div>
+  <div class="title-cn">GenomeSafeBench：合成单细胞表达数据的成员推断审计</div>
+  <div class="one-line">为评估生成式模型合成scRNA-seq数据时的隐私泄露风险，作者构建了一个包含736次完整运行的基准测试平台，对GAN、VAE、扩散模型和自回归Transformer四种生成器进行模型访问和仅发布两种成员推断攻击，发现攻击者访问权限会逆转生成器排名，且DP-SGD虽能将攻击降至接近随机水平但会牺牲数据保真度，为合成单细胞数据的隐私-效用权衡提供了系统性评估框架。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-08</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Bhattacharjee, U.; Roy, T.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.06.771744">10.64898/2026.12.06.771744</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.06.771744">https://www.biorxiv.org/content/10.64898/2026.12.06.771744</a></div><div class="d-block keywords">命中关键词：scRNA-seq, transformer</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为纯方法学工作，聚焦合成单细胞数据的隐私安全审计，不涉及任何生物系统、神经发育或演化比较。</div><div class="d-block"><span class="lbl">背景：</span>单细胞RNA测序数据共享面临隐私保护挑战，生成式模型被提出用于合成替代数据。现有审计方法仅报告单一攻击评分，忽略了攻击者访问条件对结果的关键影响，缺乏系统性基准评估不同生成模型在不同攻击场景下的隐私-性能权衡。</div><div class="d-block"><span class="lbl">研究方法：</span>作者构建GenomeSafeBench基准平台，涵盖四种生成器家族（GAN、VAE、扩散模型、自回归Transformer）和四种训练机制，在11个公共scRNA-seq数据集上完成736次运行。实施两种成员推断攻击：模型访问攻击（获取生成器参数）和仅发布攻击（仅获取合成数据），并测试全局梯度裁剪和DP-SGD等隐私保护技术的效果。</div><div class="d-block"><span class="lbl">研究结果：</span>攻击者访问条件逆转生成器隐私排名：模型访问攻击下Transformer最易泄露（AUC 0.710），VAE最抗攻击（0.527）；仅发布攻击下VAE泄露最多（0.535），Transformer最安全（0.504）。该逆转模式在全部11个数据集中一致。全局梯度裁剪对攻击AUC影响小于0.005。DP-SGD使所有攻击降至接近随机水平，但会降低高变异基因保真度并使合成细胞更易被检测。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究为单细胞数据合成中的隐私评估提供了标准化基准，揭示了攻击者访问权限对隐私评估结论的决定性影响，对生成式模型在生物医学数据共享中的应用具有方法学参考价值，但属于纯计算机安全/隐私领域工作，与神经演化生物学无直接关联。</div><div class="d-block"><span class="lbl">中文全摘要：</span>生成式模型训练scRNA-seq数据以共享合成细胞，但隐私保护程度取决于攻击者可获取的信息。作者开发GenomeSafeBench基准，在11个公共数据集736次运行中训练四类生成器（GAN、VAE、扩散模型、Transformer），并用两种成员推断攻击评估。模型访问攻击发现Transformer泄露最多（AUC 0.710）、VAE最少（0.527）；仅发布攻击则相反（VAE 0.535，Transformer 0.504）。全局梯度裁剪几乎不改变攻击AUC，DP-SGD使攻击降至近随机水平但降低高变异基因保真度。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Generative models trained on single-cell RNA sequencing (scRNA-seq) data are proposed as a way to share synthetic cells when the real measurements cannot be released. Whether such a release protects the cells used for training depends on what an adversary can access, and an audit that reports a single attack score hides that dependence. We present GenomeSafeBench, a membership-inference benchmark for synthetic scRNA-seq data. It trains four generator families, namely a generative adversarial network (GAN), a variational autoencoder (VAE), a diffusion model and an autoregressive Transformer, under four training mechanisms on 11 public datasets in 736 completed runs, and it attacks each trained generator with a model-access and a release-only membership-inference attack. Attacker access reverses the ranking of the generators. In the primary grid, the model-access attack finds the most leakage in the Transformer, with an area under the curve (AUC) of 0.710, and the least in the VAE (0.527), whereas the release-only attack finds the most in the VAE (0.535) and the least in the Transformer (0.504). The reversal between the VAE and the Transformer holds on each of the 11 datasets. Global gradient clipping without noise changes the worst-attack AUC by less than 0.005 on matched datasets and seeds. Differentially private stochastic gradient descent (DP-SGD) brings every attack to near chance, including at a noise level for which the privacy accountant reports an unbounded privacy loss, so these attacks cannot separate a formal guarantee from its absence. DP-SGD also lowers fidelity on highly variable genes and makes the synthetic cells easier to detect.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771744&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771744&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771744&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771744&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771744&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771744&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771744&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771744&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771744&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 10</span><span class="badge b-relate">Relate</span><span class="score">3.2</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43153612/" target="_blank" rel="noopener">Super-efficient Markov chain Monte Carlo algorithms for Bayesian inference in population genomics.</a></div>
+  <div class="title-cn">群体基因组学贝叶斯推断中超高效的马尔可夫链蒙特卡洛算法</div>
+  <div class="one-line">为解决多物种溯祖模型中MCMC采样效率低下的问题，作者提出&#x27;driver-passenger&#x27;框架的Mirror-Metropolised-Gibbs和Bactrian uniform reflection两种新算法，通过将参数分为驱动参数和乘客参数分别处理，在灵长类物种分歧时间与祖先种群规模推断中展现出优于传统方法的混合效率与运行时间，但仅限统计计算方法层面，未涉及具体生物学发现。</div>
+  
+  <div class="meta">Statistical applications in genetics and molecular biology · 2026-01-01</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Jiao X, Huang J, Yang Z</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1515/sagmb-2025-0005">10.1515/sagmb-2025-0005</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43153612/">https://pubmed.ncbi.nlm.nih.gov/43153612/</a></div><div class="d-block keywords">命中关键词：ancestral, Phylogenomics</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为纯计算统计方法学论文，聚焦于MCMC算法优化以提升多物种溯祖模型推断效率，虽涉及多物种基因组数据分析，但与脑演化、神经发育、细胞类型演化及单细胞转录组学等该研究者核心方向完全无关。</div><div class="d-block"><span class="lbl">背景：</span>群体基因组学与系统发育基因组学中，多物种溯祖模型是分析近缘物种基因组序列数据的标准框架，通常通过贝叶斯马尔可夫链蒙特卡洛方法实现。然而，该模型涉及高维参数与复杂的参数间相关性结构，导致标准MCMC采样效率极低、收敛缓慢，严重限制了大规模基因组数据的应用与推断可靠性。</div><div class="d-block"><span class="lbl">研究方法：</span>作者提出一般性的&#x27;driver-passenger&#x27; Metropolis-Hastings提议框架：将少数参数指定为&#x27;driver&#x27;并用高效核函数提议新值，其余参数作为&#x27;passenger&#x27;从其给定driver后的精确或近似条件分布中采样。在此基础上开发两种实例：Mirror-Metropolised-Gibbs通过当前值的镜像反射提议新driver值，以及Bactrian uniform reflection结合Bactrian滑动窗与变量变换。</div><div class="d-block"><span class="lbl">研究结果：</span>新算法在多元高斯分布和逻辑回归示例中验证效率，其中driver参数可实现超效率。应用于灵长类基因组数据的多物种溯祖推断——估计物种分歧时间与祖先种群规模时，新算法在混合效率和运行时间上与滑动窗及哈密顿蒙特卡洛相比具有竞争力，但仅涉及模拟与现有灵长类数据的算法测试，无新的生物学发现。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究为统计计算方法学贡献，主要价值在于提升多物种溯祖模型贝叶斯推断的计算效率，对演化生物学中的群体遗传参数估计有一定方法学参考价值。然而，该论文完全未涉及神经系统、脑结构、细胞类型、发育过程或任何跨物种比较细胞组学内容，与该研究者聚焦脑演化与单细胞转录组学的核心方向无直接关联。</div><div class="d-block"><span class="lbl">中文全摘要：</span>多物种溯祖模型虽为近缘物种群体基因组学分析提供框架，但其高维参数与复杂相关性导致MCMC效率低下。作者提出&#x27;driver-passenger&#x27; Metropolis-Hastings框架，以少量参数为&#x27;driver&#x27;高效采样，其余为&#x27;passenger&#x27;从条件分布采样，开发Mirror-Metropolised-Gibbs与Bactrian uniform reflection算法，在灵长类数据物种分歧时间与祖先种群规模推断中展现出优于滑动窗与哈密顿蒙特卡洛的混合效率。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The multispecies coalescent (MSC) model provides a natural framework for analyzing genomic sequence data from closely related species in population genomics and phylogenomics, typically implemented via Bayesian Markov chain Monte Carlo (MCMC). However, MSC involves high-dimensional parameters with complex correlations, making MCMC inefficient. We introduce a general &#x27;driver-passenger&#x27; Metropolis-Hastings proposal framework, in which a few parameters are treated as &#x27;driver&#x27;, proposed using efficient kernels, while others are &#x27;passengers&#x27;, sampled from their exact or approximate conditional distributions given the driver. For this algorithm, acceptance is determined mostly by the driver proposal, and efficiency is improved with little extra computational cost. We develop two instances of the new algorithm: Mirror-Metropolised-Gibbs (MMG), proposing new driver values around the mirror image of its current value, and Bactrian uniform reflection (BUR), combining a Bactrian sliding-window for the uniform target with variable transform. Both may achieve super-efficiency (i.e., higher efficiency than independent samplers) in the driver parameter. Applications of the new algorithms to multivariate Gaussian and logistic-regression examples demonstrate their efficiency, and tests on MSC inference-estimating species split times and ancestral population sizes from primate genomic data-suggest them to be competitive in mixing efficiency and running time compared with sliding-windows and Hamiltonian Monte Carlo.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1515/sagmb-2025-0005&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1515/sagmb-2025-0005&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1515/sagmb-2025-0005&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1515/sagmb-2025-0005&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1515/sagmb-2025-0005&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1515/sagmb-2025-0005&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1515/sagmb-2025-0005&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1515/sagmb-2025-0005&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1515/sagmb-2025-0005&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<h2 class="trend-title">今日推荐文献价值总结</h2>
+<p class="trend-layer">趋势分析层 · 基于今日 Must Read/Important 论文 AI 生成（无则取评分 Top 5）</p>
+<div class="trend-overview">今日推荐的7篇文献聚焦于发育生物学、神经科学和演化基因组学三大领域。其中，多篇论文利用干细胞衍生的类器官模型解析胚胎发育与神经发育机制，单细胞和空间组学技术贯穿始终；最值得注意的工作包括基于缺氧条件构建的小鼠头尾轴胚胎模型，以及系统整合空间转录组学与功能验证鉴定星形胶质细胞调控突触发育的关键分子。</div>
+<div class="trend-block"><div class="trend-block-title">聚焦方向</div><div class="trend-dir"><span class="trend-dir-no">一是</span>发育生物学与类器官模型：两篇工作分别构建hypoxic AP-gastruloids和嵌合脑类器官，利用工程化手段模拟胚胎前后轴神经模式化及组织扰动后的发育稳态，为体外重现发育过程提供新平台</div>
+<div class="trend-dir"><span class="trend-dir-no">二是</span>神经发育与突触调控：通过单核RNA测序刻画大鼠青春期眶额叶皮层分子转变，并整合空间转录组学与功能实验揭示星形胶质细胞VCAM1对海马兴奋性突触发育的调控作用</div>
+<div class="trend-dir"><span class="trend-dir-no">三是</span>动物基因组与演化：涵盖缨翅目昆虫线粒体基因组重排、禾本科植物水平基因转移代谢创新及滩羊多组织转录组图谱，体现从基础演化到经济性状解析的多层次研究</div></div>
+<div class="trend-block"><div class="trend-block-title">共同趋势</div><div class="trend-text">这些论文共同反映出多学科交叉融合的方法学走向，尤其是单细胞与空间组学技术与传统发育生物学、遗传学实验的深度结合。类器官模型、基因编辑、多组学整合已成为解析复杂生物学问题的标准技术配置；同时，从模式生物向非模式物种的拓展趋势明显，研究对象更加多样化。</div></div>
+<div class="trend-block"><div class="trend-block-title">对研究者的价值</div><div class="trend-text">这批文献为研究者提供了丰富的切入点：在方法层面，可借鉴单细胞空间转录组与抗体筛选、亲和纯化-质谱等系统策略的发现流程；在模型层面，hypoxic AP-gastruloids和嵌合脑类器官的构建思路可迁移至其他发育场景；在机制层面，缺氧信号调控神经命运、胶质细胞-神经元互作、组织扰动后的细胞周期补偿等方向值得深入探索。此外，非模式物种的基因组资源也为比较基因组学和适应性演化研究开辟了新空间。</div></div>
+
+<h2 class="submit-title">告诉我你想看什么</h2>
+<p class="submit-layer">提交后次日检索即生效 · 数据保存在本机（127.0.0.1:8710），经 GitHub 同步进入每日流水线</p>
+
+<div class="submit-card">
+  <h3>新增关键词</h3>
+  <p>有想看但没收到的方向？直接填写提交，次日检索即生效。<br>如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）</p>
+  <textarea id="kw-input" rows="2" placeholder="CRISPR 递送, 单细胞测序"></textarea>
+  <button class="submit-btn" id="kw-submit">提交关键词</button><span class="submit-status" id="kw-status"></span>
+</div>
+
+<div class="submit-card">
+  <h3>用文献优化关键词</h3>
+  <p>粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效。</p>
+  <textarea id="papers-input" rows="4" placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+  <button class="submit-btn" id="papers-submit">提交文献</button><span class="submit-status" id="papers-status"></span>
+</div>
+
+<p class="footer">Research Radar · 按日期归档：<a href="../index.html">全部日报列表</a><br>
+反馈数据写入仓库（云端 Worker 优先，本机 127.0.0.1:8710 回退），用于持续优化推荐与关键词权重</p>
+</div>
+
+<script>
+// 优先走 Cloudflare Worker（云端直写仓库），部署前占位符未替换时自动跳过；
+// Worker 不通时回退本机 feedback/server.py（127.0.0.1:8710）。
+var WORKER_URL = 'https://WORKER_URL_PLACEHOLDER.workers.dev';
+var WORKER_KEY = 'APP_KEY_PLACEHOLDER';
+var SERVERS = [];
+if (WORKER_URL.indexOf('PLACEHOLDER') === -1 && WORKER_KEY.indexOf('PLACEHOLDER') === -1) {
+  SERVERS.push({ base: WORKER_URL, key: WORKER_KEY });
+}
+SERVERS.push({ base: 'http://127.0.0.1:8710', key: null });
+var FAIL_HINT = '记录失败：云端与本机反馈服务均不可达（feedback/server.py）';
+
+// pathAndQuery 形如 '/feedback?paper_id=x&rating=good'；依次尝试各服务器，
+// 第一个成功的即返回，全部失败抛错。
+async function send(pathAndQuery) {
+  var lastErr = null;
+  for (var i = 0; i < SERVERS.length; i++) {
+    var s = SERVERS[i];
+    var url = s.base + pathAndQuery + (s.key ? '&k=' + encodeURIComponent(s.key) : '');
+    try {
+      var resp = await fetch(url, { method: 'GET' });
+      if (resp.ok || resp.status === 204) { return resp; }
+      lastErr = new Error('HTTP ' + resp.status);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw (lastErr || new Error('no server'));
+}
+
+// data-url 属性里存的是完整本机 URL，拆出 path+query 以适配多服务器。
+function pathOf(fullUrl) {
+  try {
+    var u = new URL(fullUrl);
+    return u.pathname + u.search;
+  } catch (e) {
+    return fullUrl;
+  }
+}
+
+document.querySelectorAll('.fb-btn').forEach(function (btn) {
+  btn.addEventListener('click', async function () {
+    var row = btn.closest('.fb-row');
+    var status = row.querySelector('.fb-status');
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(btn.dataset.url));
+      row.querySelectorAll('.fb-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录 ✓';
+      status.className = 'fb-status ok';
+      if (btn.dataset.url.indexOf('rating=bad') !== -1) {
+        var card = btn.closest('.card');
+        var rr = card ? card.querySelector('.reason-row') : null;
+        if (rr) { rr.style.display = 'flex'; }
+      }
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+});
+
+function wireReasonBtn(btn) {
+  btn.addEventListener('click', async function () {
+    var rr = btn.closest('.reason-row');
+    var status = rr.querySelector('.reason-status');
+    var url = btn.dataset.url;
+    if (btn.classList.contains('reason-custom')) {
+      var input = rr.querySelector('.reason-input');
+      var text = (input.value || '').trim();
+      if (!text) { status.textContent = '请先填写原因'; status.className = 'fb-status fail'; return; }
+      url = btn.dataset.base + encodeURIComponent(text);
+    }
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(url));
+      rr.querySelectorAll('.reason-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录原因 ✓';
+      status.className = 'fb-status ok';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+}
+document.querySelectorAll('.reason-btn').forEach(wireReasonBtn);
+
+function wireSubmit(btnId, inputId, statusId, path) {
+  var btn = document.getElementById(btnId);
+  if (!btn) { return; }
+  btn.addEventListener('click', async function () {
+    var input = document.getElementById(inputId);
+    var status = document.getElementById(statusId);
+    var text = (input.value || '').trim();
+    if (!text) { status.textContent = '请先填写内容'; status.className = 'submit-status fail'; return; }
+    status.textContent = '提交中…';
+    status.className = 'submit-status pending';
+    try {
+      await send(path + encodeURIComponent(text));
+      status.textContent = '已提交 ✓ 次日检索生效';
+      status.className = 'submit-status ok';
+      input.value = '';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'submit-status fail';
+    }
+  });
+}
+wireSubmit('kw-submit', 'kw-input', 'kw-status', '/keywords?text=');
+wireSubmit('papers-submit', 'papers-input', 'papers-status', '/keyword_papers?ids=');
+</script>
+</body>
+</html>
