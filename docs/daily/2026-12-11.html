@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Literature Intelligence Report · 2026-12-11</title>
+<style>
+  body { font-family: -apple-system, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+         background: #f2f4f8; color: #222; margin: 0; padding: 28px 16px 64px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .subtitle { color: #66788c; font-size: 13px; margin: 0 0 18px; line-height: 1.7; }
+  .overview { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+              border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.7;
+              margin-bottom: 22px; }
+  /* 分区标题（图谱/研究/计算）与图谱质量小字；section-empty 为空分区占位提示 */
+  .section-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px;
+                   padding-bottom: 6px; border-bottom: 1px solid #e3eaf3; }
+  .section-empty { font-size: 13px; color: #98a4b0; margin: 6px 0 16px; }
+  .atlas-info { font-size: 12px; color: #8a97a5; margin: 4px 0; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #e0e5ec; border-radius: 10px;
+          padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(20,40,80,.05); }
+  .card.c-must { border-left: 5px solid #c0392b; }
+  .card.c-important { border-left: 5px solid #e67e22; }
+  .card.c-relate { border-left: 5px solid #8a97a5; }
+  .card-head { font-size: 12px; color: #8a97a5; margin-bottom: 8px; }
+  .rank { font-weight: bold; color: #333; margin-right: 10px; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 10px;
+           color: #fff; font-weight: bold; vertical-align: middle; }
+  .badge.b-must { background: #c0392b; }
+  .badge.b-important { background: #e67e22; }
+  .badge.b-relate { background: #8a97a5; }
+  .score { color: #0b5cad; font-weight: bold; margin-left: 10px; }
+  .title-en { font-size: 16px; font-weight: bold; line-height: 1.5; margin: 6px 0; }
+  .title-en a { color: #112233; text-decoration: none; }
+  .title-en a:hover { color: #0b5cad; text-decoration: underline; }
+  .title-cn { font-size: 14px; color: #555; line-height: 1.6; margin: 2px 0 8px; }
+  .one-line { font-size: 14px; color: #333; line-height: 1.7; margin: 6px 0; }
+  .meta { color: #66788c; font-size: 12px; margin: 4px 0; line-height: 1.7; }
+  .meta a { color: #0b5cad; text-decoration: none; }
+  .keywords { color: #7a6f9b; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #e0e5ec; padding-top: 10px; }
+  details.card-details summary { cursor: pointer; font-size: 13px; color: #0b5cad;
+                                 user-select: none; }
+  .d-block { font-size: 14px; color: #333; line-height: 1.8; margin: 10px 0; }
+  .d-block .lbl { color: #0b5cad; font-weight: bold; }
+  .en-abstract { font-size: 13px; color: #666; line-height: 1.7; margin: 10px 0 4px;
+                 padding: 8px 12px; border-left: 4px solid #ccd6e2;
+                 background: #f7f9fc; border-radius: 0 6px 6px 0; }
+  .fb-row { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e0e5ec;
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fb-btn { font-size: 12px; padding: 5px 14px; border: 1px solid #0b5cad;
+            border-radius: 14px; color: #0b5cad; background: #fff; cursor: pointer; }
+  .fb-btn:hover { background: #eef4fb; }
+  .fb-btn.selected { background: #0b5cad; color: #fff; }
+  .reason-row { margin-top: 8px; display: none; flex-wrap: wrap; gap: 6px; align-items: center;
+                font-size: 12px; color: #66788c; }
+  .reason-btn { font-size: 12px; padding: 3px 10px; border: 1px solid #c9a0a0;
+                border-radius: 12px; color: #a05252; background: #fff; cursor: pointer; }
+  .reason-btn:hover { background: #faf0f0; }
+  .reason-btn.selected { background: #a05252; color: #fff; border-color: #a05252; }
+  .reason-input { font-size: 12px; padding: 3px 8px; border: 1px solid #d5dce4;
+                  border-radius: 6px; width: 130px; }
+  .fb-status { font-size: 12px; margin-left: 4px; }
+  .fb-status.ok { color: #1a7f37; }
+  .fb-status.fail { color: #c0392b; }
+  .fb-status.pending { color: #8a97a5; }
+  .trend-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px; }
+  .trend-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .trend-overview { font-size: 14px; line-height: 1.7; background: #fff;
+                    border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+                    border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 14px; }
+  .trend-block { background: #fff; border: 1px solid #e4e9ef; border-radius: 8px;
+                 padding: 12px 16px; margin: 12px 0; font-size: 14px; line-height: 1.7; }
+  .trend-block-title { font-size: 14px; font-weight: bold; color: #0b5cad; margin: 0 0 8px; }
+  .trend-dir { margin: 6px 0; }
+  .trend-dir-no { display: inline-block; font-weight: bold; color: #0b5cad; margin-right: 8px; }
+  .trend-text { margin: 0; }
+  .submit-title { font-size: 18px; color: #0b5cad; margin: 34px 0 4px; }
+  .submit-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .submit-card { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #1a7f37;
+                 border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+  .submit-card h3 { font-size: 15px; margin: 0 0 6px; color: #222; }
+  .submit-card p { font-size: 13px; color: #66788c; margin: 0 0 10px; line-height: 1.6; }
+  .submit-card textarea { width: 100%; box-sizing: border-box; font-size: 13px;
+                          padding: 8px 10px; border: 1px solid #d5dce4; border-radius: 6px;
+                          resize: vertical; font-family: inherit; }
+  .submit-btn { margin-top: 8px; font-size: 13px; padding: 6px 18px; border: none;
+                border-radius: 14px; color: #fff; background: #1a7f37; cursor: pointer; }
+  .submit-btn:hover { background: #15692e; }
+  .submit-status { font-size: 12px; margin-left: 10px; }
+  .submit-status.ok { color: #1a7f37; }
+  .submit-status.fail { color: #c0392b; }
+  .submit-status.pending { color: #8a97a5; }
+  .footer { text-align: center; color: #9aa5b1; font-size: 12px; margin-top: 40px;
+            line-height: 1.8; }
+  .footer a { color: #0b5cad; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Daily Literature Intelligence Report · 2026-12-11</h1>
+<p class="subtitle">论文详情卡片 · 每卡可展开详情，卡底一键反馈（点击即记录，不跳转页面）· 文末为今日推荐文献价值总结与关键词提交</p>
+
+<div class="overview">今日推送 1 篇（Must Read 1 · Important 0 · Relate 0）· 命中关键词 8 个</div>
+
+<h2 class="section-title">新物种单细胞图谱</h2>
+
+<div class="card c-must">
+  <div class="card-head"><span class="rank">Rank 1</span><span class="badge b-must">Must Read</span><span class="score">6.49</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.08.772248" target="_blank" rel="noopener">The spatio-cellular architecture of the human and mouse caudal brainstem</a></div>
+  <div class="title-cn">人和小鼠尾侧脑干的空间细胞架构</div>
+  <div class="one-line">为揭示调控摄食、代谢和恶心呕吐的背侧迷走复合体（DVC）的细胞异质性，作者利用单细胞RNA测序结合空间转录组技术，分别构建包含360,531和558,502细胞的人和小鼠尾侧脑干空间细胞图谱，发现83.5%的人类和90.5%的小鼠细胞类型可被精确定位，且91.9%的人类神经元聚类在小鼠中存在保守对应物；进一步揭示抗肥胖药物靶点受体在 area postrema 神经元中保守表达，但在 solitary tract 核神经元中呈现分歧表达模式，为理解DVC神经回路及人类治疗耐受性提供了重要资源。</div>
+  <div class="atlas-info">人和小鼠尾侧脑干单细胞空间图谱；360,531（人）/558,502（鼠）细胞；scRNA-seq + 空间转录组技术；包含脑区精确映射及神经元类型区分。</div>
+  <div class="meta">bioRxiv · 2026-12-11</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Dowsett, G. K. C.; Lang, K. A.; Littleton, S. H.; von Rein, E. H.; Feldmann, M.; Tong, M.; Ludwig, M. Q.; Rainbow, K.; Pramod Rao, V.; Brown, T.; Chen, H.-J. C.; Cimino, I.; Bedwell, L. A.; Reimann, F.; Blouet, C.; Tadross, J. A.; Richards, P.; Lundh, S.; Lam, B. Y. H.; Steuernagel, L.; Yeo, G. S. H.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.08.772248">10.64898/2026.12.08.772248</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.08.772248">https://www.biorxiv.org/content/10.64898/2026.12.08.772248</a></div><div class="d-block keywords">命中关键词：neuron, cross-species, Spatial transcriptomics</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文构建人鼠脑干单细胞空间图谱并进行跨物种比较，虽涉及 conserved/divergent 表达模式，但局限于脊椎动物内两种哺乳动物，缺乏更广泛的跨物种演化视角；可作为方法学和比较分析参考，但对该研究者核心演化问题的直接启示有限。</div><div class="d-block"><span class="lbl">背景：</span>脑干背侧迷走复合体（DVC）是调控摄食、代谢、恶心和内脏感觉的关键中枢，其细胞异质性和空间组织对于理解生理调控及药物作用机制至关重要。尽管单细胞组学技术已在多个器官中广泛应用，但人脑干这一区域的高分辨率空间细胞图谱仍然缺乏，尤其限制了抗肥胖等神经药物在人类中的精准应用和耐受性评估。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者采用单细胞RNA测序技术分别对人和小鼠尾侧脑干进行单细胞解离和测序，结合高分辨率空间转录组技术（如Visium或类似平台）获取组织原位表达信息。通过跨物种整合分析（可能涉及同源基因映射和聚类比对）评估神经元类型的保守性，并针对抗肥胖药物靶点受体进行表达模式比较。</div><div class="d-block"><span class="lbl">研究结果：</span>成功构建人鼠尾侧脑干空间细胞图谱，分别包含360,531和558,502个细胞；83.5%人源和90.5%鼠源细胞类型可被空间精确定位。跨物种比较显示91.9%的人类神经元聚类在小鼠中存在保守对应物。抗肥胖药物靶点受体在area postrema神经元中表达保守，但在nucleus of the solitary tract神经元中呈现物种间分歧表达模式。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究为理解DVC神经回路及其在代谢调控中的作用提供了重要单细胞资源，尤其强调了在药物研发中考虑人类特定神经回路特征的必要性。然而，该工作局限于两种近缘哺乳动物，未涉及更广泛的脊椎动物或双侧动物比较，对于探讨神经系统演化起源和细胞类型同源性等核心演化问题的直接贡献有限，主要价值在于方法学参考和保守性分析范式。</div><div class="d-block"><span class="lbl">中文全摘要：</span>背侧迷走复合体（DVC）参与调控食物摄入、代谢、恶心和厌恶反应。本研究利用单细胞RNA测序结合空间转录组技术，分别构建包含360,531和558,502细胞的人和小鼠尾侧脑干空间细胞图谱，精确映射83.5%人源和90.5%鼠源细胞类型。跨物种分析显示神经元聚类高度保守，91.9%人类聚类存在小鼠对应物。聚焦当前抗肥胖药物靶点受体，发现其在 area postrema 神经元中表达保守，而 solitary tract 核神经元中表达模式分歧，凸显人类DVC神经回路研究的必要性。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The dorsal vagal complex (DVC) in the caudal brainstem is implicated in the control of food intake, metabolism, nausea and aversion. Here, we construct two spatio-cellular atlases of the DVC, for both human and mouse, comprising 360,531 and 558,502 cells, respectively. Combining this with high-resolution spatial transcriptomics from both species, we precisely map 83.5% of human and 90.5% of mouse cell types in the caudal brainstem. Cross-species analysis demonstrated high conservation between neuronal clusters, with 91.9% of human clusters having a mouse equivalent. Focusing on clusters expressing receptors targeted by current anti-obesity therapeutics, we find that expression of these receptors is conserved in area postrema neurons, while neurons residing in the nucleus of the solitary tract show divergent patterns of expression, highlighting the importance of studying the DVC neuro-circuitry in the human context. Collectively, this will serve as an important resource for understanding the mechanisms of action and tolerability of existing and future treatments.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772248&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772248&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772248&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772248&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772248&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772248&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772248&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772248&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772248&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<h2 class="trend-title">今日推荐文献价值总结</h2>
+<p class="trend-layer">趋势分析层 · 基于今日 Must Read/Important 论文 AI 生成（无则取评分 Top 5）</p>
+<div class="trend-overview">今日推荐的文献聚焦于神经科学从感知运动整合到脑干细胞图谱，再到公共健康教育的多层次进展。其中，利用空间转录组技术构建人和小鼠尾侧脑干细胞图谱的工作尤为突出，为理解摄食、代谢调控及药物靶点提供了前所未有的高精度细胞分辨率参考资源。</div>
+<div class="trend-block"><div class="trend-block-title">聚焦方向</div><div class="trend-dir"><span class="trend-dir-no">一是</span>感知与决策的神经机制：通过精细调控猕猴视觉辨别任务中的行为情境，揭示感觉皮层中运动选择与感知选择的动态分离与整合机制</div>
+<div class="trend-dir"><span class="trend-dir-no">二是</span>脑干调控的细胞与分子基础：结合单细胞RNA测序与空间转录组技术，系统解析背侧迷走复合体的细胞异质性、物种保守性及药物靶点表达差异</div>
+<div class="trend-dir"><span class="trend-dir-no">三是</span>神经科学公共传播与教育创新：采用博物馆-高校合作模式，开发基于角色扮演游戏的睡眠健康干预方案，验证沉浸式科普教育的有效性</div></div>
+<div class="trend-block"><div class="trend-block-title">共同趋势</div><div class="trend-text">这些研究共同体现了神经科学从微观分子机制到宏观行为输出、从实验室到公共场域的多维度拓展趋势。方法学上，传统电生理与新兴组学技术形成互补，同时跨学科合作模式日益成为推动研究深化与知识转化的关键路径。</div></div>
+<div class="trend-block"><div class="trend-block-title">对研究者的价值</div><div class="trend-text">研究者可在三方面获得启发：一是借鉴行为情境操控策略，更精确地分离感觉与运动信号的因果贡献；二是利用已发布的跨物种脑干细胞图谱资源，快速定位感兴趣核团的分子特征与进化保守性；三是关注游戏化、沉浸式工具在健康科普与干预中的 scalable 应用潜力，探索从科研成果到公众影响的有效转化路径。</div></div>
+
+<h2 class="submit-title">告诉我你想看什么</h2>
+<p class="submit-layer">提交后次日检索即生效 · 数据保存在本机（127.0.0.1:8710），经 GitHub 同步进入每日流水线</p>
+
+<div class="submit-card">
+  <h3>新增关键词</h3>
+  <p>有想看但没收到的方向？直接填写提交，次日检索即生效。<br>如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）</p>
+  <textarea id="kw-input" rows="2" placeholder="CRISPR 递送, 单细胞测序"></textarea>
+  <button class="submit-btn" id="kw-submit">提交关键词</button><span class="submit-status" id="kw-status"></span>
+</div>
+
+<div class="submit-card">
+  <h3>用文献优化关键词</h3>
+  <p>粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效。</p>
+  <textarea id="papers-input" rows="4" placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+  <button class="submit-btn" id="papers-submit">提交文献</button><span class="submit-status" id="papers-status"></span>
+</div>
+
+<p class="footer">Research Radar · 按日期归档：<a href="../index.html">全部日报列表</a><br>
+反馈数据写入仓库（云端 Worker 优先，本机 127.0.0.1:8710 回退），用于持续优化推荐与关键词权重</p>
+</div>
+
+<script>
+// 优先走 Cloudflare Worker（云端直写仓库），部署前占位符未替换时自动跳过；
+// Worker 不通时回退本机 feedback/server.py（127.0.0.1:8710）。
+var WORKER_URL = 'https://WORKER_URL_PLACEHOLDER.workers.dev';
+var WORKER_KEY = 'APP_KEY_PLACEHOLDER';
+var SERVERS = [];
+if (WORKER_URL.indexOf('PLACEHOLDER') === -1 && WORKER_KEY.indexOf('PLACEHOLDER') === -1) {
+  SERVERS.push({ base: WORKER_URL, key: WORKER_KEY });
+}
+SERVERS.push({ base: 'http://127.0.0.1:8710', key: null });
+var FAIL_HINT = '记录失败：云端与本机反馈服务均不可达（feedback/server.py）';
+
+// pathAndQuery 形如 '/feedback?paper_id=x&rating=good'；依次尝试各服务器，
+// 第一个成功的即返回，全部失败抛错。
+async function send(pathAndQuery) {
+  var lastErr = null;
+  for (var i = 0; i < SERVERS.length; i++) {
+    var s = SERVERS[i];
+    var url = s.base + pathAndQuery + (s.key ? '&k=' + encodeURIComponent(s.key) : '');
+    try {
+      var resp = await fetch(url, { method: 'GET' });
+      if (resp.ok || resp.status === 204) { return resp; }
+      lastErr = new Error('HTTP ' + resp.status);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw (lastErr || new Error('no server'));
+}
+
+// data-url 属性里存的是完整本机 URL，拆出 path+query 以适配多服务器。
+function pathOf(fullUrl) {
+  try {
+    var u = new URL(fullUrl);
+    return u.pathname + u.search;
+  } catch (e) {
+    return fullUrl;
+  }
+}
+
+document.querySelectorAll('.fb-btn').forEach(function (btn) {
+  btn.addEventListener('click', async function () {
+    var row = btn.closest('.fb-row');
+    var status = row.querySelector('.fb-status');
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(btn.dataset.url));
+      row.querySelectorAll('.fb-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录 ✓';
+      status.className = 'fb-status ok';
+      if (btn.dataset.url.indexOf('rating=bad') !== -1) {
+        var card = btn.closest('.card');
+        var rr = card ? card.querySelector('.reason-row') : null;
+        if (rr) { rr.style.display = 'flex'; }
+      }
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+});
+
+function wireReasonBtn(btn) {
+  btn.addEventListener('click', async function () {
+    var rr = btn.closest('.reason-row');
+    var status = rr.querySelector('.reason-status');
+    var url = btn.dataset.url;
+    if (btn.classList.contains('reason-custom')) {
+      var input = rr.querySelector('.reason-input');
+      var text = (input.value || '').trim();
+      if (!text) { status.textContent = '请先填写原因'; status.className = 'fb-status fail'; return; }
+      url = btn.dataset.base + encodeURIComponent(text);
+    }
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(url));
+      rr.querySelectorAll('.reason-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录原因 ✓';
+      status.className = 'fb-status ok';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+}
+document.querySelectorAll('.reason-btn').forEach(wireReasonBtn);
+
+function wireSubmit(btnId, inputId, statusId, path) {
+  var btn = document.getElementById(btnId);
+  if (!btn) { return; }
+  btn.addEventListener('click', async function () {
+    var input = document.getElementById(inputId);
+    var status = document.getElementById(statusId);
+    var text = (input.value || '').trim();
+    if (!text) { status.textContent = '请先填写内容'; status.className = 'submit-status fail'; return; }
+    status.textContent = '提交中…';
+    status.className = 'submit-status pending';
+    try {
+      await send(path + encodeURIComponent(text));
+      status.textContent = '已提交 ✓ 次日检索生效';
+      status.className = 'submit-status ok';
+      input.value = '';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'submit-status fail';
+    }
+  });
+}
+wireSubmit('kw-submit', 'kw-input', 'kw-status', '/keywords?text=');
+wireSubmit('papers-submit', 'papers-input', 'papers-status', '/keyword_papers?ids=');
+</script>
+</body>
+</html>
