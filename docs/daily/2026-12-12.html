@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Literature Intelligence Report · 2026-12-12</title>
+<style>
+  body { font-family: -apple-system, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+         background: #f2f4f8; color: #222; margin: 0; padding: 28px 16px 64px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .subtitle { color: #66788c; font-size: 13px; margin: 0 0 18px; line-height: 1.7; }
+  .overview { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+              border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.7;
+              margin-bottom: 22px; }
+  /* 分区标题（图谱/研究/计算）与图谱质量小字；section-empty 为空分区占位提示 */
+  .section-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px;
+                   padding-bottom: 6px; border-bottom: 1px solid #e3eaf3; }
+  .section-empty { font-size: 13px; color: #98a4b0; margin: 6px 0 16px; }
+  .atlas-info { font-size: 12px; color: #8a97a5; margin: 4px 0; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #e0e5ec; border-radius: 10px;
+          padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(20,40,80,.05); }
+  .card.c-must { border-left: 5px solid #c0392b; }
+  .card.c-important { border-left: 5px solid #e67e22; }
+  .card.c-relate { border-left: 5px solid #8a97a5; }
+  .card-head { font-size: 12px; color: #8a97a5; margin-bottom: 8px; }
+  .rank { font-weight: bold; color: #333; margin-right: 10px; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 10px;
+           color: #fff; font-weight: bold; vertical-align: middle; }
+  .badge.b-must { background: #c0392b; }
+  .badge.b-important { background: #e67e22; }
+  .badge.b-relate { background: #8a97a5; }
+  .score { color: #0b5cad; font-weight: bold; margin-left: 10px; }
+  .title-en { font-size: 16px; font-weight: bold; line-height: 1.5; margin: 6px 0; }
+  .title-en a { color: #112233; text-decoration: none; }
+  .title-en a:hover { color: #0b5cad; text-decoration: underline; }
+  .title-cn { font-size: 14px; color: #555; line-height: 1.6; margin: 2px 0 8px; }
+  .one-line { font-size: 14px; color: #333; line-height: 1.7; margin: 6px 0; }
+  .meta { color: #66788c; font-size: 12px; margin: 4px 0; line-height: 1.7; }
+  .meta a { color: #0b5cad; text-decoration: none; }
+  .keywords { color: #7a6f9b; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #e0e5ec; padding-top: 10px; }
+  details.card-details summary { cursor: pointer; font-size: 13px; color: #0b5cad;
+                                 user-select: none; }
+  .d-block { font-size: 14px; color: #333; line-height: 1.8; margin: 10px 0; }
+  .d-block .lbl { color: #0b5cad; font-weight: bold; }
+  .en-abstract { font-size: 13px; color: #666; line-height: 1.7; margin: 10px 0 4px;
+                 padding: 8px 12px; border-left: 4px solid #ccd6e2;
+                 background: #f7f9fc; border-radius: 0 6px 6px 0; }
+  .fb-row { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e0e5ec;
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fb-btn { font-size: 12px; padding: 5px 14px; border: 1px solid #0b5cad;
+            border-radius: 14px; color: #0b5cad; background: #fff; cursor: pointer; }
+  .fb-btn:hover { background: #eef4fb; }
+  .fb-btn.selected { background: #0b5cad; color: #fff; }
+  .reason-row { margin-top: 8px; display: none; flex-wrap: wrap; gap: 6px; align-items: center;
+                font-size: 12px; color: #66788c; }
+  .reason-btn { font-size: 12px; padding: 3px 10px; border: 1px solid #c9a0a0;
+                border-radius: 12px; color: #a05252; background: #fff; cursor: pointer; }
+  .reason-btn:hover { background: #faf0f0; }
+  .reason-btn.selected { background: #a05252; color: #fff; border-color: #a05252; }
+  .reason-input { font-size: 12px; padding: 3px 8px; border: 1px solid #d5dce4;
+                  border-radius: 6px; width: 130px; }
+  .fb-status { font-size: 12px; margin-left: 4px; }
+  .fb-status.ok { color: #1a7f37; }
+  .fb-status.fail { color: #c0392b; }
+  .fb-status.pending { color: #8a97a5; }
+  .trend-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px; }
+  .trend-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .trend-overview { font-size: 14px; line-height: 1.7; background: #fff;
+                    border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+                    border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 14px; }
+  .trend-block { background: #fff; border: 1px solid #e4e9ef; border-radius: 8px;
+                 padding: 12px 16px; margin: 12px 0; font-size: 14px; line-height: 1.7; }
+  .trend-block-title { font-size: 14px; font-weight: bold; color: #0b5cad; margin: 0 0 8px; }
+  .trend-dir { margin: 6px 0; }
+  .trend-dir-no { display: inline-block; font-weight: bold; color: #0b5cad; margin-right: 8px; }
+  .trend-text { margin: 0; }
+  .submit-title { font-size: 18px; color: #0b5cad; margin: 34px 0 4px; }
+  .submit-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .submit-card { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #1a7f37;
+                 border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+  .submit-card h3 { font-size: 15px; margin: 0 0 6px; color: #222; }
+  .submit-card p { font-size: 13px; color: #66788c; margin: 0 0 10px; line-height: 1.6; }
+  .submit-card textarea { width: 100%; box-sizing: border-box; font-size: 13px;
+                          padding: 8px 10px; border: 1px solid #d5dce4; border-radius: 6px;
+                          resize: vertical; font-family: inherit; }
+  .submit-btn { margin-top: 8px; font-size: 13px; padding: 6px 18px; border: none;
+                border-radius: 14px; color: #fff; background: #1a7f37; cursor: pointer; }
+  .submit-btn:hover { background: #15692e; }
+  .submit-status { font-size: 12px; margin-left: 10px; }
+  .submit-status.ok { color: #1a7f37; }
+  .submit-status.fail { color: #c0392b; }
+  .submit-status.pending { color: #8a97a5; }
+  .footer { text-align: center; color: #9aa5b1; font-size: 12px; margin-top: 40px;
+            line-height: 1.8; }
+  .footer a { color: #0b5cad; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Daily Literature Intelligence Report · 2026-12-12</h1>
+<p class="subtitle">论文详情卡片 · 每卡可展开详情，卡底一键反馈（点击即记录，不跳转页面）· 文末为今日推荐文献价值总结与关键词提交</p>
+
+<div class="overview">今日推送 12 篇（Must Read 1 · Important 9 · Relate 2）· 命中关键词 22 个</div>
+
+<h2 class="section-title">新物种单细胞图谱</h2>
+
+<div class="card c-must">
+  <div class="card-head"><span class="rank">Rank 1</span><span class="badge b-must">Must Read</span><span class="score">5.2</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.06.771664" target="_blank" rel="noopener">A stage-resolved single-cell atlas reveals age-dependent dynamics of zebrafish brain pericytes</a></div>
+  <div class="title-cn">阶段性解析的单细胞图谱揭示斑马鱼脑周细胞的年龄依赖性动态</div>
+  <div class="one-line">为揭示脑周细胞发育过程中的转录动态，作者构建了从幼体到成体斑马鱼脑周细胞的单细胞转录组图谱，发现周细胞随年龄增长从活跃的信号交流向代谢增强转变，鉴定出一过性的Type-B周细胞状态及其frzb标记基因，并通过报告基因成像揭示其空间分布特征，为研究脑周细胞成熟提供了资源。</div>
+  <div class="atlas-info">斑马鱼/脑周细胞单细胞图谱/scRNA-seq；涵盖脑周细胞类型，但非全脑细胞类型图谱，未涉及神经元或神经胶质细胞类型区分</div>
+  <div class="meta">bioRxiv · 2026-12-10</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Zi, H.-X.; Xie, T.-Y.; Sun, L.; Peng, X.; Li, H.; Li, J.; Du, J.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.06.771664">10.64898/2026.12.06.771664</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.06.771664">https://www.biorxiv.org/content/10.64898/2026.12.06.771664</a></div><div class="d-block keywords">命中关键词：brain, single-cell atlas, transcriptomic atlas, zebrafish, Cell atlas</div><div class="d-block"><span class="lbl">推荐理由：</span>虽为斑马鱼脑单细胞图谱，但聚焦周细胞而非神经细胞类型，且缺乏跨物种比较或演化视角。</div><div class="d-block"><span class="lbl">背景：</span>脑周细胞是神经血管单元的重要组成部分，对血脑屏障维持和神经血管耦合至关重要。然而，脑周细胞在发育过程中的转录动态尚不清楚。斑马鱼作为模式生物，其透明的发育特性和成熟的遗传工具为研究脑血管发育提供了良好系统。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者利用单细胞RNA测序技术，构建从幼体到成体多个发育阶段的斑马鱼脑周细胞转录组图谱；通过报告基因构建和成像技术定位frzb阳性周细胞的空间分布；采用细胞间通讯分析和基因模块分析等方法解析周细胞的转录状态转变。</div><div class="d-block"><span class="lbl">研究结果：</span>研究发现斑马鱼脑周细胞存在显著的年龄依赖性转录变化：早期以细胞间通讯和生长相关程序为主，后期转向代谢增强和信号减弱。鉴定出一过性的Type-B周细胞状态，具有早期发育和成纤维细胞样转录特征，特异性表达frzb基因。frzb+周细胞定位于脑血管特定微环境，部分在发育后期进入脑部。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究为脑周细胞发育研究提供了重要的转录组资源和遗传工具，揭示了周细胞功能的发育阶段依赖性转变。然而，研究聚焦于血管支持细胞而非神经细胞类型，且局限于单一物种斑马鱼，缺乏跨物种比较或演化视角，对该研究者的核心演化问题直接相关性有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>脑周细胞是神经血管单元的关键组分，对血脑屏障维持至关重要。研究构建了斑马鱼脑周细胞从幼体到成体的单细胞转录组图谱，揭示年龄依赖性转录变化：早期周细胞活跃参与细胞间通讯并表达生长相关基因程序，后期转向代谢增强伴细胞外信号减弱。发现一过性Type-B周细胞状态，具早期和成纤维细胞样转录特征及高frzb表达。报告基因成像显示frzb+周细胞定位于特定血管微环境。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Brain pericytes are critical components of the neurovascular unit, essential for blood-brain barrier maintenance and neurovascular coupling. However, their transcriptional dynamics across development remain poorly defined. Here, we generated single-cell transcriptomic atlases of zebrafish brain pericytes from larval to adult stages, revealing age-dependent transcriptional changes. Early in development, pericytes engage in active intercellular communication and express growth-associated gene programs. As development proceeds, they transition toward enhanced metabolic activity alongside reduced inferred extrinsic cell-cell signaling. We further identified a transient Type-B pericyte state characterized by early-stage- and fibroblast-like transcriptional features and high frzb expression. Reporter imaging localized frzb+ pericytes to defined pericerebral vascular niches and showed that a subset entered the brain during later development. Together, this study provides transcriptomic and genetic resources for investigating brain pericyte maturation and reveals age-dependent changes in pericyte states, signaling, and spatial behavior.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771664&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771664&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771664&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771664&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771664&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771664&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771664&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771664&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.06.771664&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+<h2 class="section-title">单细胞与空间生物学</h2>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 2</span><span class="badge b-important">Important</span><span class="score">6.14</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2025.12.01.691510" target="_blank" rel="noopener">Increase in Nestin-expressing astroglia following adult cerebellar injury without neuron regeneration</a></div>
+  <div class="title-cn">成年小脑损伤后Nestin阳性星形胶质细胞增多但无神经元再生</div>
+  <div class="one-line">为探究成年脑损伤修复策略，作者利用Nestin报告基因小鼠和遗传示踪技术，分析成年小脑Nestin阳性细胞特性，发现损伤后Hopx阳性Bergmann胶质细胞上调Nestin表达而增殖增多，但无法产生神经元；通过ATAC-seq揭示发育基因沉默导致再生潜能随年龄下降，激活Sonic hedgehog信号可增加细胞数量但不足以诱导神经发生。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-10</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Moradi, M.; Vanacore, G.; Wang, R.; Stephen, D.; Koche, R. P.; Joyner, A. L.; Bayin, N. S.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2025.12.01.691510">10.64898/2025.12.01.691510</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2025.12.01.691510">https://www.biorxiv.org/content/10.64898/2025.12.01.691510</a></div><div class="d-block keywords">命中关键词：neurogenesis, brain, neuron, glia, ATAC-seq</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为单一脊椎动物物种（小鼠）的成年小脑损伤修复研究，聚焦神经胶质细胞反应性与再生机制，缺乏跨物种比较或演化视角，与研究者核心关注的脑演化、细胞类型同源性及非模式生物研究差距较大。</div><div class="d-block"><span class="lbl">背景：</span>成年脑损伤后的修复策略是神经科学的重要课题。新生儿小鼠小脑具有显著的再生能力，依赖Nestin阳性祖细胞的适应性重编程。然而，成年期Nestin阳性细胞的特性、命运及其在损伤后的反应机制尚不明确，尤其年龄相关的再生潜能下降机制有待阐明。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者利用Nestin-GFP报告基因小鼠和遗传诱导命运示踪技术标记并追踪Nestin阳性细胞。通过体外培养评估其神经球形成能力，建立小鼠小脑损伤模型后分析细胞数量变化与来源。采用ATAC-seq比较成年Nestin阳性Bergmann胶质细胞与新生儿Nestin阳性祖细胞的染色质可及性差异，并应用Sonic hedgehog信号通路激活处理评估其对损伤后细胞反应的影响。</div><div class="d-block"><span class="lbl">研究结果：</span>成年Nestin阳性细胞主要为Bergmann胶质细胞，体外成球能力有限。损伤后Hopx阳性Bergmann胶质细胞上调Nestin表达导致细胞数量增加，但无法分化为神经元，不支持再生。ATAC-seq显示成年细胞中发育相关基因染色质可及性降低。Sonic hedgehog信号激活可增加损伤后Nestin阳性Bergmann胶质细胞数量，但未能诱导神经发生。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究揭示了小脑Nestin阳性祖细胞再生潜能的年龄依赖性衰退机制，强调发育基因沉默在其中的关键作用，为开发促进成年脑再生的干预策略提供了潜在靶点，但表明单一信号通路激活不足以克服再生障碍。</div><div class="d-block"><span class="lbl">中文全摘要：</span>成年脑损伤修复需求迫切。新生儿小鼠小脑可通过Nestin阳性祖细胞适应性重编程实现再生，但成年期此类细胞研究有限。本研究利用报告基因品系和遗传诱导命运示踪，发现成年Nestin阳性细胞主要为具有体外成球能力的Bergmann胶质细胞，损伤后其数量因Hopx阳性Bergmann胶质细胞上调Nestin而增加，但无法生成神经元。ATAC-seq揭示与新生儿相比发育基因沉默导致再生受损，激活Sonic hedgehog信号可增加细胞数量但不足以促进神经发生。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>There is a crucial need for strategies that stimulate repair in the adult brain. The neonatal mouse cerebellum can regenerate via the adaptive reprogramming of nestin (Nes)-expressing progenitors (NEPs). However, analysis of Nes+ cells of the adult cerebellum is limited. Using reporter lines and genetic inducible fate mapping, we show that adult Nes+ cells are mainly Bergmann glia (Nes+ Bg) that have in vitro sphere-forming ability, albeit limited compared to their neonatal counterparts. Following injury, Nes+ Bg increase in number due to upregulation of Nes in Hopx-expressing Bg, but the cells do not generate neurons and thus do not support regeneration. ATAC-seq of Nes+ Bg reveals that silencing of developmental genes compared to neonatal NEPs contributes to the impaired regeneration. Activating sonic hedgehog signalling augments the number of Nes+ Bg after injury but not neurogenesis, showing additional cues are required. Our results demonstrate an age-dependent decline in the regenerative potential of NEPs and highlight Nes+ Bg as injury-responsive cells that potentially could facilitate regeneration.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2025.12.01.691510&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2025.12.01.691510&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2025.12.01.691510&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2025.12.01.691510&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2025.12.01.691510&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2025.12.01.691510&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2025.12.01.691510&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2025.12.01.691510&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2025.12.01.691510&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 3</span><span class="badge b-important">Important</span><span class="score">6.1</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.07.771965" target="_blank" rel="noopener">Temporal adaptations of neural stem cells drive brain sparing during fetal growth restriction</a></div>
+  <div class="title-cn">神经干细胞的时序适应性驱动胎儿生长受限期间的脑保护</div>
+  <div class="one-line">为揭示胎儿生长受限期间脑保护的分子机制，作者建立母体营养不良和低氧两种小鼠模型，通过组织学、基因编辑和分子生物学手段，发现神经干细胞（放射状胶质细胞）通过Atf4-Ddr2通路减缓神经发生节律以保存增殖能力，使晚期出生的神经元和胶质细胞能在后续发育中实现追赶性神经发生，为理解代谢应激下脑发育的适应性保护机制提供了新见解。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-10</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Zhang, Y.; Serpente, P.; Mau, T.; Iwata, R.; Broncel, M.; Boeing, S.; Charoy, C.; Candia, A. A.; Zubkowski, A.; Sferruzzi-Perri, A. N.; Vanderhaeghen, P.; Gould, A. P.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.07.771965">10.64898/2026.12.07.771965</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.07.771965">https://www.biorxiv.org/content/10.64898/2026.12.07.771965</a></div><div class="d-block keywords">命中关键词：neurogenesis, brain, neuron, neural, glia</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦小鼠单一物种的临床病理机制（胎儿生长受限与脑保护），缺乏跨物种比较或演化视角，无单细胞组学方法，与该研究者核心关注的演化发育生物学和比较单细胞组学方向差距较大。</div><div class="d-block"><span class="lbl">背景：</span>胎儿生长受限是一种常见的妊娠并发症，其特征是胎儿无法达到其遗传生长潜能，常导致脑保护——一种优先保障脑部血供和生长的代偿性适应。尽管脑保护对维持神经认知发育至关重要，但其细胞和分子机制长期不明，特别是神经干细胞如何在代谢应激下调整行为以保护脑发育。</div><div class="d-block"><span class="lbl">研究方法：</span>作者采用小鼠母体营养不良（低蛋白饮食）和低氧（10.5% O₂）两种胎儿生长受限模型，结合组织学、免疫荧光、流式细胞术、RNA测序、CRISPR-Cas9基因编辑和药理学干预等技术，分析神经干细胞动力学和Atf4-Ddr2信号通路功能。</div><div class="d-block"><span class="lbl">研究结果：</span>研究发现两种模型中胚胎神经发生节律均减缓，放射状胶质细胞增殖得以保留而非耗竭；晚期出生的神经元和胶质细胞在恢复营养/氧供后实现追赶性神经发生。机制上，Atf4在放射状胶质中被诱导，直接上调Ddr2表达，Ddr2对维持放射状胶质增殖和追赶性神经发生不可或缺；敲除Atf4或Ddr2均消除脑保护效应。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究首次阐明脑保护的分子机制，揭示神经干细胞通过Atf4-Ddr2通路进行时间适应性调整以应对代谢应激。虽然对理解发育可塑性有贡献，但该工作局限于单一模式物种（小鼠）的病理生理学研究，未涉及跨物种比较、演化分析或单细胞组学方法，与该研究者核心的演化发育生物学和比较基因组学关注方向关联有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>胎儿生长_restrict_每七例妊娠就有一例发生，常伴随脑保护现象——优先保障脑而非外周器官生长的代偿性生长再分配。本研究在母体营养不良和低氧两种胎儿生长受限模型中发现，神经发生节律减缓可保存增殖性神经干细胞（放射状胶质），使晚期产生的神经元和胶质细胞能在后续发育中追赶。机制上，脑保护需要放射状胶质中激活转录因子4（Atf4）的诱导，Atf4上调Discoidin结构域受体酪氨酸激酶2（Ddr2），后者对维持放射状胶质增殖和追赶性神经发生至关重要。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Fetal growth restriction affects one in seven pregnancies. It is often accompanied by brain sparing - a compensatory redistribution of growth that prioritizes the brain over peripheral organs. This is a critical adaptive response but its underlying mechanisms remain unclear. Here, we examine brain sparing in maternal malnutrition and hypoxia models of fetal growth restriction. In both models, we find that the embryonic tempo of neurogenesis is slowed. This strategy conserves proliferative neural stem cells (radial glia), enabling late-born progeny neurons and glia to catch up during subsequent development. Mechanistically, brain sparing requires induction of Activating Transcription Factor 4 (Atf4) in radial glia. In turn, Atf4 upregulates Discoidin Domain Receptor Tyrosine Kinase 2 (Ddr2), which is critical for sustaining radial glial proliferation and catch-up neurogenesis. These findings identify a molecular mechanism for brain sparing, revealing how neural stem cells temporally adapt to metabolic stress to safeguard the developing brain.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.07.771965&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.07.771965&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.07.771965&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.07.771965&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.07.771965&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.07.771965&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.07.771965&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.07.771965&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.07.771965&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 4</span><span class="badge b-important">Important</span><span class="score">5.92</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43177880/" target="_blank" rel="noopener">Convergent gene family evolution underpins repeated transitions to metamorphic development across Pancrustacea.</a></div>
+  <div class="title-cn">趋同的基因家族进化支撑泛甲壳动物多次向变态发育的过渡</div>
+  <div class="one-line">为探究泛甲壳动物中变态发育独立起源的分子机制，作者基于54个物种的系统基因组学数据，分析四次独立演化事件中基因家族的动态变化，发现变态发育的多次起源均伴随基因家族的新生与扩张，且不同谱系虽涉及不同基因家族，但功能上趋同于胚胎发育、形态建成和神经系统分化等共享通路，为理解节肢动物发育可塑性的演化提供了新框架。</div>
+  
+  <div class="meta">Molecular biology and evolution · 2026-12-12</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Campli G, Chipman AD, Robinson-Rechavi M, Waterhouse RM</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1093/molbev/msag317">10.1093/molbev/msag317</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43177880/">https://pubmed.ncbi.nlm.nih.gov/43177880/</a></div><div class="d-block keywords">命中关键词：neural, ancestral, Gene family evolution</div><div class="d-block"><span class="lbl">推荐理由：</span>该研究涉及节肢动物神经发育与基因家族演化的跨物种比较，但与该研究者核心关注的脑/神经系统细胞类型演化及单细胞图谱关联较弱。</div><div class="d-block"><span class="lbl">背景：</span>节肢动物的发育模式在直接发育与变态发育间高度多样化。变态发育作为后胚胎期阶段性转变事件，涉及显著形态变化与生态位转换，但其在泛甲壳动物中多次独立起源的分子基础尚不清楚。理解这些发育转变如何由基因家族的进化动态驱动，是揭示发育可塑性与复杂生活史演化的关键。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者构建涵盖54个物种26个目的系统基因组学数据集，推断昆虫、桡足类、真虾类和蔓足类中变态发育的起源节点；采用基因家族进化动态分析（出生、扩张、收缩、丢失）、功能富集分析和适应性进化模型，比较变态与非变态姐妹谱系及祖先/后代节点的差异。</div><div class="d-block"><span class="lbl">研究结果：</span>向变态发育的过渡在各谱系中一致伴随基因家族出生和扩张的显著增强；扩张的基因家族在各谱系中大多不同，但功能趋同于胚胎/胚后发育、形态建成、神经系统分化等共享生物学过程；适应性进化模型鉴定出神经与感觉发育、体节化相关的谱系特异性扩张基因家族，支持不同遗传轨迹实现功能趋同的模型。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究将节肢动物蜕皮程序重新定义为一种进化上灵活的发育底物，其反复修饰促进了泛甲壳动物复杂多相生活史的出现；为理解发育工具包的模块化重组如何支撑适应性进化提供了重要案例，但主要聚焦于基因家族水平的宏观演化，而非细胞类型或神经系统的具体演化机制。</div><div class="d-block"><span class="lbl">中文全摘要：</span>节肢动物发育模式高度多样，从直接发育到经历剧变的变态发育均有。作者比较泛甲壳动物中四次独立向变态发育的过渡，利用涵盖26目54个物种的系统基因组学数据集，发现变态发育起源均伴随基因家族出生和扩张的增强。尽管各谱系扩张的基因家族不同，但功能上趋同于胚胎与胚后发育、形态建成、神经系统分化等过程。适应性扩张的基因家族涉及神经和感觉发育及体节分化，支持独立过渡反复招募共享发育工具包的不同组分以实现功能趋同。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Arthropod developmental modes are highly diverse, ranging from direct development with little morphological change between moults to metamorphic life-stage progressions characterised by profound transformations. Metamorphosis can be defined as a post-embryonic life-stage progression event leading to adulthood that is characterised by major morphological changes and changes in the adaptive landscape. Within this framework, we compare four independent evolutionary life history transitions to metamorphic development across Pancrustacea. Using a phylogenomic dataset of 54 species spanning 26 orders, we investigated gene family evolutionary dynamics associated with the inferred origins of metamorphosis in Insecta, Copepoda, Eucarida, and Thecostraca. Compared with non-metamorphic sister lineages as well as descendent and ancestral nodes, transitions to metamorphic development were consistently associated with elevated gene family births and expansions. Although these expansions predominantly involved different gene families in each lineage, they repeatedly converged on shared biological functions, particularly those related to embryonic and post-embryonic development, morphogenesis, nervous system differentiation, and other processes relevant to the biology and evolution of metamorphosis. Evolutionary modelling further identified a subset of gene families exhibiting adaptive, lineage-specific expansions, including genes implicated in neural and sensory development and segmentation. Together, these findings support a model in which independent transitions to metamorphic development repeatedly recruited different components of a shared developmental toolkit, achieving functional convergence through distinct genetic trajectories. This reframes the arthropod moulting programme as an evolutionarily flexible developmental substrate whose repeated modification has facilitated the emergence of complex multi-phasic life histories across pancrustacean diversity.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag317&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag317&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag317&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag317&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag317&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag317&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag317&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag317&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag317&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 5</span><span class="badge b-important">Important</span><span class="score">5.74</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.09.772552" target="_blank" rel="noopener">Temporal gating of neurogenesis by a fetal circadian clock</a></div>
+  <div class="title-cn">胎儿昼夜节律时钟对神经发生的时序调控</div>
+  <div class="one-line">为探究发育中大脑是否及何时建立功能性昼夜节律时钟，研究者利用小鼠胚胎皮层体内时间序列RNA测序和BMAL1染色质结合分析，发现晚期胚胎皮层建立功能性昼夜节律振荡，白天增强神经发生，遗传或母体昼夜节律紊乱会损害神经元分化和皮层发育，揭示了昼夜节律作为发育振荡器调控神经发生的机制。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-10</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Fang, L.; Kuniya, T.; Kukimoto, S.; Sugishita, H.; Matsuda, T.; Hirota, T.; Hatori, M.; Gotoh, Y.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.09.772552">10.64898/2026.12.09.772552</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.09.772552">https://www.biorxiv.org/content/10.64898/2026.12.09.772552</a></div><div class="d-block keywords">命中关键词：neurodevelopment, neurogenesis, brain, neuron</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦小鼠胚胎皮层发育中的昼夜节律调控神经发生机制，虽涉及神经发育和转录组学技术，但完全局限于单一脊椎动物物种，缺乏跨物种比较或演化视角，对该研究者的核心研究方向参考价值有限。</div><div class="d-block"><span class="lbl">背景：</span>昼夜节律时钟是调节生物体行为和生理的关键系统，但在胚胎发育早期的建立时间和功能尚不清楚。特别是神经系统发育过程中，神经发生的精确时空调控对皮层结构形成至关重要，而昼夜节律是否参与这一调控过程此前未知。小鼠作为经典的神经发育模型，其胚胎皮层神经发生的时序调控机制具有重要的研究价值。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者采用体内时间序列RNA测序技术，对胚胎期小鼠新皮层进行全基因组转录组分析；通过染色质免疫共沉淀测序（ChIP-seq）分析BMAL1的昼夜染色质结合模式；利用遗传学手段（Bmal1基因敲除）破坏胎儿昼夜节律时钟；建立母体昼夜节律紊乱模型，分析子代皮层发育表型。</div><div class="d-block"><span class="lbl">研究结果：</span>研究发现功能性昼夜节律时钟在晚期胚胎小鼠新皮层中建立，表现出~24小时的全基因组转录振荡，分为两个反相程序，昼相基因模块富集神经分化相关通路。核心时钟转录因子BMAL1显示昼夜染色质结合动态，白天神经发生增强。Bmal1缺失损害神经元分化并减少L2/3神经元产生，母体妊娠期昼夜节律紊乱导致子代皮层发育异常。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究建立了昼夜节律时钟作为胎儿新皮层发育振荡器的概念，揭示其通过时序门控神经发生调控皮层发育，为理解神经发育的时序调控机制提供了新视角，并对孕期母体节律健康具有潜在的临床意义。然而，该研究完全局限于小鼠单一物种，未涉及跨物种比较或演化分析。</div><div class="d-block"><span class="lbl">中文全摘要：</span>早期胚胎缺乏功能性昼夜节律时钟，发育中大脑何时建立该时钟及其对神经发育的调控未知。本研究通过小鼠晚期胚胎皮层体内时间序列RNA测序，发现~24小时全基因组转录振荡，分为两个反相程序，昼相模块富集神经元分化；核心时钟因子BMAL1呈现昼夜染色质结合，晚期胚胎白天神经发生增强。遗传破坏胎儿昼夜节律损害神经元分化和L2/3神经元产生，母体妊娠期昼夜节律紊乱导致子代皮层发育异常。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Early-stage embryos lack a functional circadian clock, and whether circadian rhythms emerge in the developing brain to regulate neurodevelopment remains unknown. Here we show that a functional circadian clock is established during late embryonic stages in the mouse neocortex. In vivo time-series RNA sequencing reveals genome-wide ~24-h transcriptional rhythms in progenitor cells, partitioned into two antiphasic programs, with the daytime-phased gene module enriched for neuronal differentiation. Consistent with these oscillatory transcriptional dynamics, the core clock transcription factor BMAL1 exhibits diurnal chromatin binding, and neurogenesis is enhanced during the daytime at late embryonic stages. Genetic disruption of the fetal circadian clock impairs neuronal differentiation and reduces the production of layer 2/3 neurons. Likewise, maternal circadian disruption during gestation leads to aberrant cortical development in the offspring. These findings establish the circadian clock as a developmental oscillator in the fetal neocortex that temporally gates neurogenesis and is required for proper cortical development.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772552&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772552&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772552&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772552&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772552&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772552&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772552&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772552&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772552&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 6</span><span class="badge b-important">Important</span><span class="score">5.68</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.08.772365" target="_blank" rel="noopener">Differential consequences of ageing in the enteric and central nervous system</a></div>
+  <div class="title-cn">衰老对肠神经系统和中枢神经系统的差异性影响</div>
+  <div class="one-line">为探究衰老是否导致肠神经系统（ENS）细胞分子架构改变，作者对小鼠进行多尺度表征，结合单核RNA测序和空间转录组学技术，发现老年小鼠ENS神经元转录谱显著保留，但肠胶质细胞亚型的转录身份被侵蚀；与脑组织比较显示肠胶质细胞缺乏促炎特征，提示其状态转变可能导致老年肠道运动功能障碍。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-10</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Archontidi, S.; Classon, C. H.; Pavlou, S.; Bon Frauches, A. C.; Bourhy, L.; Dong, Z.; Garcia-Cassani, B.; Suarez-Bonnet, A.; Pachnis, V.; Laddach, A. C.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.08.772365">10.64898/2026.12.08.772365</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.08.772365">https://www.biorxiv.org/content/10.64898/2026.12.08.772365</a></div><div class="d-block keywords">命中关键词：brain, neuron, glia, cell state, Spatial transcriptomics</div><div class="d-block"><span class="lbl">推荐理由：</span>虽涉及神经系统单细胞/空间组学技术，但聚焦小鼠肠道衰老而非脑演化或跨物种比较，缺乏演化视角。</div><div class="d-block"><span class="lbl">背景：</span>肠神经系统（ENS）作为调节肠道生理的神经胶质网络，其衰老过程中的分子细胞变化知之甚少。既往研究多关注中枢神经系统（CNS）的衰老机制，而ENS衰老与肠道功能障碍的关联缺乏系统性分子表征。理解ENS细胞在衰老中的转录稳定性及其与CNS的差异，对揭示肠道衰老机制具有重要意义。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者采用单核RNA测序（snRNA-seq）对老年和年轻小鼠的ENS进行转录组分析；结合高分辨率空间转录组学技术（10x Genomics Visium）对多节段肠道卷进行空间定位；同步生成脑组织空间转录组数据集进行平行比较；通过计算分析建立肠神经元亚型的简化分类框架。</div><div class="d-block"><span class="lbl">研究结果：</span>snRNA-seq显示老年小鼠ENS神经元和胶质细胞数量无显著损失，肠神经元转录谱高度保守；然而，空间隔离的肠胶质细胞亚型转录身份出现侵蚀，表现为亚型特异性标记基因表达下降。空间转录组学数据支持肠神经元亚型分类的可转移性，并证实其在衰老中的转录稳定性。与CNS的比较揭示，肠胶质细胞在衰老中不表现出星形胶质细胞和小胶质细胞的促炎反应特征。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究揭示了ENS对衰老的独特响应模式，强调肠胶质细胞状态转变而非神经丢失在肠道衰老中的潜在作用。虽然为神经系统衰老的区室特异性比较提供了范例，但其价值主要局限于哺乳动物衰老生物学，缺乏跨物种演化视角，对理解神经系统演化起源和细胞类型同源性的直接贡献有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>衰老相关的脑分子细胞变化是认知功能下降的风险因素，但胃肠功能障碍是否与肠神经系统（ENS）细胞分子架构变化相关尚不清楚。本研究对老年和年轻小鼠ENS进行多尺度表征，发现尽管肠道运动性改变，老年小鼠未出现神经胶质丢失或胶质反应性，且肠神经元转录谱显著保留；然而，空间隔离的肠胶质细胞亚型转录身份在衰老中被侵蚀。通过高分辨率空间转录组学，研究建立了可转移的小鼠肠神经元亚型分类，并证实其对衰老的显著韧性。与脑组织的比较表明，与中枢神经胶质不同，衰老不足以诱导肠胶质细胞的促炎基因特征。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Age-related molecular and cellular changes in the brain are increasingly recognised as risk factors for functional and cognitive decline. However, it remains unclear whether gastrointestinal dysfunction during ageing is associated with changes in the cellular and molecular architecture of the enteric nervous system (ENS), the neuroglial network that regulates intestinal physiology. To fill this knowledge gap, we have performed a multiscale characterisation of the ENS in aged and young mice. Despite marked changes in motility, no neuroglial loss or glia reactivity was detected in aged mice, while single-nucleus RNA-seq demonstrated remarkable preservation of the transcriptional profiles of enteric neurons. In contrast, we uncovered evidence that in aged animals, the transcriptional identities of spatially segregated enteric glia subtypes are eroded. Towards a systematic molecular characterisation of the entire ENS cell complement of the ageing mammalian intestine in the context of undisturbed tissue landscape, we also performed high resolution spatial transcriptomics on multi-segment gut rolls from young and aged mice. These datasets allowed us to derive a simplified and transferable classification of mouse enteric neuron subtypes across the intestine and confirm their remarkable resilience in ageing. Finally, comparison to spatial transcriptomics datasets from brain sections generated in parallel, demonstrated that, unlike central nervous system glia, ageing is not sufficient to induce a pro-inflammatory gene signature in enteric glial cells, which is known to be activated in this lineage in response to infectious challenges. Our studies suggest that cell state transitions of enteric glia may contribute to intestinal dysmotility in aged animals and highlight the remarkable resilience of ENS lineages to inflammageing.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772365&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772365&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772365&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772365&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772365&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772365&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772365&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772365&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772365&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 7</span><span class="badge b-important">Important</span><span class="score">5.43</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43015090/" target="_blank" rel="noopener">Prenatal Exposure to Maternal Stress Drives Neurodevelopmental Disruptions in the Fetal Hypothalamus.</a></div>
+  <div class="title-cn">产前母体应激暴露驱动胎儿下丘脑神经发育紊乱</div>
+  <div class="one-line">为探究产前母体应激对胎儿下丘脑神经发育的影响及性别差异机制，作者建立小鼠产前冷应激模型，对E11.5-E15.5胎鼠下丘脑神经干细胞/祖细胞进行单细胞RNA测序，发现母体应激在雄性中增加TUJ1+神经元数量、在雌性中增强树突分支，并揭示雌性NSPC中GABA能分化与神经突起形态发生通路上调及细胞间通讯改变，为理解应激诱导的神经发育性别差异提供了分子基础。</div>
+  
+  <div class="meta">eNeuro · 2026-12-11</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Bao K, Rosin M, Rosin JM</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1523/ENEURO.0192-26.2026">10.1523/ENEURO.0192-26.2026</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43015090/">https://pubmed.ncbi.nlm.nih.gov/43015090/</a></div><div class="d-block keywords">命中关键词：neurodevelopment, neuron, neural</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文虽为单细胞转录组学研究，但仅限于小鼠单一物种的脑发育与应激反应，缺乏演化或跨物种比较视角，且核心关注临床应激机制而非神经系统演化。</div><div class="d-block"><span class="lbl">背景：</span>下丘脑在整合生理应激和维持内环境稳态中具有核心作用，但宫内母体应激暴露如何影响胎儿下丘脑神经发育，特别是在神经发育障碍性别差异机制方面，研究尚不充分。此前研究表明该应激模型可导致后代社会行为差异。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者建立小鼠产前冷应激模型（E11.5-E15.5），对胎鼠（雄性与雌性）下丘脑神经干细胞/祖细胞进行单细胞RNA测序；采用免疫荧光检测TUJ1+神经元数量；通过Sholl分析评估树突分支；利用配体-受体分析预测细胞间通讯。</div><div class="d-block"><span class="lbl">研究结果：</span>母体应激暴露改变胎儿下丘脑神经发育：雄性TUJ1+神经元数量增加，雌性神经元树突分支增强。单细胞测序发现雄性与雌性NSPC存在基线转录差异。雌性中，母体应激上调GABA能分化和神经突起形态发生通路，且在更分化的神经元群体中持续。配体-受体分析显示雌性NSPC细胞间通讯改变更显著。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究揭示了产前母体应激以性别特异性方式影响下丘脑神经干细胞发育程序，提示 disrupted 细胞间信号可能贡献于此前报道的该模型社会行为性别差异。然而，研究仅限于小鼠单一物种，缺乏演化或跨物种比较视角，对理解神经系统演化的直接贡献有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>下丘脑整合生理应激以维持稳态，但宫内母体应激暴露如何塑造胎儿下丘脑神经发育尚不明晰。本研究利用小鼠产前冷应激模型，分析E11.5-E15.5胎鼠下丘脑神经干细胞/祖细胞，发现母体应激在雄性中增加TUJ1+神经元数量，在雌性中增强神经元树突分支。单细胞RNA测序揭示两性NSPC基线转录谱差异，雌性中GABA能分化和神经突起形态发生通路上调，且配体-受体分析显示雌性NSPC细胞间通讯改变。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The hypothalamus plays a central role in integrating physiological stressors to maintain homeostasis, yet how fetal neurodevelopment in the hypothalamus is shaped by intrauterine maternal stress exposure remains understudied. This is especially true in the context of sex-divergent mechanisms underlying neurodevelopmental disorders, which are increasingly being linked to perturbation of the intrauterine environment. Herein, we utilize a mouse model of prenatal maternal cold stress exposure to study the impacts on neural stem and progenitor cell (NSPC) developmental programs in the fetal hypothalamus. Pregnant mice were exposed to cold stress from embryonic day 11.5 (E11.5) to E15.5, and fetal hypothalamic NSPCs from both male and female embryos were analyzed. Exposure to maternal stress altered fetal hypothalamic neurodevelopment, increasing TUJ1+ neuron number in males, while enhancing neuronal dendritic arborization in females. To define underlying molecular changes, we performed single-cell RNA sequencing of hypothalamic NSPCs. Interestingly, we identified distinct baseline transcriptional profiles between male and female NSPCs. In females, maternal stress upregulated pathways related to GABAergic differentiation and neuronal projection morphogenesis, with these alterations being maintained across more differentiated neuronal populations. Ligand-receptor analysis further indicated that maternal stress alters cell-cell communication within NSPCs, predominantly in females. Together, these findings demonstrate that prenatal maternal stress alters hypothalamic NSPC developmental programs in both males and females and suggest that disrupted intercellular signaling may contribute to underlying sex differences in social behaviors previously reported for this model ( Rosin et al., 2021).</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1523/ENEURO.0192-26.2026&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1523/ENEURO.0192-26.2026&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1523/ENEURO.0192-26.2026&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1523/ENEURO.0192-26.2026&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1523/ENEURO.0192-26.2026&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1523/ENEURO.0192-26.2026&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1523/ENEURO.0192-26.2026&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1523/ENEURO.0192-26.2026&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1523/ENEURO.0192-26.2026&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 8</span><span class="badge b-important">Important</span><span class="score">5.07</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.09.772626" target="_blank" rel="noopener">Rapid reshaping of mosquito olfactory circuits during specialization on human hosts</a></div>
+  <div class="title-cn">蚊子在特化于人类宿主过程中嗅觉回路的快速重塑</div>
+  <div class="one-line">为探究行为演化在短时期内如何驱动神经回路变化，作者以5,000年内演化出强烈人类宿主偏好的埃及伊蚊衍生亚种为模型，通过解剖学定量测量5个品系的触角叶嗅小球体积变化，并结合ORco共受体敲除实验，发现人类特化伴随至少12个嗅小球的广泛体积重塑，ORco阳性感觉神经元对人类气味偏好至关重要，但变化幅度较古老的Drosophila sechellia更为温和，提示当前演化受祖先群体遗传变异限制。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-11</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Weiss, L.; Tian, D.; Weintraub, M. M.; Salmons, A.; Maguire, S. E.; Zhao, Z.; McBride, C. S.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.09.772626">10.64898/2026.12.09.772626</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.09.772626">https://www.biorxiv.org/content/10.64898/2026.12.09.772626</a></div><div class="d-block keywords">命中关键词：neuron, neural, ancestral, Drosophila</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦蚊子嗅觉回路的快速行为特化，属于单一物种内的神经可塑性研究，缺乏跨物种比较、单细胞组学及演化发育视角，与研究者核心关注的双侧动物脑起源、细胞类型同源性及大尺度演化比较关联较弱。</div><div class="d-block"><span class="lbl">背景：</span>神经回路如何伴随行为演化快速变化是神经演化生物学的核心问题之一。传统研究聚焦于分化时间极长的物种，难以捕捉短期行为特化的神经机制。埃及伊蚊作为近期快速适应人类宿主的医学昆虫模型，为研究短时期嗅觉回路可塑性提供了独特系统，但其研究价值主要在于生态适应而非演化发育比较。</div><div class="d-block"><span class="lbl">研究方法：</span>作者采用经典神经解剖学方法，对5个埃及伊蚊品系的触角叶嗅小球进行体积三维重建与定量比较，识别宿主特化相关的形态变异模式。通过遗传敲除实验验证ORco共受体功能，采用行为学测定评估嗅觉偏好，未使用单细胞转录组学或比较基因组学方法。</div><div class="d-block"><span class="lbl">研究结果：</span>研究发现人类特化型埃及伊蚊的触角叶发生广泛嗅小球体积重塑，涉及至少12个独立嗅小球的扩张或收缩。Dm2和另一先前报道的嗅小球在人类特化品系中显著扩大。ORco阳性神经元在人类气味偏好中发挥关键作用，其敲除导致行为缺陷。与Drosophila sechellii相比，埃及伊蚊的嗅小球变化缺乏显著异常值，呈现更为均质的分布式重塑模式。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究揭示了短期生态适应中神经回路分布式重塑的特征，为理解行为快速演化的神经机制提供了案例。但其意义局限于单一物种内的生态特化，未涉及细胞类型同源性、基因调控网络演化或跨物种比较等该领域核心议题，对双侧动物脑起源与演化的直接启发有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>行为演化的神经关联通常在分化数十万至数百万年的类群中考察，但重大行为变化可在数千年内演化。本研究以近5,000年内特化于人类宿主的登革热蚊埃及伊蚊亚种为模型，聚焦触角叶嗅小球体积变化。在5个品系的解剖学调查中，发现人类特化伴随至少12个嗅小球的广泛重塑，包括扩张与收缩。两个先前与人类偏好相关的嗅小球均发生扩张，支持其直接贡献于宿主搜寻行为的假说。最大的10处扩张均涉及表达嗅觉共受体ORco的感觉神经元，ORco敲除实验证实该类神经元对衍生及祖先亚种的人类气味偏好至关重要。这些变化虽广泛分布但幅度温和，缺乏较Drosophila sechellia（专化性昆虫，年代早50-100倍）中观察到的显著异常值。作者推测当前回路演化受祖先群体遗传变异限制，未来突变可能促进关键嗅觉通路的更显著重塑。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The neural changes associated with behavioral evolution are typically examined in taxa that diverged hundreds of thousands to millions of years ago, yet substantial changes in behavior can evolve in just a few thousand years. How do neural circuits change across such short timescales? Here we address this question in a derived subspecies of the dengue mosquito Aedes aegypti that evolved a strong preference for human odor within the last 5,000 years. We focus in particular on the size of olfactory glomeruli in the antennal lobe, each of which represents the target of a single sensory neuron population. In a survey of anatomical variation across five Ae. aegypti strains, we find that human specialization has been accompanied by a surprisingly broad reshaping of glomerular volumes, involving at least a dozen individual size expansions and contractions. Two glomeruli previously implicated in human preference are both among those that have expanded, consistent with the hypothesis that the changes directly contribute to host-seeking behavior. Moreover, the ten largest expansions all involve sensory neurons expressing the olfactory co-receptor ORco, and new knockout experiments show that ORco+ neurons are critical for human odor preference in both derived and ancestral subspecies. While the changes we document are highly distributed, they are individually modest and lack the conspicuous outliers observed in Drosophila sechellia, an insect specialist that is 50-100 times older. We hypothesize that circuit evolution in human specialist Ae. aegypti is currently constrained by the genetic variation present in ancestral populations, but that, over time, new mutations may facilitate more dramatic expansions or contractions of a few key olfactory pathways.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772626&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772626&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772626&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772626&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772626&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772626&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772626&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772626&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772626&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 9</span><span class="badge b-relate">Relate</span><span class="score">4.91</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43164718/" target="_blank" rel="noopener">&lt;sc&gt;d-&lt;/sc&gt;Serine suppresses one-carbon metabolism by competing with mitochondrial &lt;sc&gt;l-&lt;/sc&gt;serine transport.</a></div>
+  <div class="title-cn">D-丝氨酸通过与线粒体L-丝氨酸转运竞争抑制一碳代谢</div>
+  <div class="one-line">为揭示D-丝氨酸在细胞代谢中的作用机制，作者采用代谢组学、分子动力学模拟、酶活测定和膜转运实验，发现D-丝氨酸通过竞争线粒体L-丝氨酸转运而非直接抑制SHMT2来抑制一碳代谢，并在体外和离体条件下抑制依赖一碳代谢的未成熟神经细胞的增殖，揭示了神经发育过程中丝氨酸手性转换与神经系统功能成熟的关联。</div>
+  
+  <div class="meta">eLife · 2026-12-10</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Suzuki M, Adachi K, Wiriyasermkul P, Fukumura M, Tamura R, Hirano Y, Aizawa Y, Miyamoto T, Taniguchi S, Toda M, Homma H, Kanekura K, Yasuoka K, Kanai T, Sugimoto M, Nagamori S, Yasui M, Sasabe J</div><div class="d-block meta">DOI: <a href="https://doi.org/10.7554/eLife.108562">10.7554/eLife.108562</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43164718/">https://pubmed.ncbi.nlm.nih.gov/43164718/</a></div><div class="d-block keywords">命中关键词：neurodevelopment, neural</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文虽涉及神经发育和代谢，但核心为分子代谢机制研究，缺乏演化视角、跨物种比较及单细胞转录组学内容，与研究者核心方向关联较弱。</div><div class="d-block"><span class="lbl">背景：</span>丝氨酸作为重要代谢中间体，其两种对映异构体L-丝氨酸和D-丝氨酸在神经系统中发挥不同功能：L-丝氨酸支持神经发育，而D-丝氨酸作为神经调质参与突触可塑性。然而，D-丝氨酸是否参与细胞代谢调控及其分子机制此前未被充分研究。一碳代谢对快速增殖细胞至关重要，尤其在神经发育和肿瘤中。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者采用液相色谱-质谱联用进行靶向代谢组学分析；利用分子动力学模拟预测D-丝氨酸与SHMT2的结合模式；通过体外酶活测定验证SHMT2催化活性；采用放射性标记底物进行线粒体膜转运实验；使用神经干细胞和胶质母细胞瘤干细胞进行细胞增殖实验。</div><div class="d-block"><span class="lbl">研究结果：</span>D-丝氨酸降低细胞内甘氨酸和甲酸水平，提示其一碳代谢途径起始步骤受抑；分子动力学和酶活实验表明D-丝氨酸与SHMT2亲和力低且不直接抑制其活性；膜转运实验证明D-丝氨酸竞争性抑制线粒体L-丝氨酸摄取；在L-丝氨酸缺乏条件下，D-丝氨酸抑制神经前体细胞和胶质母细胞瘤干细胞增殖；发育时间分析显示内源D-丝氨酸水平随神经成熟而升高，与丝氨酸代谢酶转录谱转变同步。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究首次揭示D-丝氨酸通过竞争性转运机制调控线粒体一碳代谢通量，为理解神经发育过程中代谢-功能偶联提供新视角。尽管该研究聚焦于哺乳动物细胞，但其揭示的代谢调控逻辑可能对理解神经系统演化中的代谢创新具有潜在参考价值，尽管论文本身未涉及跨物种比较。</div><div class="d-block"><span class="lbl">中文全摘要：</span>L-丝氨酸是整合糖酵解、脂质代谢和一碳代谢的核心代谢节点。在成熟哺乳动物中枢神经系统中，L-丝氨酸可立体转化为神经递质D-丝氨酸，但D-丝氨酸在细胞代谢中的作用尚不清楚。本研究发现D-丝氨酸竞争线粒体L-丝氨酸转运从而抑制一碳代谢。代谢组学显示D-丝氨酸降低细胞内甘氨酸和甲酸水平；膜转运实验证实其竞争线粒体L-丝氨酸转运；在L-丝氨酸缺乏条件下，D-丝氨酸抑制高度依赖一碳代谢的胶质母细胞瘤干细胞等未成熟神经细胞的增殖。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>l-Serine serves as a central metabolic node that integrates glycolytic flux, lipid metabolism, and one-carbon metabolism. In the mature mammalian central nervous system, l-serine is actively stereo-converted to d-serine, which functions as a neurotransmitter. However, the role of d-serine in cellular metabolism remains unclear. Here, we show that d-serine competes with mitochondrial l-serine transport, thereby suppressing one-carbon metabolism. Metabolomic analysis revealed that d-serine reduces intracellular glycine and formate levels, indicating inhibition of the initial step of the one-carbon pathway. Molecular dynamics simulations and enzymatic assays revealed that d-serine has low affinity for serine hydroxymethyltransferase 2 (Shmt2), which catalyzes the first step in mitochondrial one-carbon metabolism, and does not directly inhibit its activity. Instead, membrane transport assays demonstrated that d-serine competes with mitochondrial l-serine transport, depleting the substrate of Shmt2. Functionally, under l-serine poor conditions in vitro and ex vivo, d-serine inhibited the proliferation of immature and undifferentiated neural cells, including glioblastoma stem cells, which depend highly on one-carbon metabolism. Notably, endogenous d-serine levels were low during early neurodevelopment, but increased with maturation, coinciding with a shift in the transcriptional profiles of serine metabolic enzymes at the cellular level. Given that l-serine supports neurodevelopment and d-serine modulates neurotransmission, this developmental shift in serine enantiomer metabolism appears to align with the functional transitions of the maturing nervous system. Thus, our findings reveal that serine chirality can influence mitochondrial substrate availability and one-carbon flux, offering previously unappreciated insight into the stereoselective regulation of cellular metabolism.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.108562&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.108562&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.108562&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.108562&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.108562&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.108562&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.108562&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.108562&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.108562&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 10</span><span class="badge b-relate">Relate</span><span class="score">3.74</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42579483/" target="_blank" rel="noopener">Approaching a connectome of the human foveal retina.</a></div>
+  <div class="title-cn">逼近人类黄斑视网膜连接组</div>
+  <div class="one-line">为构建首个中枢神经系统结构的完整连接组，作者利用深度学习对人类黄斑视网膜切片进行细胞与突触分割，基于形态和连接性将约3000个细胞归类为51种神经元和3种胶质细胞类型，发现黄斑区细胞类型多样性降低、密度分布不均且具有特有的突触连接模式，为理解灵长类高分辨率视觉特化提供了精细的环路解剖基础，但缺乏演化视角使该工作对该研究者参考价值有限。</div>
+  
+  <div class="meta">Proceedings of the National Academy of Sciences of the United States of America · 2026-08-18</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Kim YJ, Packer O, Macrina T, Pollreisz A, Curcio CA, Lee K, Kemnitz N, Ih D, Nguyen T, Lu R, Popovych S, Halageri A, Bae JA, Strout J, Gerhard S, Smith RG, Martin PR, Grünert U, Dacey DM</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1073/pnas.2603286123">10.1073/pnas.2603286123</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42579483/">https://pubmed.ncbi.nlm.nih.gov/42579483/</a></div><div class="d-block keywords">命中关键词：neural, deep learning</div><div class="d-block"><span class="lbl">推荐理由：</span>该研究聚焦人类视网膜局部解剖与连接组学，虽涉及神经系统细胞类型分类，但无跨物种比较、无演化分析、无单细胞转录组技术应用，属于纯人类组织学研究。</div><div class="d-block"><span class="lbl">背景：</span>视网膜连接组学旨在通过高分辨率成像重建神经环路结构与功能关系。灵长类黄斑作为高分辨率视觉特化区域，其细胞组成和突触连接模式是理解视觉信息处理的关键。然而，由于技术限制，人黄斑视网膜的完整细胞类型分类和突触连接图谱长期缺乏。</div><div class="d-block"><span class="lbl">研究方法：</span>作者采用连续切片扫描电镜获取人黄斑视网膜超微结构图像，利用深度学习算法进行细胞和突触的自动分割与三维重建，结合形态学特征和突触连接模式进行细胞类型分类，并与非人灵长类及啮齿类视网膜数据进行比较。</div><div class="d-block"><span class="lbl">研究结果：</span>研究鉴定了约3000个细胞中的51种神经元和3种胶质细胞类型，确认黄斑区细胞类型多样性低于周边视网膜；发现H1水平细胞密度高于H2且接收S锥细胞非预期输入；神经节细胞仅13种，少于周边视网膜的约20种和小鼠的40+种；部分细胞类型和突触模式（如midget和小双分层神经节细胞回路）在人与其他灵长类间保守。</div><div class="d-block"><span class="lbl">研究意义：</span>该工作提供了首个人类黄斑视网膜工作草图连接组，揭示了黄斑区细胞类型简化与突触特化之间的结构-功能关系，为理解灵长类主动视觉的高精度神经环路机制提供了基础数据，但其价值主要局限于局部回路解剖而非系统演化比较。</div><div class="d-block"><span class="lbl">中文全摘要：</span>黄斑视网膜是灵长类特有结构，作者利用深度学习分割人黄斑组织中的所有细胞及其突触连接，基于形态和连接性将约3000个细胞分为51种神经元和3种胶质细胞类型。发现黄斑与周边视网膜相比细胞类型多样性降低，水平细胞密度分布不均，神经节细胞仅13种（周边约20种，小鼠40+种），支持黄斑以高精度少数通路替代多样性特征探测器的假说。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The foveal retina is a unique primate specialization and a promising target for the first connectome of a human central nervous system structure. In the fovea, neural cells and circuits are miniaturized and compressed to sample the visual image at high spatial resolution, initiating form, color, and motion perception. Here, we report a working-draft human foveal connectome. We used deep learning to segment all cells and their synaptic connections in a piece of human fovea. We classified ~3,000 cells into 51 neuronal types and three glial types based on morphology and connectivity. Some cell types and synaptic motifs-including the midget and small bistratified ganglion cell circuits-are conserved between human and nonhuman primates. However, most other cell types and related synaptic connectivity remain unexplored. We find that in comparison to peripheral retina, the human foveal retina shows reduced cell type diversity with markedly unequal densities and distinct patterns of synaptic connectivity. For example, foveal H1 horizontal cells are present at high density relative to H2 cells and receive unexpected synaptic input from S cones, predicting fovea-specific chromatic properties of downstream receptive fields. Retinal ganglion cells could be divided into only 13 types-a contrast to the ~20 types in peripheral retina and the 40+ types recognized in mouse retina-but consistent with recent transcriptomic studies of human fovea. These findings support the hypothesis that the human fovea has traded a repertoire of feature detectors for high-precision, saccade-supported active vision centered around a small number of high-density visual pathways.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2603286123&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2603286123&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2603286123&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2603286123&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2603286123&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2603286123&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2603286123&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2603286123&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2603286123&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+<h2 class="section-title">计算生物学</h2>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 11</span><span class="badge b-important">Important</span><span class="score">5.63</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43172223/" target="_blank" rel="noopener">Heimdall: Disentangling tokenizer design in single-cell foundation models.</a></div>
+  <div class="title-cn">Heimdall：解构单细胞基础模型中的分词器设计</div>
+  <div class="one-line">为解决单细胞基础模型中分词方案选择缺乏系统评估的问题，作者提出Heimdall框架以模块化方式剖析和重设计scRNA-seq分词器，利用最简transformer骨干发现基因身份、表达编码和排序等设计轴影响跨组织、跨物种和跨基因面板泛化能力，揭示稳健迁移依赖于暴露不同生物学先验的设计轴组合，为构建更鲁棒的单细胞基础模型提供了设计原则和可复用基础设施。</div>
+  
+  <div class="meta">Cell genomics · 2026-12-11</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Haber E, Alam S, Ho N, Liu R, Trop E, Liang S, Yang M, Krieger S, Ma J</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1016/j.xgen.2026.101458">10.1016/j.xgen.2026.101458</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43172223/">https://pubmed.ncbi.nlm.nih.gov/43172223/</a></div><div class="d-block keywords">命中关键词：scRNA-seq, cross-species, foundation model, transformer</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文提出单细胞基础模型的分词器设计框架，虽为通用方法学工具，但涉及跨物种单细胞数据泛化问题，对该研究者构建和比较跨物种单细胞图谱具有潜在方法学参考价值。</div><div class="d-block"><span class="lbl">背景：</span>单细胞RNA测序基础模型在细胞注释、扰动预测等任务中展现出强大潜力，但其性能高度依赖于如何将细胞表达数据转化为模型可处理的token序列。与具有成熟分词方案的自然语言处理不同，单细胞领域缺乏统一的分词标准，现有方法的选择往往基于经验直觉，缺乏系统性的评估框架和理论基础，这限制了模型的可解释性和跨数据集的泛化能力。</div><div class="d-block"><span class="lbl">研究方法：</span>作者开发Heimdall框架，将分词过程解构为基因选择、表达值编码、基因排序和组合方式等独立模块，通过正交实验系统评估各模块对模型性能的贡献。采用简化的transformer架构作为统一骨干网络，在多种下游任务上测试不同分词策略的泛化表现，包括跨组织、跨物种和跨基因面板的迁移学习场景。</div><div class="d-block"><span class="lbl">研究结果：</span>研究发现分词器设计显著影响模型在跨组织、跨物种和跨基因面板场景中的泛化性能，以及反向扰动预测能力。与寻找全局最优分词器不同，Heimdall揭示稳健迁移依赖于基因身份、表达编码和排序等少量关键设计轴，这些轴暴露不同的生物学先验，且其相对重要性随任务类型和训练方案而变化。分词策略与训练方式存在交互效应，进一步影响模型的最终表现。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究为单细胞基础模型的分词器设计提供了系统性的理论框架和实用指导，强调了分词作为模型泛化关键交互组件的地位。其模块化评估方法可推广至未来新型分词策略的比较，发现的跨物种泛化规律对该研究者进行跨物种细胞类型比较和同源推断具有方法学参考价值，但论文本身不涉及具体的演化生物学问题或神经系统的实证研究。</div><div class="d-block"><span class="lbl">中文全摘要：</span>单细胞基础模型日益普及，但其性能依赖于细胞分词方式。单细胞数据缺乏标准分词方案，导致分词选择具有启发性且难以评估。作者引入Heimdall框架，通过模块化解构分词流程，识别促进稳健泛化的组件并支持基于原理的分词器设计。利用最简transformer骨干，发现分词器设计影响跨组织、跨物种和跨基因面板泛化及反向扰动预测。研究表明稳健迁移依赖于基因身份、表达编码和排序等少量设计轴，其重要性因任务和训练方案而异，凸显分词作为scFM泛化交互组件的角色。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Foundation models for single-cell RNA sequencing (scRNA-seq) are increasingly being used, yet their performance depends on how cells are tokenized. Single-cell data lack a canonical tokenization scheme, leaving choices in single-cell foundation models (scFMs) heuristic and difficult to evaluate. We introduce Heimdall, a unified framework for dissecting and redesigning scFM tokenizers. By decomposing tokenization into modules, Heimdall identifies components contributing to robust generalization and enables principled tokenizer design. Using a minimal transformer backbone, we find that tokenizer design affects cross-tissue, cross-species, and cross-gene-panel generalization and reverse perturbation prediction. Rather than identifying a globally optimal tokenizer, Heimdall reveals that robust transfer depends on a small set of design axes, especially gene identity, expression encoding, and ordering, that expose different biological priors to the model. Their importance varies across tasks and training regimes, highlighting tokenization as an interacting component of scFM generalization. These findings provide design principles and reusable infrastructure for more robust scFMs.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.xgen.2026.101458&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.xgen.2026.101458&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.xgen.2026.101458&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.xgen.2026.101458&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.xgen.2026.101458&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.xgen.2026.101458&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.xgen.2026.101458&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.xgen.2026.101458&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.xgen.2026.101458&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 12</span><span class="badge b-important">Important</span><span class="score">5.07</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.08.772361" target="_blank" rel="noopener">idFISH for high-definition cell and RNA mapping in thick intact tissue</a></div>
+  <div class="title-cn">idFISH：用于厚组织完整样本中高清晰度细胞和RNA定位</div>
+  <div class="one-line">为解决现有单细胞和空间转录组技术难以保留细胞空间与谱系关系的问题，作者重新设计了迭代深度FISH技术（idFISH），开发了高通量FISH成像与3D图像处理流程，在果蝇和小鼠大脑中实现了单细胞分辨率的空间表达矩阵构建，使固定组织中的发育过程可作为一种定量动态系统进行研究。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-10</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Liu, J.; Yang, C.-P.; Chen, H.-M.; Azur, R. A.; Tan, C. X.; Zhou, S.; Kao, J.-C.; Sun, J.; Stern, T.; Lee, T.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.08.772361">10.64898/2026.12.08.772361</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.08.772361">https://www.biorxiv.org/content/10.64898/2026.12.08.772361</a></div><div class="d-block keywords">命中关键词：brain, cell state</div><div class="d-block"><span class="lbl">推荐理由：</span>idFISH技术可实现厚组织单细胞分辨率的空间转录组分析，为跨物种脑比较研究提供高清晰度细胞与RNA空间定位工具，直接支持该研究者的比较单细胞图谱构建与神经元类型同源分析。</div><div class="d-block"><span class="lbl">背景：</span>发育生物学的核心挑战在于理解基因表达动态变化如何转化为细胞状态的时空组织。传统单细胞转录组学虽然能解析细胞异质性，但在组织解离过程中丢失了关键的空间位置信息；而现有空间转录组技术往往受限于分辨率和组织穿透深度。对于研究脑演化、神经元类型同源性和神经系统发育的研究者而言，能够在完整厚组织中实现单细胞分辨率的基因表达定位具有重要价值。</div><div class="d-block"><span class="lbl">研究方法：</span>作者重新设计了迭代深度FISH（idFISH）技术，通过优化探针设计和成像流程提高了FISH通量；开发了专门的3D图像处理管道，用于在厚组织深层精确分割密集排列的细胞并定位RNA分子；将该技术应用于果蝇和小鼠大脑样本，构建单细胞分辨率的空间表达矩阵。</div><div class="d-block"><span class="lbl">研究结果：</span>idFISH技术实现了高质量、高通量的原位RNA检测；3D图像处理管道能够精确映射厚组织深部的细胞和RNA空间位置；在果蝇和小鼠大脑中成功生成了空间分辨的单细胞表达矩阵，支持跨样本的定量比较；证明了固定组织中的发育状态可以在其原生空间和谱系背景下进行定量测量。</div><div class="d-block"><span class="lbl">研究意义：</span>idFISH为研究神经系统发育和演化提供了重要的技术工具，其单细胞分辨率的空间转录组能力特别适用于跨物种脑比较研究，有助于揭示神经元类型的空间组织模式和潜在同源性。对于关注非模式生物神经系统演化的研究者，该技术可为构建高质量比较单细胞图谱提供方法学支撑，但其价值主要限于方法层面，尚未直接产生演化或比较生物学发现。</div><div class="d-block"><span class="lbl">中文全摘要：</span>发育通过基因表达的动态变化展开，但现有单细胞和空间转录组技术常描述静态细胞状态，缺乏理解这些状态如何产生的空间和谱系关系。作者重新设计了迭代深度FISH（idFISH）以追踪固定样本中的发育过程，在不影响质量的前提下提高了FISH通量，创建了3D图像处理流程以精确定位深部组织中密集排列的细胞和RNA，并在果蝇和小鼠大脑中验证了该技术，生成了支持跨样本比较的单细胞分辨率空间表达矩阵。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Development unfolds through dynamic changes in gene expression, yet current single-cell and spatial transcriptomic technologies often describe static cell states without the spatial and lineage relationships needed for understanding how those states arise. Here we re-imagine iterative deep FISH (idFISH) to track development from fixed samples. We increased FISH throughput without compromising quality. We created a 3D image processing pipeline to map packed cells and RNAs with precision in deep tissues. We exemplified the power of idFISH in tracking fly and mouse brains, generating spatially resolved expression matrices at single-cell resolution that support comparisons across specimens. By making developmental states measurable in their native spatial and lineage context, idFISH realizes studying development in fixed tissues as a quantitative dynamical system.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772361&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772361&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772361&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772361&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772361&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772361&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772361&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772361&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.08.772361&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<h2 class="trend-title">今日推荐文献价值总结</h2>
+<p class="trend-layer">趋势分析层 · 基于今日 Must Read/Important 论文 AI 生成（无则取评分 Top 5）</p>
+<div class="trend-overview">今日11篇文献聚焦神经发育、衰老与修复的核心生物学问题，横跨从果蝇到人类的多物种模型。最引人注目的是多项工作利用单细胞和空间组学技术，在胚胎神经发生节律调控、脑损伤修复潜能限制机制，以及肠神经系统衰老等方面取得关键突破，同时单细胞基础模型的分词器设计等技术方法学也受到关注。</div>
+<div class="trend-block"><div class="trend-block-title">聚焦方向</div><div class="trend-dir"><span class="trend-dir-no">一是</span>神经发育与可塑性调控：多篇论文揭示胚胎期神经干细胞如何通过昼夜节律时钟、代谢应激适应或母体应激信号精确调控神经发生时序，为理解脑发育的可塑性机制提供了多层次视角</div>
+<div class="trend-dir"><span class="trend-dir-no">二是</span>衰老与神经退变机制：从纹状体神经元先天免疫通路激活到肠胶质细胞转录身份侵蚀，研究揭示了衰老在不同神经系统区域中异质性的分子表征，提示需针对性制定干预策略</div>
+<div class="trend-dir"><span class="trend-dir-no">三是</span>单细胞与空间技术创新：Heimdall框架系统评估分词器设计、idFISH实现厚组织高清成像，以及斑马鱼脑周细胞图谱等成果，展示了多模态组学技术推动发育神经生物学研究的深度变革</div></div>
+<div class="trend-block"><div class="trend-block-title">共同趋势</div><div class="trend-text">这些论文共同体现了从描述性研究向机制性、预测性研究的方法学转型。单细胞及空间转录组技术已成为神经科学研究的标配工具，且正与基因编辑、谱系示踪、高通量成像等手段深度整合。同时，研究范式明显从静态快照转向动态时间序列分析，关注发育过程的时序调控；从模式生物转向比较演化视角，利用多物种系统揭示保守与特异的生物学规律。</div></div>
+<div class="trend-block"><div class="trend-block-title">对研究者的价值</div><div class="trend-text">对研究者而言，这批文献提供了多个可跟进切入点：关注神经损伤修复者可深入探索发育基因沉默与再生潜能的解除策略；从事脑发育研究者可将代谢应激、昼夜节律与神经发生整合到统一框架；技术开发者则可借鉴Heimdall的模块化评估思路和idFISH的三维成像方案，优化自身实验设计。此外，跨物种比较和性别差异分析的实验设计思路具有直接迁移价值。</div></div>
+
+<h2 class="submit-title">告诉我你想看什么</h2>
+<p class="submit-layer">提交后次日检索即生效 · 数据保存在本机（127.0.0.1:8710），经 GitHub 同步进入每日流水线</p>
+
+<div class="submit-card">
+  <h3>新增关键词</h3>
+  <p>有想看但没收到的方向？直接填写提交，次日检索即生效。<br>如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）</p>
+  <textarea id="kw-input" rows="2" placeholder="CRISPR 递送, 单细胞测序"></textarea>
+  <button class="submit-btn" id="kw-submit">提交关键词</button><span class="submit-status" id="kw-status"></span>
+</div>
+
+<div class="submit-card">
+  <h3>用文献优化关键词</h3>
+  <p>粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效。</p>
+  <textarea id="papers-input" rows="4" placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+  <button class="submit-btn" id="papers-submit">提交文献</button><span class="submit-status" id="papers-status"></span>
+</div>
+
+<p class="footer">Research Radar · 按日期归档：<a href="../index.html">全部日报列表</a><br>
+反馈数据写入仓库（云端 Worker 优先，本机 127.0.0.1:8710 回退），用于持续优化推荐与关键词权重</p>
+</div>
+
+<script>
+// 优先走 Cloudflare Worker（云端直写仓库），部署前占位符未替换时自动跳过；
+// Worker 不通时回退本机 feedback/server.py（127.0.0.1:8710）。
+var WORKER_URL = 'https://WORKER_URL_PLACEHOLDER.workers.dev';
+var WORKER_KEY = 'APP_KEY_PLACEHOLDER';
+var SERVERS = [];
+if (WORKER_URL.indexOf('PLACEHOLDER') === -1 && WORKER_KEY.indexOf('PLACEHOLDER') === -1) {
+  SERVERS.push({ base: WORKER_URL, key: WORKER_KEY });
+}
+SERVERS.push({ base: 'http://127.0.0.1:8710', key: null });
+var FAIL_HINT = '记录失败：云端与本机反馈服务均不可达（feedback/server.py）';
+
+// pathAndQuery 形如 '/feedback?paper_id=x&rating=good'；依次尝试各服务器，
+// 第一个成功的即返回，全部失败抛错。
+async function send(pathAndQuery) {
+  var lastErr = null;
+  for (var i = 0; i < SERVERS.length; i++) {
+    var s = SERVERS[i];
+    var url = s.base + pathAndQuery + (s.key ? '&k=' + encodeURIComponent(s.key) : '');
+    try {
+      var resp = await fetch(url, { method: 'GET' });
+      if (resp.ok || resp.status === 204) { return resp; }
+      lastErr = new Error('HTTP ' + resp.status);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw (lastErr || new Error('no server'));
+}
+
+// data-url 属性里存的是完整本机 URL，拆出 path+query 以适配多服务器。
+function pathOf(fullUrl) {
+  try {
+    var u = new URL(fullUrl);
+    return u.pathname + u.search;
+  } catch (e) {
+    return fullUrl;
+  }
+}
+
+document.querySelectorAll('.fb-btn').forEach(function (btn) {
+  btn.addEventListener('click', async function () {
+    var row = btn.closest('.fb-row');
+    var status = row.querySelector('.fb-status');
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(btn.dataset.url));
+      row.querySelectorAll('.fb-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录 ✓';
+      status.className = 'fb-status ok';
+      if (btn.dataset.url.indexOf('rating=bad') !== -1) {
+        var card = btn.closest('.card');
+        var rr = card ? card.querySelector('.reason-row') : null;
+        if (rr) { rr.style.display = 'flex'; }
+      }
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+});
+
+function wireReasonBtn(btn) {
+  btn.addEventListener('click', async function () {
+    var rr = btn.closest('.reason-row');
+    var status = rr.querySelector('.reason-status');
+    var url = btn.dataset.url;
+    if (btn.classList.contains('reason-custom')) {
+      var input = rr.querySelector('.reason-input');
+      var text = (input.value || '').trim();
+      if (!text) { status.textContent = '请先填写原因'; status.className = 'fb-status fail'; return; }
+      url = btn.dataset.base + encodeURIComponent(text);
+    }
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(url));
+      rr.querySelectorAll('.reason-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录原因 ✓';
+      status.className = 'fb-status ok';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+}
+document.querySelectorAll('.reason-btn').forEach(wireReasonBtn);
+
+function wireSubmit(btnId, inputId, statusId, path) {
+  var btn = document.getElementById(btnId);
+  if (!btn) { return; }
+  btn.addEventListener('click', async function () {
+    var input = document.getElementById(inputId);
+    var status = document.getElementById(statusId);
+    var text = (input.value || '').trim();
+    if (!text) { status.textContent = '请先填写内容'; status.className = 'submit-status fail'; return; }
+    status.textContent = '提交中…';
+    status.className = 'submit-status pending';
+    try {
+      await send(path + encodeURIComponent(text));
+      status.textContent = '已提交 ✓ 次日检索生效';
+      status.className = 'submit-status ok';
+      input.value = '';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'submit-status fail';
+    }
+  });
+}
+wireSubmit('kw-submit', 'kw-input', 'kw-status', '/keywords?text=');
+wireSubmit('papers-submit', 'papers-input', 'papers-status', '/keyword_papers?ids=');
+</script>
+</body>
+</html>
