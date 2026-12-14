@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Literature Intelligence Report · 2026-12-14</title>
+<style>
+  body { font-family: -apple-system, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+         background: #f2f4f8; color: #222; margin: 0; padding: 28px 16px 64px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .subtitle { color: #66788c; font-size: 13px; margin: 0 0 18px; line-height: 1.7; }
+  .overview { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+              border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.7;
+              margin-bottom: 22px; }
+  /* 分区标题（图谱/研究/计算）与图谱质量小字；section-empty 为空分区占位提示 */
+  .section-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px;
+                   padding-bottom: 6px; border-bottom: 1px solid #e3eaf3; }
+  .section-empty { font-size: 13px; color: #98a4b0; margin: 6px 0 16px; }
+  .atlas-info { font-size: 12px; color: #8a97a5; margin: 4px 0; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #e0e5ec; border-radius: 10px;
+          padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(20,40,80,.05); }
+  .card.c-must { border-left: 5px solid #c0392b; }
+  .card.c-important { border-left: 5px solid #e67e22; }
+  .card.c-relate { border-left: 5px solid #8a97a5; }
+  .card-head { font-size: 12px; color: #8a97a5; margin-bottom: 8px; }
+  .rank { font-weight: bold; color: #333; margin-right: 10px; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 10px;
+           color: #fff; font-weight: bold; vertical-align: middle; }
+  .badge.b-must { background: #c0392b; }
+  .badge.b-important { background: #e67e22; }
+  .badge.b-relate { background: #8a97a5; }
+  .score { color: #0b5cad; font-weight: bold; margin-left: 10px; }
+  .title-en { font-size: 16px; font-weight: bold; line-height: 1.5; margin: 6px 0; }
+  .title-en a { color: #112233; text-decoration: none; }
+  .title-en a:hover { color: #0b5cad; text-decoration: underline; }
+  .title-cn { font-size: 14px; color: #555; line-height: 1.6; margin: 2px 0 8px; }
+  .one-line { font-size: 14px; color: #333; line-height: 1.7; margin: 6px 0; }
+  .meta { color: #66788c; font-size: 12px; margin: 4px 0; line-height: 1.7; }
+  .meta a { color: #0b5cad; text-decoration: none; }
+  .keywords { color: #7a6f9b; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #e0e5ec; padding-top: 10px; }
+  details.card-details summary { cursor: pointer; font-size: 13px; color: #0b5cad;
+                                 user-select: none; }
+  .d-block { font-size: 14px; color: #333; line-height: 1.8; margin: 10px 0; }
+  .d-block .lbl { color: #0b5cad; font-weight: bold; }
+  .en-abstract { font-size: 13px; color: #666; line-height: 1.7; margin: 10px 0 4px;
+                 padding: 8px 12px; border-left: 4px solid #ccd6e2;
+                 background: #f7f9fc; border-radius: 0 6px 6px 0; }
+  .fb-row { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e0e5ec;
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fb-btn { font-size: 12px; padding: 5px 14px; border: 1px solid #0b5cad;
+            border-radius: 14px; color: #0b5cad; background: #fff; cursor: pointer; }
+  .fb-btn:hover { background: #eef4fb; }
+  .fb-btn.selected { background: #0b5cad; color: #fff; }
+  .reason-row { margin-top: 8px; display: none; flex-wrap: wrap; gap: 6px; align-items: center;
+                font-size: 12px; color: #66788c; }
+  .reason-btn { font-size: 12px; padding: 3px 10px; border: 1px solid #c9a0a0;
+                border-radius: 12px; color: #a05252; background: #fff; cursor: pointer; }
+  .reason-btn:hover { background: #faf0f0; }
+  .reason-btn.selected { background: #a05252; color: #fff; border-color: #a05252; }
+  .reason-input { font-size: 12px; padding: 3px 8px; border: 1px solid #d5dce4;
+                  border-radius: 6px; width: 130px; }
+  .fb-status { font-size: 12px; margin-left: 4px; }
+  .fb-status.ok { color: #1a7f37; }
+  .fb-status.fail { color: #c0392b; }
+  .fb-status.pending { color: #8a97a5; }
+  .trend-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px; }
+  .trend-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .trend-overview { font-size: 14px; line-height: 1.7; background: #fff;
+                    border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+                    border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 14px; }
+  .trend-block { background: #fff; border: 1px solid #e4e9ef; border-radius: 8px;
+                 padding: 12px 16px; margin: 12px 0; font-size: 14px; line-height: 1.7; }
+  .trend-block-title { font-size: 14px; font-weight: bold; color: #0b5cad; margin: 0 0 8px; }
+  .trend-dir { margin: 6px 0; }
+  .trend-dir-no { display: inline-block; font-weight: bold; color: #0b5cad; margin-right: 8px; }
+  .trend-text { margin: 0; }
+  .submit-title { font-size: 18px; color: #0b5cad; margin: 34px 0 4px; }
+  .submit-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .submit-card { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #1a7f37;
+                 border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+  .submit-card h3 { font-size: 15px; margin: 0 0 6px; color: #222; }
+  .submit-card p { font-size: 13px; color: #66788c; margin: 0 0 10px; line-height: 1.6; }
+  .submit-card textarea { width: 100%; box-sizing: border-box; font-size: 13px;
+                          padding: 8px 10px; border: 1px solid #d5dce4; border-radius: 6px;
+                          resize: vertical; font-family: inherit; }
+  .submit-btn { margin-top: 8px; font-size: 13px; padding: 6px 18px; border: none;
+                border-radius: 14px; color: #fff; background: #1a7f37; cursor: pointer; }
+  .submit-btn:hover { background: #15692e; }
+  .submit-status { font-size: 12px; margin-left: 10px; }
+  .submit-status.ok { color: #1a7f37; }
+  .submit-status.fail { color: #c0392b; }
+  .submit-status.pending { color: #8a97a5; }
+  .footer { text-align: center; color: #9aa5b1; font-size: 12px; margin-top: 40px;
+            line-height: 1.8; }
+  .footer a { color: #0b5cad; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Daily Literature Intelligence Report · 2026-12-14</h1>
+<p class="subtitle">论文详情卡片 · 每卡可展开详情，卡底一键反馈（点击即记录，不跳转页面）· 文末为今日推荐文献价值总结与关键词提交</p>
+
+<div class="overview">今日推送 11 篇（Must Read 0 · Important 0 · Relate 11）· 命中关键词 15 个</div>
+
+<h2 class="section-title">新物种单细胞图谱</h2>
+<p class="section-empty">今日暂无新物种单细胞图谱发布。</p>
+<h2 class="section-title">单细胞与空间生物学</h2>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 1</span><span class="badge b-relate">Relate</span><span class="score">4.58</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.12.773528" target="_blank" rel="noopener">Single-specimen long-read genomics uncovers diverse patterns of genome evolution across tardigrades</a></div>
+  <div class="title-cn">单个体长读长基因组学揭示水熊虫基因组演化的多样性模式</div>
+  <div class="one-line">为突破水熊虫基因组资源匮乏的瓶颈，作者开发Picogram Input Multimodal Sequencing超低输入量测序方案，从13个物种单个个体获得长读长基因组和转录组数据，组装高质量基因组并预测基因集；发现棘皮水熊虫纲祖先性全基因组内含子丢失、极端耐受相关基因的对比性分布与拷贝数演化，以及三个独立的细菌过氧化氢酶水平基因转移事件，还鉴定出共生立克次体和新发微孢子虫；为微小后生动物基因组学研究提供了方法学参考，并揭示了水熊虫门基因组架构的深层差异和独立演化蛋白库。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-13</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Morek, W.; Stevens, L.; Khalaf, A.; Michalczyk, L.; Blaxter, M.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.12.773528">10.64898/2026.12.12.773528</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.12.773528">https://www.biorxiv.org/content/10.64898/2026.12.12.773528</a></div><div class="d-block keywords">命中关键词：ancestral, tardigrade, Genome evolution</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文虽非单细胞转录组学，但提供了水熊虫高质量基因组资源，为该研究者关注的水熊虫神经系统演化研究奠定基因组学基础，且涉及基因组架构演化与基因家族进化。</div><div class="d-block"><span class="lbl">背景：</span>水熊虫是微型蜕皮动物，以极端环境耐受性著称，但基因组资源极度匮乏。传统上由于个体极小（约1,500细胞），基因组研究需收集数千个体，导致目前仅少数可培养物种有基因组数据，无法代表该门多样性。这为理解水熊虫的基因组演化、特殊适应性状起源及在动物系统发育中的位置带来障碍。</div><div class="d-block"><span class="lbl">研究方法：</span>作者开发了Picogram Input Multimodal Sequencing超低输入量多模态测序方案，从单个水熊虫个体同时获取长读长基因组和转录组数据。对13个代表主要陆生谱系的物种进行测序，组装高质量基因组，利用同一样本的转录组数据进行基因注释，并开展比较基因组学、共线性分析和系统发育分析。</div><div class="d-block"><span class="lbl">研究结果：</span>成功组装了13个水熊虫物种的高质量基因组，连续性优于现有基因组；各物种预测基因数为13,000-26,000个。发现棘皮水熊虫纲（Echiniscida）存在显著的祖先性全基因组内含子丢失，约40%基因无内含子。极端耐受相关基因在不同谱系呈现对比性分布和拷贝数演化模式。系统发育分析支持三个独立的细菌过氧化氢酶水平基因转移事件。还从样本中恢复了完整的立克次体目细菌基因组（推测为内生菌）以及寄生性微孢子虫基因组。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究展示了单个体基因组学在难以测序的微小后生动物中的巨大潜力，为类似生物类群的基因组研究提供了方法学范例。揭示的水熊虫门内基因组架构的深层差异和独立演化的蛋白质库，为理解该门的适应性进化和系统发育关系提供了重要基础数据，也为其作为模型生物研究极端耐受性的分子机制奠定了基因组学基础。</div><div class="d-block"><span class="lbl">中文全摘要：</span>水熊虫基因组资源稀缺因其个体仅约1500细胞，传统方法需数千个体。作者开发Picogram Input Multimodal Sequencing方案，从13个代表主要陆生谱系的水熊虫物种单个体获得长读长基因组和转录组数据，组装出与现有基因组相当或更高质量的基因组，预测13,000-26,000个基因。分析揭示该门 synteny 保守性、棘皮水熊虫纲~40%基因无内含子的祖先性全基因组内含子丢失、极端耐受基因对比性分布与拷贝数演化、三个独立细菌过氧化氢酶水平基因转移事件，以及新发立克次体内生菌和微孢子虫寄生虫。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Tardigrades, commonly known as water bears, are microscopic ecdysozoan animals famous for their ability to withstand extreme environmental conditions, including long-term desiccation and freezing. Understanding the mechanistic basis of tardigrade extremotolerance promises to impact advances in healthcare and biotechnology. To date, genomic resources for tardigrades remain scarce, and do not represent the diversity of the phylum. This is largely because tardigrades are small, with around 1,500 cells per specimen, meaning genomic analysis has required amassing many thousands of individuals to yield sufficient DNA and RNA. The currently available genomes are thus derived from a few species, representing limited diversity, that can be readily cultured. Here, we employed a new ultra-low-input protocol, Picogram Input Multimodal Sequencing, to generate long-read genomic and transcriptomic data from individual specimens of 13 tardigrade species that represent the major terrestrial lineages. We used these data to generate genome assemblies that are of equivalent or higher quality to existing genomes. Using the transcriptomic data from the same specimens, we predict from 13,000 to 26,000 genes in each species. These high-quality genomes permit a first exploration of genome biology across tardigrade diversity. The high contiguity of the genomes allowed us to explore the conservation of synteny in the phylum. Our analysis of protein-coding gene structure revealed a remarkable, ancestral genome-wide loss of introns in echiniscids, where ~40% of genes were intronless. We identified contrasting distributions and copy-number evolution of genes associated with extremotolerance. Notably, phylogenetic analysis supported three independent horizontal acquisitions of bacterial catalases throughout the phylum. We also recovered complete genomes of novel Rickettsiales bacteria, which are likely tardigrade endosymbionts, along with a parasitic microsporidian. Together, our results highlight the potential of single-individual genomics for otherwise difficult-to-sequence meiofauna, and reveal deep differences in genome architecture and independently evolved protein repertoire across Tardigrada.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773528&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773528&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773528&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773528&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773528&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773528&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773528&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773528&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773528&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 2</span><span class="badge b-relate">Relate</span><span class="score">3.49</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.11.773359" target="_blank" rel="noopener">Transposable elements alter the variability rather than the mean of adjacent gene expression in Drosophila</a></div>
+  <div class="title-cn">转座元件改变果蝇邻近基因表达的变异性而非均值</div>
+  <div class="one-line">为探究转座元件沉默对邻近基因的适应性代价来源，作者利用果蝇成体组织的单核转录组数据，比较TE邻近基因与远端基因的表达均值与噪声，发现TE邻近基因表达噪声显著升高而非均值降低，且RNA型TE和进化上年轻的TE效应更强，提示TE相关的表观遗传扩散通过增加表达噪声而非降低表达量来影响宿主适合度。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-12</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Guo, R.; Shukla, H. G.; Lee, G. Y.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.11.773359">10.64898/2026.12.11.773359</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.11.773359">https://www.biorxiv.org/content/10.64898/2026.12.11.773359</a></div><div class="d-block keywords">命中关键词：transposable element, Drosophila, Cell atlas</div><div class="d-block"><span class="lbl">推荐理由：</span>该研究虽涉及果蝇单细胞转录组数据，但核心聚焦于转座元件的表观遗传效应与基因表达噪声，缺乏演化视角、跨物种比较及脑/神经系统发育相关分析，与该研究者核心方向关联较弱。</div><div class="d-block"><span class="lbl">背景：</span>转座元件是广泛存在的基因组寄生序列，其活性通常被宿主通过富集抑制性表观遗传标记所抑制。虽然这种表观遗传沉默阻止了TE的复制，但抑制性标记从沉默TE向邻近序列的扩散会损害宿主适合度。然而，令人困惑的是，多项研究并未发现沉默TE邻近基因的表达水平有一致性降低，这使得TE对宿主适应性的具体代价来源成为未解之谜。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者利用果蝇成体组织的单核转录组数据（来自Fly Cell Atlas），系统比较了TE邻近基因与远端基因的表达均值和表达噪声。通过区分不同类型（RNA-based vs DNA-based）和不同进化年龄（年轻vs年老）的TE，作者分析了TE对邻近基因表达特征的差异化影响，并推断其表观遗传学起源。</div><div class="d-block"><span class="lbl">研究结果：</span>研究发现，与大量组织表达研究一致，TEs与邻近基因表达均值的降低无关。相反，TE邻近基因在所有组织和细胞类型中均表现出更高的表达噪声。该效应在RNA型TE中更强，这类TE已知能诱导更广泛的抑制性标记扩散，提示其表观遗传起源。此外，进化上年轻的TE与邻近基因表达噪声的更大增加相关，表明存在针对TE介导的表达噪声增加的选择压力。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究揭示了TE相关的表观遗传效应可在不降低表达均值的情况下使邻近基因表达去稳定化，将表达噪声的增加确立为TE插入的一个此前被低估的后果，以及潜在的筛选靶标。这一发现为理解基因组寄生序列如何塑造基因表达调控和宿主-寄生基因组互作提供了新视角，但其与神经系统演化及细胞类型同源性等核心问题的直接关联有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>转座元件（TEs）的表观遗传沉默可防止其复制，但抑制性标记常扩散至邻近序列。与预期不同，TE邻近基因并未一致降低表达水平。作者假设TE通过增加邻近基因的表达噪声（细胞间变异性）来损害宿主适合度。利用果蝇成体组织单核转录组数据，发现TE邻近基因表达噪声显著升高，RNA型TE和年轻TE效应更强，揭示了TE插入的一个被低估的进化后果。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Transposable elements (TEs) are widespread genomic parasites whose activity is commonly suppressed by host-directed enrichment of repressive epigenetic marks. While this epigenetic silencing prevents TE replication, repressive marks at silenced TEs frequently spread into adjacent sequences, impairing host fitness across diverse organisms. Intriguingly, studies have found no consistent reduction in the expression level of genes near silenced TEs, raising the question of where the fitness cost of this inadvertent spreading of repressive marks originates. Because the spreading of the same repressive marks from constitutive heterochromatin is known to be stochastic and differs between cells, we hypothesized that this TE-mediated effect instead increases cell-to-cell variability in the expression (expression noise) of adjacent genes, thereby impairing host fitness. Using single-nucleus transcriptomic data from Drosophila adult tissues in the Fly Cell Atlas, we compared the expression mean and noise of genes near and far from TEs. Consistent with bulk-transcriptomic studies, TEs were not associated with reduced mean expression. In contrast, genes near TEs consistently showed higher expression noise across tissues and cell types. This effect was stronger for RNA-based TEs known to induce more extensive spreading of repressive marks, suggesting an epigenetic origin. Moreover, evolutionarily young TEs were associated with larger increases in the expression noise of neighboring genes, indicating selection against TE-mediated increases in expression noise. Together, our findings suggest that TE-associated epigenetic effects may destabilize nearby gene expression without reducing its mean, highlighting increased expression noise as an underappreciated consequence of TE insertions and a potential target of selection.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.11.773359&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.11.773359&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.11.773359&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.11.773359&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.11.773359&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.11.773359&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.11.773359&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.11.773359&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.11.773359&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 3</span><span class="badge b-relate">Relate</span><span class="score">3.38</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43171331/" target="_blank" rel="noopener">Massive accumulation of transposable elements shapes the Aedes aegypti genome.</a></div>
+  <div class="title-cn">转座元件的大量积累塑造了埃及伊蚊基因组</div>
+  <div class="one-line">为探究驱动大型基因组中转座元件积累与多样化的力量，作者构建并筛选了埃及伊蚊的高质量转座元件文库AaegTElib，比较分析三种基因组大小迥异的 Diptera 物种（埃及伊蚊、冈比亚按蚊和黑腹果蝇）的转座元件组成、年龄和空间分布，发现埃及伊蚊约58%的基因组由分散转座元件构成，其高转座负荷主要由插入后清除减少驱动，且呈现转座元件均匀饱和的基因组结构。</div>
+  
+  <div class="meta">Genome biology and evolution · 2026-12-11</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Daron J, Bergman A, Lopez-Maestre H, Lambrechts L</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1093/gbe/evag307">10.1093/gbe/evag307</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43171331/">https://pubmed.ncbi.nlm.nih.gov/43171331/</a></div><div class="d-block keywords">命中关键词：transposable element, Drosophila</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦于蚊类转座元件积累的比较基因组学，虽涉及昆虫基因组演化，但完全未涉及神经系统、脑发育或单细胞转录组学，与该研究者核心方向偏离较远。</div><div class="d-block"><span class="lbl">背景：</span>转座元件是基因组大小变异的主要驱动力，但其在大型基因组中的积累和多样化机制仍 poorly 表征。Diptera 中对转座元件基因组组织的认识主要基于小基因组模型黑腹果蝇，尚不清楚这些模式能否推广到转座元件丰富的基因组。</div><div class="d-block"><span class="lbl">研究方法：</span>作者构建并筛选了埃及伊蚊的高质量转座元件文库 AaegTElib，采用比较基因组学框架，分析三种 Diptera 物种（埃及伊蚊、冈比亚按蚊和黑腹果蝇）的转座元件组成、年龄分布和空间组织。</div><div class="d-block"><span class="lbl">研究结果：</span>埃及伊蚊基因组约含58%分散转座元件，比其他物种高3-5倍，拥有更多转座元件家族。这种丰富性并非由近期插入过剩驱动，年龄分布偏向更古老、更碎片化的转座元件，表明高转座负荷主要由插入后清除减少驱动。空间上，埃及伊蚊呈现转座元件均匀饱和的基因组结构，染色体上转座元件密集积累且与基因紧密交织，与其他物种基因附近转座元件耗竭形成对比。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究揭示了大基因组中转座元件积累的机制，为理解转座元件如何塑造基因组架构提供了新见解，但其意义主要局限于基因组进化领域，对神经系统演化或单细胞转录组学研究的直接参考价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>转座元件是基因组大小变异的主要驱动力，但其积累和多样化的塑造力量仍 poorly 表征，尤其在大型基因组中。Diptera 中对转座元件基因组组织的认识多来自小基因组模型黑腹果蝇。作者构建并筛选了埃及伊蚊高质量转座元件文库 AaegTElib，比较分析三种基因组大小迥异的 Diptera 物种：埃及伊蚊（1300 Mb）、冈比亚按蚊（280 Mb）和黑腹果蝇（180 Mb）。埃及伊蚊基因组约含58%分散转座元件，比其他物种高3-5倍，且拥有更多转座元件家族；这种丰富性并非由近期插入过剩驱动，而是年龄分布偏向更古老、更碎片化的转座元件，表明高转座负荷主要由插入后清除减少驱动。空间上，埃及伊蚊呈现转座元件均匀饱和的基因组结构，染色体上转座元件密集积累且与基因紧密交织，与其他物种基因附近转座元件耗竭形成对比。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Transposable elements (TEs) are major drivers of genome size variation, yet the forces shaping their accumulation and diversification remain poorly characterized, especially in large genomes. In Diptera, much of our current knowledge on TE genomic organization comes from small-genome models such as Drosophila melanogaster, leaving unclear whether these patterns generalize to TE-rich genomes. To address this gap, we built and curated AaegTElib, a high-quality TE library for Aedes aegypti. We used this resource to analyze TE composition, age, and spatial organization in a comparative framework across three dipteran species with contrasting genome sizes: Ae. aegypti (1300 Mb), Anopheles coluzzii (280 Mb), and D. melanogaster (180 Mb). The Ae. aegypti genome comprises ∼58% interspersed TEs, a three- to five-fold increase over the other species, and harbors significantly more TE families. Interestingly, we found that this richness is not driven by an excess of very recent TE insertions. Instead, age distributions are skewed toward older, more fragmented TEs, indicating that the high TE load in Ae. aegypti is driven primarily by reduced post-insertion purging. Spatially, Ae. aegypti exhibits a remarkably uniform and TE-saturated genome architecture, with dense TE accumulation along chromosomes and TEs closely intertwined with genes, contrasting with the depletion observed near genes in the other species.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/gbe/evag307&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/gbe/evag307&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/gbe/evag307&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/gbe/evag307&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/gbe/evag307&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/gbe/evag307&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/gbe/evag307&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/gbe/evag307&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/gbe/evag307&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 4</span><span class="badge b-relate">Relate</span><span class="score">2.88</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42504960/" target="_blank" rel="noopener">Evolutionary dynamics of the arthropod moulting machinery.</a></div>
+  <div class="title-cn">节肢动物蜕皮机制的演化动力学</div>
+  <div class="one-line">为揭示节肢动物蜕皮遗传工具包的演化规律，作者对涵盖四个亚门（螯肢亚门、多足亚门、甲壳亚门、六足亚门）的节肢动物进行大规模比较基因组学分析，通过直系同源基因推断和基因拷贝数分析鉴定蜕皮机制的稳定与动态组分，结合祖先状态重建和系统发育调和分析揭示关键蜕皮基因家族的复制丢失动态，发现多足动物新基因组数据填补了主要分类学空白并推断出大颚纲祖先的基因库变化，为系统修正蜕皮遗传工具包的现有认知提供了全门类尺度的演化框架。</div>
+  
+  <div class="meta">Molecular biology and evolution · 2026-07-27</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Campli G, Joye S, Volovych O, Novikova AV, Chipman AD, Robinson-Rechavi M, Waterhouse RM</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1093/molbev/msag181">10.1093/molbev/msag181</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42504960/">https://pubmed.ncbi.nlm.nih.gov/42504960/</a></div><div class="d-block keywords">命中关键词：ancestral</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦节肢动物蜕皮机制的基因组演化，虽涉及跨物种比较基因组学，但完全未涉及神经系统、脑细胞类型或神经发育，与研究者核心方向偏差较大。</div><div class="d-block"><span class="lbl">背景：</span>节肢动物的外骨骼为其提供支撑与保护，但刚性几丁质角质层必须周期性脱落更新，因此蜕皮成为节肢动物发育的关键环节。尽管模式物种研究已鉴定诸多蜕皮相关组分，但非昆虫节肢动物的蜕皮机制仍存在重大知识空白。基因组测序技术的进步使得对多样化、此前研究不足的节肢动物谱系进行比较基因组学分析成为可能。</div><div class="d-block"><span class="lbl">研究方法：</span>研究采用大规模比较基因组学方法，对涵盖节肢动物四个亚门（螯肢亚门、多足亚门、甲壳亚门、六足亚门）的物种进行基因组采样，特别纳入新产生的多足动物基因组数据。通过直系同源基因推断、基因拷贝数分析、祖先状态重建和系统发育调和分析等计算手段，系统解析蜕皮基因工具包的演化动态。</div><div class="d-block"><span class="lbl">研究结果：</span>研究鉴定出节肢动物蜕皮机制中稳定与动态的组分，揭示了关键蜕皮基因家族的基因重复与丢失动态及其演化历史。新产生的多足动物基因组数据填补了主要分类学空白，使得能够推断大颚纲祖先的基因库变化。全门类尺度的分析系统评估、精炼并修正了当前对蜕皮遗传工具包演化动力学的理解。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究通过迄今最全面的节肢动物跨亚门比较基因组学分析，为理解蜕皮这一关键发育过程的演化提供了系统性框架，尤其填补了非昆虫节肢动物的研究空白。然而，该工作完全未涉及神经系统发育、脑细胞类型演化或神经调控网络等方向，对关注脑与神经系统演化的研究者参考价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>外骨骼是节肢动物的标志性特征，但其蜕皮发育的分子调控机制在非昆虫节肢动物中研究不足。作者对节肢动物四个亚门进行全面的比较基因组学调查，通过直系同源推断和基因拷贝数分析对比蜕皮机制的稳定与动态组分，并利用祖先状态重建和系统发育调和分析揭示基因重复与丢失动态及关键蜕皮基因家族的演化历史。新产生的多足动物基因组数据填补了主要分类学空白，使推断大颚纲祖先的基因库变化成为可能，实现了对节肢动物蜕皮遗传工具包演化动力学的系统性评估与修正。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Exoskeletons define arthropods, providing support for segmented bodies and appendages while protecting against environmental stress and predation. Although ubiquitous, this evolutionarily variable feature has enabled arthropods to occupy diverse lifestyles and ecological niches, contributing to their unrivalled diversity. Because the chitinous cuticle is rigid, exoskeletons must be periodically shed and replaced as animals grow. Arthropods therefore develop through discrete moults, with conserved phases that progress from pre-moult preparation to ecdysis and post-moult maturation. These are tightly regulated developmental transitions controlled by a molecular toolkit comprising neuropeptides, hormone-synthesising enzymes, receptors, and the early, fate, and late gene sets that activate and execute the moulting process. Although genetic studies in model species have identified many components, major knowledge gaps remain, especially in non-insect arthropods. Advances in genome sequencing now enable comparative genomic analyses across diverse, previously understudied arthropod lineages to begin to address these gaps. We present a comprehensive comparative genomic survey of arthropods, sampling all four subphyla: Chelicerata, Myriapoda, Crustacea, and Hexapoda. Orthology inference and gene copy-number analyses contrast stable and dynamic components of the moulting machinery across the phylum. Ancestral state reconstructions and phylogenetic reconciliations reveal gene duplication and loss dynamics and the evolutionary histories of key moulting gene families. The inclusion of newly generated myriapod genomes addresses a major taxonomic gap and enables inferences of gene repertoire changes in the Mandibulata ancestor. The broad taxonomic representation enables a phylum-wide assessment to systematically evaluate, refine, and revise current understanding of the evolutionary dynamics of the moulting genetic toolkit.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag181&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag181&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag181&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag181&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag181&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag181&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag181&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag181&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag181&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+<h2 class="section-title">计算生物学</h2>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 5</span><span class="badge b-relate">Relate</span><span class="score">3.95</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43181480/" target="_blank" rel="noopener">Single-platform nanopore sequencing enables diploid telomere-to-telomere genome assembly and haplotype-resolved 3D chromatin maps.</a></div>
+  <div class="title-cn">单平台纳米孔测序实现二倍体端粒到端粒基因组组装和单倍型解析的三维染色质图谱</div>
+  <div class="one-line">为解决多技术平台限制二倍体基因组组装的规模化与可及性问题，作者开发了一种仅基于纳米孔测序的简化工作流程，整合超长读长和染色质接触数据，对23个遗传多样性个体进行组装，生成360条无缝染色体和446个近完整基因组支架；额外组装HG002实现高一致性精度，并利用染色质接触数据进行染色体尺度单倍型分相，整合甲基化和三维基因组分析揭示等位基因特异性染色质组织及X染色体失活特征，为规模化高质量二倍体基因组组装提供了可及方案。</div>
+  
+  <div class="meta">Nature communications · 2026-12-14</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Gross C, Potabattula R, Cheng F, Leuchtenberg S, Hartung HS, Kristmann B, Buena-Atienza E, Casadei N, Ossowski S, Riess O</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1038/s41467-026-80297-y">10.1038/s41467-026-80297-y</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43181480/">https://pubmed.ncbi.nlm.nih.gov/43181480/</a></div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为纯技术方法学文章，聚焦人类基因组组装与三维染色质图谱，与研究者关注的跨物种脑演化、单细胞转录组学及细胞类型同源性比较无直接关联。</div><div class="d-block"><span class="lbl">背景：</span>高质量二倍体基因组组装对于理解人类遗传变异和三维基因组结构至关重要，但现有方法通常需要结合多种测序技术（如短读长、长读长和Hi-C），这增加了成本和操作复杂性，限制了其广泛应用。纳米孔测序技术能够产生超长读长，但仅凭单一平台实现端粒到端粒的完整二倍体组装仍面临挑战，特别是在解析高度重复区域和实现单倍型分相方面。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者开发了一种仅基于纳米孔测序的工作流程，整合超长读长测序和染色质接触数据（Pore-C）。对23个遗传多样性人类个体进行基因组组装，并对标准样本HG002进行高精度组装。利用甲基化信号辅助单倍型分相，并整合三维染色质接触数据进行基因组支架构建。</div><div class="d-block"><span class="lbl">研究结果：</span>研究成功生成360条无缝染色体和446个近完整基因组支架。HG002组装在非重复序列和全基因组范围内（包括卫星阵列）达到高一致性精度，无需双链测序或混合抛光。组装质量在连续性、基因完整性和结构变异检测方面与多平台参考组装相当。染色质接触数据实现无亲本信息的染色体尺度单倍型分相，甲基化模式可区分亲本来源。整合分析揭示等位基因特异性染色质组织及X染色体失活特征。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究展示了单一纳米孔测序平台即可实现高质量二倍体基因组组装和三维染色质图谱构建，降低了技术门槛和成本，有望推动大规模群体水平的完整基因组组装。然而，该技术目前主要应用于人类医学基因组学，对非模式动物及演化比较研究的直接价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>端粒到端粒基因组组装推动了人类基因组学发展，但大多数二倍体组装依赖多种测序技术，限制了可扩展性和可及性。本研究提出简化的仅纳米孔测序工作流程，结合超长读长和染色质接触数据。在23个遗传多样性个体中，生成360条无缝染色体和446个近完整基因组支架。HG002的额外组装在非重复序列和全基因组范围内（包括卫星阵列）实现高一致性精度，无需使用双链测序或混合抛光。组装连续性、基因完整性和结构变异检测与已建立的多平台参考组装相当。染色质接触数据可在无亲本信息的情况下实现染色体尺度单倍型分相，甲基化模式可识别亲本来源。整合甲基化和三维基因组分析揭示了等位基因特异性染色质组织及X染色体失活的清晰特征。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Telomere-to-telomere genome assembly has advanced human genomics by resolving previously inaccessible regions. However, most diploid assemblies rely on multiple sequencing technologies, limiting scalability and accessibility. Here, we present a streamlined Nanopore-only workflow, combining ultra-long reads and chromatin contact data. Across 23 genetically diverse individuals, we generate 360 gapless chromosomes and 446 near-complete genome scaffolds. An additional assembly of HG002 achieves high consensus accuracy in non-repetitive sequence and genome-wide, including satellite arrays, without using Duplex sequencing or hybrid polishing. Assembly continuity, gene completeness, and structural variant detection are comparable to established multi-platform reference assemblies. Chromatin contact data enable chromosome-scale haplotype phasing without parental information, while methylation patterns identify parental origin. Integrated methylation and three-dimensional genome analyses reveal allele-specific chromatin organization and clear signatures of X-chromosome inactivation. Our openly accessible dataset enables scalable generation of high-quality diploid genome assemblies, phased methylomes, and three-dimensional genome maps using a single sequencing platform.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-80297-y&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-80297-y&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-80297-y&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-80297-y&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-80297-y&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-80297-y&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-80297-y&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-80297-y&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41467-026-80297-y&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 6</span><span class="badge b-relate">Relate</span><span class="score">3.53</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.10.772842" target="_blank" rel="noopener">Ballistic : Recovering spatial domain trajectories with Optimal Transport</a></div>
+  <div class="title-cn">Ballistic：利用最优输运恢复空间域轨迹</div>
+  <div class="one-line">为解决空间转录组学中轨迹推断与空间域识别相互分离的问题，作者开发了Ballistic框架，通过非平衡最优输运连接不同时空点的空间域，以最大均值差异代价比较预测细胞状态分布与目标域表达谱，应用于小鼠心脏损伤修复和胚胎器官发生时空数据，成功揭示了损伤相关域的命运分化及器官连续性，为空间域动态转化分析提供了交互式新工具。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-11</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Chabrier, L.; Ozier Lafontaine, A.; Cantini, L.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.10.772842">10.64898/2026.12.10.772842</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.10.772842">https://www.biorxiv.org/content/10.64898/2026.12.10.772842</a></div><div class="d-block keywords">命中关键词：Stereo-seq, Spatial transcriptomics</div><div class="d-block"><span class="lbl">推荐理由：</span>空间组学轨迹推断新工具，虽非演化研究，但可为未来跨物种脑发育比较提供技术储备。</div><div class="d-block"><span class="lbl">背景：</span>空间转录组学技术快速发展，但轨迹推断与空间域识别长期作为独立问题处理，缺乏整合性的分析方法。空间域的动态转化，尤其是发育和损伤修复过程中的细胞命运决策，需要同时考虑细胞状态变化与空间位置信息。最优输运理论为跨时空点匹配细胞群体提供了数学基础。</div><div class="d-block"><span class="lbl">研究方法：</span>作者开发Ballistic框架，核心方法包括：（1）利用非平衡最优输运连接连续时间点的空间域；（2）采用最大均值差异（MMD）作为代价函数，比较预测细胞状态分布与目标域表达谱；（3）构建交互式仪表板用于探索空间域、域转换及参数敏感性。应用于小鼠心脏损伤修复（Xenium平台）和胚胎器官发生（Stereo-seq平台）数据集。</div><div class="d-block"><span class="lbl">研究结果：</span>在小鼠心脏损伤修复模型中，Ballistic成功鉴定出具有不同命运的损伤相关空间域，且大部分输运质量得到域组成验证。在小鼠胚胎器官发生数据中，Ballistic恢复了器官连续性并识别出已知的分化事件。交互式仪表板支持用户对空间域动态和参数进行探索性分析。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究为空间转录组学提供了整合轨迹推断与空间域识别的新计算框架，但其应用目前局限于小鼠单一物种的发育和损伤模型，未涉及跨物种比较或演化分析。对于未来开展跨物种脑发育空间组学比较研究，该方法可能提供技术参考，但当前与研究者核心演化问题的直接关联有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>轨迹推断与空间域识别是空间转录组学分析的两大支柱，但迄今分别处理。作者提出Ballistic框架，以非平衡最优输运连接连续时间点的空间域，采用最大均值差异代价比较预测细胞状态分布与靶域表达谱。应用于小鼠心脏损伤修复（Xenium）及胚胎器官发生（Stereo-seq），该工具成功解析了损伤相关域命运分化并恢复了器官连续性。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Trajectory inference and spatial domain identification are two pillars of spatial transcriptomics analysis, yet they have so far been addressed separately. We present Ballistic, a framework connecting spatially informed cellular trajectories with spatial domains. Ballistic links spatial domains between consecutive time points through unbalanced optimal transport , with a maximum mean discrepancy cost comparing predicted cell-state distributions with target domain expression profiles. Applied to mouse cardiac injury repair (Xenium), Ballistic delineated injury-associated domains with distinct fates, with most transported mass validated by domain composition. Across embryonic stages of mouse organogenesis (Stereo-seq), Ballistic recovered organ continuity and known differentiation events. An interactive dashboard enables exploration of spatial domains, domain transitions and parameter sensitivity.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.10.772842&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.10.772842&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.10.772842&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.10.772842&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.10.772842&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.10.772842&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.10.772842&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.10.772842&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.10.772842&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 7</span><span class="badge b-relate">Relate</span><span class="score">3.52</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42721220/" target="_blank" rel="noopener">Analysis of multicellular anatomical structures from spatial omics data using sosta.</a></div>
+  <div class="title-cn">使用sosta从空间组学数据分析多细胞解剖结构</div>
+  <div class="one-line">为解决现有空间组学方法主要关注单细胞空间排列而忽略多细胞结构功能的问题，作者开发了基于结构的空间组学分析方法sosta，并通过两个公开数据集进行展示，提供了一个开源Bioconductor软件包，该方法可用于直接分析多细胞解剖结构，但当前未涉及跨物种或神经系统的应用。</div>
+  
+  <div class="meta">PLoS computational biology · 2026-09-10</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Gunz S, Crowell HL, Robinson MD</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1371/journal.pcbi.1014551">10.1371/journal.pcbi.1014551</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42721220/">https://pubmed.ncbi.nlm.nih.gov/42721220/</a></div><div class="d-block keywords">命中关键词：spatial omics</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为空间组学方法学工具，无跨物种比较、演化视角及神经系统相关应用，与该研究者核心研究方向不符。</div><div class="d-block"><span class="lbl">背景：</span>空间组学技术近年来快速发展，能够在保留组织空间信息的同时进行高通量分子检测。然而，现有分析方法多聚焦于单细胞层面的空间分布，缺乏对多细胞解剖结构（如组织微环境、功能单元）的直接分析手段，限制了从组织结构层面理解生物学功能的深度。</div><div class="d-block"><span class="lbl">研究方法：</span>作者开发了名为sosta的结构化空间组学分析方法，该方法直接识别和分析多细胞解剖结构而非单个细胞。研究使用两个公开可用的空间组学数据集进行方法演示，并将sosta打包为开源Bioconductor软件包。</div><div class="d-block"><span class="lbl">研究结果：</span>论文展示了sosta能够识别和分析空间组学数据中的多细胞解剖结构，相较于仅关注单细胞排列的传统方法，提供了更直接的功能性组织结构分析框架。具体定量结果和性能评估在摘要中未详述。</div><div class="d-block"><span class="lbl">研究意义：</span>sosta为空间组学数据的结构层面分析提供了新工具，可能适用于需要解析组织微环境和多细胞结构的研究领域。但该方法目前未应用于神经系统或跨物种比较研究，对该研究者直接的参考价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>空间组学技术能够在保留组织空间背景的同时实现分子特征的高分辨率、大规模定量。现有分析方法主要聚焦于单细胞的空间排列，而生物功能往往产生于多细胞结构。本文介绍基于结构的空间组学分析，直接分析多细胞解剖结构，并用两个公开数据集进行展示，同时提供开源Bioconductor软件包sosta供广泛使用。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Spatial omics technologies enable high-resolution, large-scale quantification of molecular features while preserving the spatial context within tissues. Existing analysis methods largely focus on spatial arrangements of single cells, whereas biological function often emerges from multicellular arrangements. Here, we introduce structure-based analysis of spatial omics data, which focuses on the direct analysis of multicellular, anatomical structures. We illustrate this type of analysis using two publicly available datasets and provide sosta, an open-source Bioconductor package for broad community use.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pcbi.1014551&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pcbi.1014551&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pcbi.1014551&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pcbi.1014551&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pcbi.1014551&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pcbi.1014551&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pcbi.1014551&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pcbi.1014551&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pcbi.1014551&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 8</span><span class="badge b-relate">Relate</span><span class="score">3.41</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.02.770777" target="_blank" rel="noopener">Inferring ancestral interaction networks along a phylogeny with the PhyloSystemX tool brings new lights on the transition to animal multicellularity</a></div>
+  <div class="title-cn">利用PhyloSystemX工具沿系统发育推断祖先相互作用网络为动物多细胞化的转变带来新见解</div>
+  <div class="one-line">为探究生物相互作用网络的演化动态，作者开发了基于简约法的PhyloSystemX工具以推断祖先网络状态，通过模拟验证其鲁棒性后，重建了后生动物与领鞭毛虫最后共同祖先的相互作用组，发现多细胞化过程中丢失的相互作用主要源于关键节点的丢失，而新相互作用则通过已有节点之间的边重连产生，揭示了网络重塑在重大演化转变中的作用机制。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-03</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Bonnefous, H.; Zhang, Y.; O&#x27;Connell, M. J.; Lopez, P.; Lapointe, F.-J.; Bapteste, E.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.02.770777">10.64898/2026.12.02.770777</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.02.770777">https://www.biorxiv.org/content/10.64898/2026.12.02.770777</a></div><div class="d-block keywords">命中关键词：ancestral</div><div class="d-block"><span class="lbl">推荐理由：</span>PhyloSystemX工具可用于推断祖先基因调控网络，但论文聚焦于多细胞起源的蛋白质相互作用网络，而非脑/神经系统的细胞类型演化。</div><div class="d-block"><span class="lbl">背景：</span>蛋白质-蛋白质相互作用等生物实体间的相互作用在演化过程中不断变化，重塑着复杂生物网络的组织结构。然而，大多数系统生物学方法仅关注生物相互作用网络的现存状态，对其灵活性和历史演化缺乏深入探索。重建祖先网络状态对于理解重大演化转变（如动物多细胞化）的分子基础至关重要，但现有工具和方法在这一领域仍存在明显空白。</div><div class="d-block"><span class="lbl">研究方法：</span>作者开发了PhyloSystemX，一种基于简约法（parsimony）的通用计算工具，用于从当代相互作用网络和相应系统发育树推断祖先网络状态。通过模拟相互作用网络沿系统发育树的演化过程，评估工具在不同质量输入（包括稀疏网络和含假阳性相互作用的网络）下的推断鲁棒性。将该工具应用于推断后生动物（Metazoa）和领鞭毛虫（Choanozoa）最后共同祖先的相互作用组。</div><div class="d-block"><span class="lbl">研究结果：</span>模拟结果表明PhyloSystemX对低质量输入具有稳健的推断性能。在动物多细胞化相关的网络演化分析中，发现丢失的相互作用主要源于中心顶点（hub）的丢失，而新获得的相互作用主要通过已有顶点之间的边重连（edge rewiring）实现。研究还识别出与更多调控和细胞间通讯相关的关键顶点的度变化和功能创新，这些特征与向动物多细胞化的转变相容。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究展示了推断祖先网络如何能够为理解重大演化转变提供新视角，为网络演化的可塑性研究提供了方法论基础。尽管该工具在原理上可拓展至基因调控网络演化研究，但当前应用聚焦于多细胞化的蛋白质相互作用网络，与脑/神经系统细胞类型演化的直接关联有限。未来若将PhyloSystemX应用于神经发育相关的基因调控网络比较，可能为神经系统的演化起源研究提供新思路。</div><div class="d-block"><span class="lbl">中文全摘要：</span>生物实体间的相互作用随时间演化，改变其下复杂生物网络的组织结构。然而现有系统生物学方法多聚焦于现存网络状态，对其灵活性和过去演化探索不足。为此，作者开发了PhyloSystemX——一种基于简约法的通用工具，可从当代网络和相应系统发育推断相互作用网络的祖先状态。通过模拟网络沿树演化，证明该推断对低质量输入（稀疏网络或假阳性相互作用）具有鲁棒性。进而推断后生动物与领鞭毛虫最后共同祖先的相互作用组，探索可能与动物多细胞化相关的相互作用重塑，发现丢失的相互作用主要源于中心顶点的丢失，而新相互作用通过已有顶点之间的边重连获得。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Interactions between biological entities, such as protein-protein interactions, evolve during time, modifying the organization of the complex biological networks they underly. However, most current systems biology approaches focus on the extant state of biological interaction networks, with little exploration of their flexibility and past evolution. Here, we propose PhyloSystemX, a generic parsimony-based tool to infer ancestral states of interaction networks from contemporary networks and the corresponding phylogeny. By simulating the evolution of interaction networks along a tree, we showed that the inferences coming from our tool are robust to low-quality inputs (either sparse networks or false-positive interactions). Then, we used PhyloSystemX to infer the interactomes of the last common ancestors of Metazoa and Choanozoa, to explore the rewiring of interactions that could be associated with the transition to animal multicellularity. We found that lost interactions were mostly due to the loss of central vertices, whereas new interactions were gained by edge rewiring between vertices that already existed. We also identified degree changes of critical vertices and functional innovations that are associated with more regulation and intercellular communication, in a way that is compatible with the transition to animal multicellularity. Combined these results illustrate how inferring ancestral networks can shed new light on our understanding of major evolutionary transitions.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.02.770777&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.02.770777&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.02.770777&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.02.770777&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.02.770777&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.02.770777&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.02.770777&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.02.770777&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.02.770777&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 9</span><span class="badge b-relate">Relate</span><span class="score">3.23</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.12.773555" target="_blank" rel="noopener">ROI Protein Browser: from tissue regions of interest to publication-ready spatial omics figures</a></div>
+  <div class="title-cn">ROI蛋白质浏览器：从感兴趣组织区域到可直接用于发表的空间组学图谱</div>
+  <div class="one-line">为解决现有空间组学可视化工具需要编程、设置复杂或功能不足的问题，作者开发了名为ROI Protein Browser的无代码网页应用，用于将基于感兴趣区域（ROI）的空间数据叠加到组织图像上生成高质量可定制图谱。该工具支持按p值、log2FC等特征元数据过滤高含量数据，并可在多个特征间保持统一样式进行批量导出。作者将该工具应用于Deep Visual Proteomics、免疫荧光引导磷酸化蛋白质组学和斑点级空间转录组学数据集的可视化，为空间组学数据的交互式探索与出版级图表生成提供了便捷解决方案。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-13</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Ribeiro de Souza, B.; Gomez-Cardona, E.; Nazri, J.; Aletaha, M.; Ghaffari-Nazari, H.; Ghavami, M.; Lim, C. J.; Reid, G. S. D.; Lange, P. F.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.12.773555">10.64898/2026.12.12.773555</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.12.773555">https://www.biorxiv.org/content/10.64898/2026.12.12.773555</a></div><div class="d-block keywords">命中关键词：spatial omics, Spatial transcriptomics</div><div class="d-block"><span class="lbl">推荐理由：</span>空间组学可视化工具，虽为通用方法学工具，但与该研究者的空间转录组学工具有一定关联，可借鉴其ROI可视化与批量出图功能。</div><div class="d-block"><span class="lbl">背景：</span>空间组学研究通过测量组织中的感兴趣区域（ROI），从细胞区室到单个细胞，来解析生物组织的空间异质性。将测量结果重新定位回其组织背景中进行可视化，对于深入理解生物学过程至关重要。然而，现有的可视化解决方案普遍存在需要编程技能、设置复杂或功能欠缺等问题，难以满足研究者快速生成出版级图表的需求。</div><div class="d-block"><span class="lbl">研究方法：</span>作者开发了一个基于Web的无代码应用程序ROI Protein Browser，采用客户端-服务器架构实现交互式可视化。该工具支持导入组织图像和ROI坐标数据，通过叠加层显示空间组学测量结果。用户可基于特征元数据（如统计显著性p值、差异表达log2FC等）进行动态过滤，并通过图形界面调整颜色映射、比例尺、标注等视觉参数，实现批量导出功能。</div><div class="d-block"><span class="lbl">研究结果：</span>ROI Protein Browser成功应用于三种不同类型的空间组学数据可视化：Deep Visual Proteomics数据集显示蛋白质在组织切片中的空间分布；免疫荧光引导磷酸化蛋白质组学数据揭示磷酸化位点的区域特异性；斑点级空间转录组学数据则展示了基因表达的空间模式。所有案例均实现了交互式探索和出版级矢量图形输出。</div><div class="d-block"><span class="lbl">研究意义：</span>该工具降低了空间组学数据可视化的技术门槛，使无编程背景的研究者也能快速生成专业图表。虽然其设计为通用型工具，未针对特定生物学系统优化，但其模块化的架构和批量处理能力，对需要处理大量空间组学数据的比较研究具有一定参考价值。对于从事跨物种比较单细胞图谱构建的研究者，该工具的ROI可视化理念或可借鉴于未来空间转录组学数据的展示与解读。</div><div class="d-block"><span class="lbl">中文全摘要：</span>现有空间组学可视化方案通常需要编程、复杂设置或功能不足，且难以生成出版级图谱。ROI Protein Browser是一款用户友好的无代码网页应用，可将任何基于ROI的空间数据叠加到组织图像上，生成完全可定制的高质量图谱。高含量数据可通过特征元数据（如p值、log2FC）进行过滤，并能在多个特征间保持统一样式进行批量导出。该工具已应用于Deep Visual Proteomics、免疫荧光引导磷酸化蛋白质组学和斑点级空间转录组学数据集。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Summary: Spatial omics studies measure regions of interest (ROIs), from compartments to single cells in a tissue. Visualizing these measurements back in their tissue context enables deeper interpretation. Available visualization solutions generally require programming, complex setup or lack functionality and do not generate publication-ready figures. ROI Protein Browser is a user-friendly, coding-free web application that overlays any ROI-based spatial data onto tissue images to generate fully customizable, high-quality figures. High-content data can be filtered by optional feature metadata (e.g., p-values, log2FC), with the same style maintained across multiple features for batch export. We applied ROI Protein Browser to visualize datasets generated using Deep Visual Proteomics, immunofluorescence-guided phosphoproteomics, and spot-level spatial transcriptomics. Availability and implementation: ROI Protein Browser is deployed and freely available at https://proteinbrowser.langelab.org. Source code (MIT license): https://github.com/LangeLab/roiprotbrowser.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773555&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773555&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773555&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773555&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773555&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773555&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773555&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773555&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773555&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 10</span><span class="badge b-relate">Relate</span><span class="score">3.14</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.04.22.720135" target="_blank" rel="noopener">A Systematic Evaluation of Single-Cell Batch Integration Metrics and sBEE, A New Metric</a></div>
+  <div class="title-cn">单细胞批次整合指标的系统性评估与新指标sBEE</div>
+  <div class="one-line">为解决现有单细胞批次整合评估指标存在假设条件严格、评估结果不一致的问题，作者系统评估了常用批次整合指标在多种合成场景下的表现，发现不同数据特征下各指标存在明显失效模式，进而开发了结合局部邻域组成和跨批次距离关系的单细胞水平评估指标sBEE，该指标在模拟和真实数据集中均表现出稳定性与鲁棒性，为单细胞数据整合方法的标准化评估提供了新工具。</div>
+  
+  <div class="meta">bioRxiv · 2026-08-09</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Myradov, M.; HOUDJEDJ, A.; Tastan, O.; Kazan, H.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.04.22.720135">10.64898/2026.04.22.720135</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.04.22.720135">https://www.biorxiv.org/content/10.64898/2026.04.22.720135</a></div><div class="d-block keywords">命中关键词：scRNA-seq</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文提出新的单细胞批次效应评估指标sBEE，虽属计算方法学创新，但核心关注批次整合的统计评估而非跨物种比较或演化问题，与研究者核心演化视角关联较弱。</div><div class="d-block"><span class="lbl">背景：</span>单细胞RNA测序技术在跨实验室和实验条件下产生的数据常存在批次效应，阻碍生物学变异的识别。尽管已发展多种计算整合方法，但评估指标各自仅捕获批次混合的特定方面，且常依赖实践中被违反的假设。这导致不同基准研究结果矛盾，给方法选择和结果解释带来困难。</div><div class="d-block"><span class="lbl">研究方法：</span>研究构建了可控合成数据集以模拟多种整合挑战，包括批次组成不平衡、部分细胞类型重叠、簇密度异质性和可变簇几何结构。基于现有指标失效模式的分析，开发新指标sBEE，综合局部邻域组成和跨批次距离关系两种互补度量，在模拟和真实scRNA-seq数据集中进行验证。</div><div class="d-block"><span class="lbl">研究结果：</span>系统评估揭示现有批次整合指标在不同数据特征下评估结果差异显著，存在明确的失效模式。sBEE在多种合成场景中保持稳定、可解释的评估结果，对现有指标的失效模式具有鲁棒性，并在多个真实scRNA-seq数据集中得到验证。</div><div class="d-block"><span class="lbl">研究意义：</span>该工作为单细胞数据整合方法的标准化评估提供了统一工具，有助于提升批次效应评估的一致性和可靠性。然而，该研究聚焦技术方法层面，未涉及跨物种比较、细胞类型同源性推断或演化问题，对以演化比较为核心视角的研究者直接参考价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>单细胞RNA测序数据常因批次效应掩盖生物学变异，现有整合评估指标各有局限，如假设所有批次包含全部细胞类型、批次组成均衡等。本研究系统评估了常用指标在可控合成场景中的表现，揭示其优势、局限及失效模式，并开发新指标sBEE，通过局部邻域组成和跨批次距离关系评估批次混合，在多样模拟和真实数据集中验证其稳定性与鲁棒性。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Background: Single-cell RNA sequencing (scRNA-seq) datasets generated across laboratories and experimental conditions often exhibit batch effects that obscure biological variation. Numerous computational methods have been developed to integrate such datasets, making robust benchmarking essential. Evaluation metrics play a central role in assessing integration quality. However, existing metrics each capture only specific aspects of batch mixing and often rely on assumptions that are violated in practice, such as every cell type being present in every batch, balanced batch composition, or simple cluster geometries. Consequently, benchmarking studies frequently report discordant rankings of integration methods, complicating interpretation and method selection. Results: We systematically evaluate widely used batch integration metrics using controlled synthetic scenarios that isolate common integration challenges, including imbalanced batch composition, partial cell-type overlap, heterogeneous cluster densities, and varying cluster geometries. Our analysis reveals distinct strengths, limitations, and failure modes, demonstrating that assessments of batch mixing can change substantially across different data characteristics. These observations motivated the development of sBEE (single-cell Batch Effect Evaluator), a metric that assesses batch mixing at the single-cell level using two complementary measures: local neighborhood composition and cross-batch distance relationships. Across diverse simulated scenarios, sBEE produces stable, interpretable evaluations and remains robust to the failure modes identified in existing metrics. We further validate these findings on multiple real-world scRNA-seq datasets. Conclusions: Our work provides a comprehensive characterization of the behavior of widely used batch integration metrics and introduces sBEE, a robust metric that combines complementary neighborhood and distance-based information to provide more reliable assessments of batch mixing. By identifying the conditions under which existing metrics succeed or fail and providing a unified alternative, sBEE enables more consistent benchmarking of single-cell integration methods.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.04.22.720135&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.04.22.720135&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.04.22.720135&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.04.22.720135&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.04.22.720135&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.04.22.720135&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.04.22.720135&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.04.22.720135&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.04.22.720135&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 11</span><span class="badge b-relate">Relate</span><span class="score">3.01</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.03.770868" target="_blank" rel="noopener">scAI Scientist: A Verification-Gated AI Scientist for Autonomous Rare Cell State Discovery in Single-Cell Biology</a></div>
+  <div class="title-cn">scAI Scientist：用于单细胞生物学中自主罕见细胞状态发现的验证门控AI科学家</div>
+  <div class="one-line">为解决现有AI科学家系统无法基于原始生物数据进行验证的问题，作者开发了scAI Scientist——首个面向单细胞RNA-seq的数据原生AI科学家，该系统能自动检索疾病相关单细胞数据、识别罕见疾病富集细胞簇，并通过迭代假设-验证循环收敛生物学假说；在20种疾病语境中分析83个罕见簇并收敛出51个发现，最高评分结果识别出FOXJ1驱动的罕见NSCLC亚群，但该工具完全面向疾病研究而非演化或神经发育领域。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-05</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Ravideshik, V. L.; Kellis, M.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.03.770868">10.64898/2026.12.03.770868</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.03.770868">https://www.biorxiv.org/content/10.64898/2026.12.03.770868</a></div><div class="d-block keywords">命中关键词：cell state</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为纯方法学AI工具，虽涉及单细胞转录组学，但完全聚焦于疾病语境下的自动化假说生成，无任何演化、跨物种比较或神经发育内容，与该研究者核心方向无关。</div><div class="d-block"><span class="lbl">背景：</span>人工智能在生物医学领域的应用日益广泛，但现有AI科学家系统多基于文献文本进行推理，缺乏直接整合和分析原始组学数据的能力。单细胞RNA测序技术产生海量高维数据，其中罕见细胞状态的识别和解释对疾病机制理解至关重要，但传统分析方法依赖专家经验且效率低下。如何将大语言模型与单细胞数据分析深度结合，实现从数据中自动发现可验证的生物学假说，是当前计算生物学领域的重要挑战。</div><div class="d-block"><span class="lbl">研究方法：</span>作者构建了一个全自动化的数据原生AI科学家系统，包含三个核心模块：数据检索模块自动从公开数据库获取与输入问题相关的单细胞数据集；罕见簇检测模块采用统计方法识别疾病富集的稀有细胞群体；验证门控循环模块通过多组分评分函数（文献新颖性、簇罕见性、假说特异性、可证伪性）控制假说迭代精炼过程，直至收敛。系统测试了三种大语言模型后端（gpt-oss-20b、gpt-4o、claude-opus-4.7），并采用 curated 人类转录因子参考集评估TF驱动因子有效性。</div><div class="d-block"><span class="lbl">研究结果：</span>scAI Scientist在20种疾病语境中分析了83个罕见细胞簇，最终收敛于51个不同发现，总体收敛率为61.4%。最高评分发现（0.921分）为NSCLC中FOXJ1驱动的运动纤毛富集亚群，其TF驱动因子FOXJ1和RFX3在EGFR-TKI耐药语境中均极少被报道（≤5篇文献），二者共同激活Hedgehog-纤毛信号轴，该轴汇聚于抗凋亡效应因子。大语言模型后端比较显示，TF驱动因子有效性从gpt-4o的0%到claude-opus-4.7的52.9%不等，收敛率与模型规模及TF驱动因子准确性均无一致关联。与文本原生系统Kosmos相比，scAI Scientist能从从未出现在文献中的转录组模式中产生假说。</div><div class="d-block"><span class="lbl">研究意义：</span>scAI Scientist代表了AI驱动科学发现范式的技术进步，首次实现了从原始单细胞数据到可验证假说的全自动化闭环。然而，该系统目前完全聚焦于疾病语境，其技术框架虽可扩展至其他生物学领域，但当前应用与该研究者关注的演化生物学和神经发育问题无直接关联。对于从事跨物种细胞类型比较和神经系统演化的研究者而言，该工具的方法学思路（如验证门控循环设计）或许有间接启发，但需大量适应性改造方可应用于非疾病、演化导向的研究场景。</div><div class="d-block"><span class="lbl">中文全摘要：</span>现有AI科学家系统仅从科学文献推理生成假说，缺乏在原始生物数据中的验证能力。作者提出scAI Scientist——首个面向单细胞RNA-seq的数据原生AI科学家，能根据纯英文研究问题自动检索疾病相关单细胞数据，通过统计严格的检测识别罕见疾病富集细胞簇，进入迭代假设-预言-验证循环直至收敛。核心贡献为验证门控循环：假说必须通过结合文献新颖性、簇罕见性、假说特异性和可证伪性的多组分验证评分才能推进。在横跨肿瘤、自身免疫、神经退行、纤维化和代谢疾病的20种疾病语境中测试，系统分析83个罕见簇并收敛于51个不同发现（61.4%）。最高评分结果（0.921分）识别出FOXJ1驱动的罕见运动纤毛富集NSCLC亚群，其TF驱动因子FOXJ1和RFX3（EGFR-TKI耐药语境中均≤5篇文献）共同激活Hedgehog-纤毛信号轴。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Existing AI scientist systems reason from scientific literature to generate hypotheses, but lack the ability to ground their findings in primary biological data. We present scAI Scientist, the first data-native AI scientist for single-cell RNA-seq biology. Given a plain English research question, scAI Scientist autonomously retrieves disease-relevant single-cell data, identifies rare disease-enriched cell clusters through statistically rigorous detection, and enters an iterative hypothesis-oracle-verification loop that refines biological hypotheses until convergence. The core contribution is a verification-gated loop: hypotheses cannot advance without passing a multi-component verification score that combines literature novelty, cluster rarity, hypothesis specificity, and falsifiability. Tested across 20 disease contexts spanning oncology, autoimmune, neurodegenerative, fibrotic, and metabolic disease, the system analyzed 83 rare clusters and converged on 51 distinct findings (61.4%). The highest-scoring result overall (score 0.921) identifies a rare FOXJ1-driven motile-cilia-enriched NSCLC subpopulation with validated TF drivers FOXJ1 and RFX3 (both [&amp;le;]5 papers in EGFR-TKI resistance context), which co-activate a Hedgehog-cilia signaling axis; the ciliary structural protein CFAP276 supports this axis mechanistically but is not itself a transcription factor. The axis converges on anti-apoptotic effectors. To test whether hypothesis reliability depends on the underlying LLM rather than the verification-gated architecture itself, we further compared three model backends (gpt-oss-20b, gpt-4o, and claude-opus-4.7) on identical inputs across the original six disease questions: TF-driver validity, checked against a curated human transcription factor reference set, ranged from 0% (gpt-4o) to 52.9% (claude-opus-4.7), with convergence rate showing no consistent relationship to either model scale or TF-driver accuracy. Unlike text-native systems such as Kosmos, which synthesize hypotheses from existing literature, scAI Scientist discovers hypotheses from transcriptomic patterns that have never appeared in any paper, grounding each claim in real gene expression evidence with an attached falsifiable experiment design.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.03.770868&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.03.770868&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.03.770868&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.03.770868&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.03.770868&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.03.770868&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.03.770868&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.03.770868&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.03.770868&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<h2 class="trend-title">今日推荐文献价值总结</h2>
+<p class="trend-layer">趋势分析层 · 基于今日 Must Read/Important 论文 AI 生成（无则取评分 Top 5）</p>
+<div class="trend-overview">今日推荐文献聚焦于神经发育中的细胞数量调控机制。该工作通过系统性研究Patched、CDO、TrkC和RET四种依赖性受体，颠覆性地证明了细胞死亡是受体介导的配体依赖性主动决策过程，而非传统认为的被动默认事件。这一发现为理解神经发育中精确细胞数量控制的分子逻辑提供了关键新视角。</div>
+<div class="trend-block"><div class="trend-block-title">聚焦方向</div><div class="trend-dir"><span class="trend-dir-no">一是</span>依赖性受体介导的信号调控：揭示了受体在未结合配体时主动触发凋亡的双向调控机制，以Patched和RET等受体为代表</div>
+<div class="trend-dir"><span class="trend-dir-no">二是</span>神经发育中的程序性细胞死亡：探索外周神经系统发育过程中细胞数量精确控制的分子基础，重新界定细胞死亡的主被动属性</div>
+<div class="trend-dir"><span class="trend-dir-no">三是</span>分子遗传学方法在发育机制研究中的应用：通过基因操作手段解析受体-配体相互作用对细胞命运的决定作用</div></div>
+<div class="trend-block"><div class="trend-block-title">共同趋势</div><div class="trend-text">该研究体现了从描述性现象向分子机制解析的深化趋势，强调利用精准的遗传学手段揭示发育过程中细胞命运决定的因果机制。研究者不再满足于观察细胞死亡的时空模式，而是深入探究受体层面的信号转导逻辑，将细胞死亡重新定义为信息依赖的主动决策过程，反映了发育生物学研究从现象层面向机制阐释的范式转变。</div></div>
+<div class="trend-block"><div class="trend-block-title">对研究者的价值</div><div class="trend-text">该文献为研究者提供了重新审视经典生物学概念的范例，提示在看似被动的发育现象背后可能存在主动调控机制。研究者可以借鉴其&quot;配体依赖性/非依赖性&quot;的分析框架，拓展至其他受体-配体系统或发育场景；同时，依赖性受体的双功能特性也为神经退行性疾病或肿瘤研究提供了潜在干预靶点，值得在病理模型中进一步验证其调控逻辑。</div></div>
+
+<h2 class="submit-title">告诉我你想看什么</h2>
+<p class="submit-layer">提交后次日检索即生效 · 数据保存在本机（127.0.0.1:8710），经 GitHub 同步进入每日流水线</p>
+
+<div class="submit-card">
+  <h3>新增关键词</h3>
+  <p>有想看但没收到的方向？直接填写提交，次日检索即生效。<br>如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）</p>
+  <textarea id="kw-input" rows="2" placeholder="CRISPR 递送, 单细胞测序"></textarea>
+  <button class="submit-btn" id="kw-submit">提交关键词</button><span class="submit-status" id="kw-status"></span>
+</div>
+
+<div class="submit-card">
+  <h3>用文献优化关键词</h3>
+  <p>粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效。</p>
+  <textarea id="papers-input" rows="4" placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+  <button class="submit-btn" id="papers-submit">提交文献</button><span class="submit-status" id="papers-status"></span>
+</div>
+
+<p class="footer">Research Radar · 按日期归档：<a href="../index.html">全部日报列表</a><br>
+反馈数据写入仓库（云端 Worker 优先，本机 127.0.0.1:8710 回退），用于持续优化推荐与关键词权重</p>
+</div>
+
+<script>
+// 优先走 Cloudflare Worker（云端直写仓库），部署前占位符未替换时自动跳过；
+// Worker 不通时回退本机 feedback/server.py（127.0.0.1:8710）。
+var WORKER_URL = 'https://WORKER_URL_PLACEHOLDER.workers.dev';
+var WORKER_KEY = 'APP_KEY_PLACEHOLDER';
+var SERVERS = [];
+if (WORKER_URL.indexOf('PLACEHOLDER') === -1 && WORKER_KEY.indexOf('PLACEHOLDER') === -1) {
+  SERVERS.push({ base: WORKER_URL, key: WORKER_KEY });
+}
+SERVERS.push({ base: 'http://127.0.0.1:8710', key: null });
+var FAIL_HINT = '记录失败：云端与本机反馈服务均不可达（feedback/server.py）';
+
+// pathAndQuery 形如 '/feedback?paper_id=x&rating=good'；依次尝试各服务器，
+// 第一个成功的即返回，全部失败抛错。
+async function send(pathAndQuery) {
+  var lastErr = null;
+  for (var i = 0; i < SERVERS.length; i++) {
+    var s = SERVERS[i];
+    var url = s.base + pathAndQuery + (s.key ? '&k=' + encodeURIComponent(s.key) : '');
+    try {
+      var resp = await fetch(url, { method: 'GET' });
+      if (resp.ok || resp.status === 204) { return resp; }
+      lastErr = new Error('HTTP ' + resp.status);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw (lastErr || new Error('no server'));
+}
+
+// data-url 属性里存的是完整本机 URL，拆出 path+query 以适配多服务器。
+function pathOf(fullUrl) {
+  try {
+    var u = new URL(fullUrl);
+    return u.pathname + u.search;
+  } catch (e) {
+    return fullUrl;
+  }
+}
+
+document.querySelectorAll('.fb-btn').forEach(function (btn) {
+  btn.addEventListener('click', async function () {
+    var row = btn.closest('.fb-row');
+    var status = row.querySelector('.fb-status');
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(btn.dataset.url));
+      row.querySelectorAll('.fb-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录 ✓';
+      status.className = 'fb-status ok';
+      if (btn.dataset.url.indexOf('rating=bad') !== -1) {
+        var card = btn.closest('.card');
+        var rr = card ? card.querySelector('.reason-row') : null;
+        if (rr) { rr.style.display = 'flex'; }
+      }
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+});
+
+function wireReasonBtn(btn) {
+  btn.addEventListener('click', async function () {
+    var rr = btn.closest('.reason-row');
+    var status = rr.querySelector('.reason-status');
+    var url = btn.dataset.url;
+    if (btn.classList.contains('reason-custom')) {
+      var input = rr.querySelector('.reason-input');
+      var text = (input.value || '').trim();
+      if (!text) { status.textContent = '请先填写原因'; status.className = 'fb-status fail'; return; }
+      url = btn.dataset.base + encodeURIComponent(text);
+    }
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(url));
+      rr.querySelectorAll('.reason-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录原因 ✓';
+      status.className = 'fb-status ok';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+}
+document.querySelectorAll('.reason-btn').forEach(wireReasonBtn);
+
+function wireSubmit(btnId, inputId, statusId, path) {
+  var btn = document.getElementById(btnId);
+  if (!btn) { return; }
+  btn.addEventListener('click', async function () {
+    var input = document.getElementById(inputId);
+    var status = document.getElementById(statusId);
+    var text = (input.value || '').trim();
+    if (!text) { status.textContent = '请先填写内容'; status.className = 'submit-status fail'; return; }
+    status.textContent = '提交中…';
+    status.className = 'submit-status pending';
+    try {
+      await send(path + encodeURIComponent(text));
+      status.textContent = '已提交 ✓ 次日检索生效';
+      status.className = 'submit-status ok';
+      input.value = '';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'submit-status fail';
+    }
+  });
+}
+wireSubmit('kw-submit', 'kw-input', 'kw-status', '/keywords?text=');
+wireSubmit('papers-submit', 'papers-input', 'papers-status', '/keyword_papers?ids=');
+</script>
+</body>
+</html>
