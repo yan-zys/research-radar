@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Literature Intelligence Report · 2026-12-20</title>
+<style>
+  body { font-family: -apple-system, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+         background: #f2f4f8; color: #222; margin: 0; padding: 28px 16px 64px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .subtitle { color: #66788c; font-size: 13px; margin: 0 0 18px; line-height: 1.7; }
+  .overview { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+              border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.7;
+              margin-bottom: 22px; }
+  /* 分区标题（图谱/研究/计算）与图谱质量小字；section-empty 为空分区占位提示 */
+  .section-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px;
+                   padding-bottom: 6px; border-bottom: 1px solid #e3eaf3; }
+  .section-empty { font-size: 13px; color: #98a4b0; margin: 6px 0 16px; }
+  .atlas-info { font-size: 12px; color: #8a97a5; margin: 4px 0; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #e0e5ec; border-radius: 10px;
+          padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(20,40,80,.05); }
+  .card.c-must { border-left: 5px solid #c0392b; }
+  .card.c-important { border-left: 5px solid #e67e22; }
+  .card.c-relate { border-left: 5px solid #8a97a5; }
+  .card-head { font-size: 12px; color: #8a97a5; margin-bottom: 8px; }
+  .rank { font-weight: bold; color: #333; margin-right: 10px; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 10px;
+           color: #fff; font-weight: bold; vertical-align: middle; }
+  .badge.b-must { background: #c0392b; }
+  .badge.b-important { background: #e67e22; }
+  .badge.b-relate { background: #8a97a5; }
+  .score { color: #0b5cad; font-weight: bold; margin-left: 10px; }
+  .title-en { font-size: 16px; font-weight: bold; line-height: 1.5; margin: 6px 0; }
+  .title-en a { color: #112233; text-decoration: none; }
+  .title-en a:hover { color: #0b5cad; text-decoration: underline; }
+  .title-cn { font-size: 14px; color: #555; line-height: 1.6; margin: 2px 0 8px; }
+  .one-line { font-size: 14px; color: #333; line-height: 1.7; margin: 6px 0; }
+  .meta { color: #66788c; font-size: 12px; margin: 4px 0; line-height: 1.7; }
+  .meta a { color: #0b5cad; text-decoration: none; }
+  .keywords { color: #7a6f9b; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #e0e5ec; padding-top: 10px; }
+  details.card-details summary { cursor: pointer; font-size: 13px; color: #0b5cad;
+                                 user-select: none; }
+  .d-block { font-size: 14px; color: #333; line-height: 1.8; margin: 10px 0; }
+  .d-block .lbl { color: #0b5cad; font-weight: bold; }
+  .en-abstract { font-size: 13px; color: #666; line-height: 1.7; margin: 10px 0 4px;
+                 padding: 8px 12px; border-left: 4px solid #ccd6e2;
+                 background: #f7f9fc; border-radius: 0 6px 6px 0; }
+  .fb-row { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e0e5ec;
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fb-btn { font-size: 12px; padding: 5px 14px; border: 1px solid #0b5cad;
+            border-radius: 14px; color: #0b5cad; background: #fff; cursor: pointer; }
+  .fb-btn:hover { background: #eef4fb; }
+  .fb-btn.selected { background: #0b5cad; color: #fff; }
+  .reason-row { margin-top: 8px; display: none; flex-wrap: wrap; gap: 6px; align-items: center;
+                font-size: 12px; color: #66788c; }
+  .reason-btn { font-size: 12px; padding: 3px 10px; border: 1px solid #c9a0a0;
+                border-radius: 12px; color: #a05252; background: #fff; cursor: pointer; }
+  .reason-btn:hover { background: #faf0f0; }
+  .reason-btn.selected { background: #a05252; color: #fff; border-color: #a05252; }
+  .reason-input { font-size: 12px; padding: 3px 8px; border: 1px solid #d5dce4;
+                  border-radius: 6px; width: 130px; }
+  .fb-status { font-size: 12px; margin-left: 4px; }
+  .fb-status.ok { color: #1a7f37; }
+  .fb-status.fail { color: #c0392b; }
+  .fb-status.pending { color: #8a97a5; }
+  .trend-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px; }
+  .trend-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .trend-overview { font-size: 14px; line-height: 1.7; background: #fff;
+                    border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+                    border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 14px; }
+  .trend-block { background: #fff; border: 1px solid #e4e9ef; border-radius: 8px;
+                 padding: 12px 16px; margin: 12px 0; font-size: 14px; line-height: 1.7; }
+  .trend-block-title { font-size: 14px; font-weight: bold; color: #0b5cad; margin: 0 0 8px; }
+  .trend-dir { margin: 6px 0; }
+  .trend-dir-no { display: inline-block; font-weight: bold; color: #0b5cad; margin-right: 8px; }
+  .trend-text { margin: 0; }
+  .submit-title { font-size: 18px; color: #0b5cad; margin: 34px 0 4px; }
+  .submit-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .submit-card { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #1a7f37;
+                 border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+  .submit-card h3 { font-size: 15px; margin: 0 0 6px; color: #222; }
+  .submit-card p { font-size: 13px; color: #66788c; margin: 0 0 10px; line-height: 1.6; }
+  .submit-card textarea { width: 100%; box-sizing: border-box; font-size: 13px;
+                          padding: 8px 10px; border: 1px solid #d5dce4; border-radius: 6px;
+                          resize: vertical; font-family: inherit; }
+  .submit-btn { margin-top: 8px; font-size: 13px; padding: 6px 18px; border: none;
+                border-radius: 14px; color: #fff; background: #1a7f37; cursor: pointer; }
+  .submit-btn:hover { background: #15692e; }
+  .submit-status { font-size: 12px; margin-left: 10px; }
+  .submit-status.ok { color: #1a7f37; }
+  .submit-status.fail { color: #c0392b; }
+  .submit-status.pending { color: #8a97a5; }
+  .footer { text-align: center; color: #9aa5b1; font-size: 12px; margin-top: 40px;
+            line-height: 1.8; }
+  .footer a { color: #0b5cad; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Daily Literature Intelligence Report · 2026-12-20</h1>
+<p class="subtitle">论文详情卡片 · 每卡可展开详情，卡底一键反馈（点击即记录，不跳转页面）· 文末为今日推荐文献价值总结与关键词提交</p>
+
+<div class="overview">今日推送 11 篇（Must Read 0 · Important 2 · Relate 9）· 命中关键词 16 个</div>
+
+<h2 class="section-title">新物种单细胞图谱</h2>
+<p class="section-empty">今日暂无新物种单细胞图谱发布。</p>
+<h2 class="section-title">单细胞与空间生物学</h2>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 1</span><span class="badge b-important">Important</span><span class="score">5.6</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43197826/" target="_blank" rel="noopener">Hierarchical community structure of the adult Drosophila connectome reveals conserved circuit archetypes.</a></div>
+  <div class="title-cn">成年果蝇连接组的层级社群结构揭示保守的回路原型</div>
+  <div class="one-line">为理解神经回路的功能模块化组织原理，作者采用嵌套随机块模型分析成年果蝇全脑连接组，发现约1500个精细社群具有空间紧凑性和功能特异性，并通过数据驱动聚类将社群归纳为45种基于空间、功能和分子特征的&#x27;原型&#x27;，为解析昆虫大脑的结构性功能组织提供了统计网络学框架。</div>
+  
+  <div class="meta">Science advances · 2026-12-16</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Betzel R, Del Rio O, Labora N, Dvali S, Larsen B, Lynn CW, Misic B, Parkes L, Sporns O, Tervo-Clemmens B, Puxeddu MG, Seguin C</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1126/sciadv.aef8956">10.1126/sciadv.aef8956</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43197826/">https://pubmed.ncbi.nlm.nih.gov/43197826/</a></div><div class="d-block keywords">命中关键词：brain, Drosophila</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为果蝇全脑连接组分析，虽涉及神经回路模块化与保守性，但缺乏跨物种比较或演化视角，未使用单细胞转录组学方法。</div><div class="d-block"><span class="lbl">背景：</span>连接组学旨在通过映射神经元间的突触连接来理解神经系统的结构与功能关系。社群检测是网络科学中揭示模块化组织的重要方法，但以往研究多集中于宏观脑区或粗粒度网络，缺乏对神经元尺度精细社群结构的系统分析。果蝇作为神经科学的经典模式生物，其全脑连接组的完成为研究神经回路的层级组织提供了前所未有的机会。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者使用嵌套随机块模型（nested stochastic blockmodels）对成年果蝇全脑连接组进行社区检测分析，识别多层级社群结构。随后采用数据驱动聚类方法，基于空间位置、功能特性和分子标记将精细社群归类为功能原型（archetypes），并结合神经解剖学特征进行验证。</div><div class="d-block"><span class="lbl">研究结果：</span>研究发现成年果蝇脑内约1500个最精细尺度的社群，其中大多数具有空间紧凑性、同配性并与已知生物学特征一致。然而在视叶和视觉处理通路中存在例外：存在非同配且空间共定位的社群。进一步聚类分析识别出45种功能原型，这些原型作为模块化构建单元，组合形成更大、功能更多样的社群。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究建立了从连接组数据中提取层级化功能原型的方法论框架，揭示了果蝇神经回路组织的模块化规律。尽管研究局限于单一物种且未直接涉及演化比较，但其关于&#x27;回路原型&#x27;（circuit archetypes）保守性的讨论可为跨物种神经回路比较研究提供参考，统计网络模型方法也可能应用于未来跨物种连接组比较。</div><div class="d-block"><span class="lbl">中文全摘要：</span>连接组社群结构支持功能特化、适应性和高效布线，但神经元尺度的社群结构知之甚少。作者用嵌套随机块模型分析成年果蝇全脑连接组，发现约1500个精细社群多具有空间紧凑性、同配性并与生物学特征对齐；视叶和视觉通路中存在非同配社群。通过数据驱动聚类将社群归纳为45种基于空间、功能和分子属性的&#x27;原型&#x27;，揭示大型功能多样社群的模块化构建单元，推进了对果蝇脑结构与功能组织的理解。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The connectome community structure supports functional specialization, adaptability, and cost-efficient wiring. However, little is known about communities in connectomes mapped at the neuronal scale. We analyze a whole-brain Drosophila adult connectome using nested stochastic blockmodels to uncover its community structure. Most of the ∼1500 fine-scale communities-the smallest, and best resolved level of the hierarchy-are spatially compact, assortative, and aligned with biological features. Nonetheless, we find evidence of nonassortative communities, spatially colocalized within the optic lobe and vision-processing pathways. Seeking &quot;functional primitives&quot;-small circuits with narrow feature profiles-we use data-driven clustering to group communities into 45 archetypes based on their spatial, functional, and molecular properties, revealing modular building blocks from which larger, functionally diverse communities are composed. This work advances our understanding of structural and functional organization of the fruit fly brain and highlights the value of statistical network models in interpreting nanoscale connectomes.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aef8956&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aef8956&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aef8956&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aef8956&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aef8956&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aef8956&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aef8956&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aef8956&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aef8956&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 2</span><span class="badge b-important">Important</span><span class="score">5.56</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42615433/" target="_blank" rel="noopener">A proteomic investigation of forebrain regeneration in the leopard gecko (Eublepharis macularius).</a></div>
+  <div class="title-cn">豹纹守宫前脑再生的蛋白质组学研究</div>
+  <div class="one-line">为揭示蜥蜴脑损伤后再生的分子机制，作者对亚成年豹纹守宫前脑进行蛋白质组学分析，通过神经毒素3-乙酰吡啶诱导损伤并结合LC-MS/MS技术，发现损伤后差异表达的蛋白涉及细胞死亡、免疫激活和神经发生，且30天后蛋白质组趋于恢复，为爬行动物脑再生研究提供了蛋白质组资源。</div>
+  
+  <div class="meta">Developmental dynamics : an official publication of the American Association of Anatomists · 2026-08-19</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Noble AI, Payne SL, Vickaryous MK</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1002/dvdy.70181">10.1002/dvdy.70181</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42615433/">https://pubmed.ncbi.nlm.nih.gov/42615433/</a></div><div class="d-block keywords">命中关键词：brain development, neurogenesis, brain, neuron</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文虽涉及爬行动物神经再生，但为蛋白质组学研究，无单细胞技术、无跨物种比较、无演化视角，仅具有限参考价值的资源性工作。</div><div class="d-block"><span class="lbl">背景：</span>反应性神经发生指损伤后替换丢失或受损神经元的能力，已在多种蜥蜴中报道，但其分子机制 largely unknown。豹纹守宫作为一种具有显著组织再生能力的爬行动物模型，为研究脑再生提供了独特系统。目前缺乏针对蜥蜴脑损伤后再生过程的系统分子研究，蛋白质组学方法可弥补这一空白。</div><div class="d-block"><span class="lbl">研究方法：</span>作者选取亚成年豹纹守宫，设置对照组（未处理）和3-乙酰吡啶（3-AP）处理组诱导损伤，采用液相色谱-串联质谱（LC-MS/MS）技术对前脑（包括内侧和背内侧皮质、隔核及邻近组织）进行蛋白质组学分析，比较发育阶段、损伤后及再生过程中的蛋白质表达变化。</div><div class="d-block"><span class="lbl">研究结果：</span>研究发现未处理守宫在一个月龄期内前脑蛋白质组存在发育驱动的变化；3-AP处理后，与细胞死亡、免疫激活和神经发生相关的蛋白质差异表达；损伤后30天，前脑蛋白质组向年龄匹配的对照组恢复，表明结构再生伴随与哺乳动物脑发育和修复相关蛋白的差异表达。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究提供了豹纹守宫前脑再生的蛋白质组资源，提示爬行动物脑再生与哺乳动物脑发育修复蛋白的关联，为未来神经发生的进化研究奠定基础。然而，研究局限于单一物种的蛋白质组学描述，未涉及细胞类型解析、基因调控网络或跨物种比较。</div><div class="d-block"><span class="lbl">中文全摘要：</span>蜥蜴的反应性神经发生机制尚不清楚。本研究对亚成年豹纹守宫前脑进行蛋白质组学分析，发现一个月龄期内存在发育驱动的蛋白质组变化；神经毒素3-乙酰吡啶诱导损伤后，差异表达蛋白涉及细胞死亡、免疫激活和神经发生，30天后蛋白质组趋于恢复正常，为哺乳动物脑发育和修复相关蛋白的进化研究提供资源。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The ability to replace lost or damaged neurons following an injury is termed reactive neurogenesis. Although reactive neurogenesis has been reported in several lizard species, the molecular mechanisms underlying this response remain largely unknown. Here, we investigate ontogenetic, injury-, and regeneration-associated proteomic changes to the forebrain of subadult leopard geckos (Eublepharis macularius), focusing on an area of the cerebral hemispheres that includes the medial and dorsomedial cortices, septum, and neighboring tissues. Among control (untreated) geckos, the proteome of the forebrain changes during a one-month period, providing evidence of an ontogenetically driven proteomic shift. To initiate reactive neurogenesis, we administered the neurotoxin 3-acetylpyridine (3-AP). Using liquid chromatography-tandem mass spectrometry, we found that 3-AP induces differential expression of proteins associated with cell death, immune activation, and neurogenesis. However, by 30 days post-injury, the proteomic profile of the forebrain was returning toward that of age-matched controls. Our findings demonstrate that structural regeneration of the gecko forebrain is associated with the differential expression of proteins involved in brain development and repair in mammals and provides a resource for future evolutionary studies of neurogenesis.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1002/dvdy.70181&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1002/dvdy.70181&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1002/dvdy.70181&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1002/dvdy.70181&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1002/dvdy.70181&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1002/dvdy.70181&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1002/dvdy.70181&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1002/dvdy.70181&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1002/dvdy.70181&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 3</span><span class="badge b-relate">Relate</span><span class="score">4.96</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43197827/" target="_blank" rel="noopener">Thalamocortical constraints on areal connectivity in the developing human brain.</a></div>
+  <div class="title-cn">发育中人类大脑丘脑-皮层约束对区域连接性的影响</div>
+  <div class="one-line">为探究丘脑发育如何影响皮层网络的形成，作者整合神经影像、死后基因表达数据和网络建模技术，发现丘脑核团成熟时间与丘脑-皮层连接的空间范围及新生儿皮层枢纽的空间分布相关，但研究仅局限于人类单一物种，未涉及跨物种比较或细胞类型水平的演化分析。</div>
+  
+  <div class="meta">Science advances · 2026-12-16</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Oldham S, Yang JY, Lautarescu A, Bonthrone AF, Cruddas J, Tournier JD, Batalle D, Ball G</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1126/sciadv.aeh3375">10.1126/sciadv.aeh3375</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43197827/">https://pubmed.ncbi.nlm.nih.gov/43197827/</a></div><div class="d-block keywords">命中关键词：brain</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦于人类丘脑-皮层发育的宏观神经影像学，缺乏跨物种比较或演化视角，且未使用单细胞转录组技术，与该研究者核心的跨物种细胞类型演化研究方向相距较远。</div><div class="d-block"><span class="lbl">背景：</span>丘脑作为皮层发育和功能的关键调节中枢，其核团在妊娠期逐步分化并建立精确的皮层连接。理解丘脑成熟时间与皮层网络涌现之间的关系，对于揭示人脑发育的基本规律具有重要意义。然而，现有研究多聚焦于单一物种的宏观尺度，缺乏跨物种的细胞类型和演化比较。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者整合多模态神经影像数据（如MRI）、死后人脑基因表达数据（可能来自Allen Brain Atlas等数据库）以及网络建模方法，构建丘脑-皮层连接的时空发育模型，并分析丘脑核团成熟时间与皮层连接模式的关联。</div><div class="d-block"><span class="lbl">研究结果：</span>研究发现妊娠中期丘脑核团转录组成熟估计与丘脑-皮层连接的空间范围一致，且与传入纤维的发育顺序相符。高级丘脑核团虽然连接范围更广，但并不优先靶向高度数枢纽；相反，连接距离和丘脑成熟时间的相对关系共同预测了新生儿皮层枢纽的空间分布。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究为理解人类丘脑-皮层发育的时空规律提供了多模态证据，强调了连接距离和发育时间在皮层网络组织中的作用。然而，研究完全局限于人类单一物种的宏观尺度，未涉及细胞类型水平的解析，也缺乏跨物种比较或演化视角，对该研究者核心的细胞类型演化和比较单细胞图谱研究参考价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>丘脑在皮层发育、组织和功能中起核心作用。丘脑核团在妊娠期获得不同分子身份，初级中继核先于高级核团成熟。丘脑传入纤维以精确顺序支配皮层板，其紊乱会改变功能。近期模型提出丘脑对初级皮层的输入约束了更广泛皮层网络的发育。本研究结合神经影像、死后基因表达数据和网络建模，发现妊娠中期丘脑核团成熟的转录组估计与丘脑-皮层连接的空间范围一致，但高级核团虽连接更广泛，却并不优先靶向高度数枢纽，而是与连接距离和成熟时间共同预测皮层枢纽分布。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The thalamus plays a central role in cortical development, organization, and function. Thalamic nuclei acquire distinct molecular identities during gestation, with first-order relays maturing before higher-order nuclei. Thalamic afferents innervate the cortical plate in a precise order, disruptions to which alter function. Recent models propose that thalamic input to the primary cortex constrains development of wider cortical networks, promoting the formation of highly connected hubs in the association cortex. We combine neuroimaging, postmortem gene expression data, and network modeling to examine how thalamic maturation relates to the emergence of cortical networks during gestation. Transcriptomic estimates of thalamic nucleus maturation at midgestation align with the spatial extent of thalamocortical connectivity and with proposed developmental sequences of afferent outgrowth. While later-maturing, higher-order nuclei connect more widely across the cortex, they do not preferentially target high-degree hubs. Instead, our findings are consistent with a framework in which wiring distance and the relative timing of thalamic maturation jointly predict the spatial distribution of neonatal cortical hubs.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeh3375&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeh3375&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeh3375&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeh3375&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeh3375&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeh3375&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeh3375&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeh3375&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeh3375&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 4</span><span class="badge b-relate">Relate</span><span class="score">4.7</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42616773/" target="_blank" rel="noopener">Regulatory logic of neuronal differentiation in the Drosophila visual system.</a></div>
+  <div class="title-cn">果蝇视觉系统神经元分化的调控逻辑</div>
+  <div class="one-line">为揭示终端选择因子转录因子（tsTFs）如何建立神经元身份特异性，作者对果蝇视叶发育四个阶段进行单细胞RNA和ATAC联合测序，鉴定超过250种细胞类型，构建基因调控网络，发现相同效应基因在不同神经元中由不同tsTF组合通过 distinct 增强子调控，揭示神经元身份特化是一个多步骤、多层次的调控程序。</div>
+  
+  <div class="meta">Proceedings of the National Academy of Sciences of the United States of America · 2026-08-25</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Treese M, Chen YC, Tyree A, Coyne R, Lake C, Tabi OB, Rajesh R, Chen YD, Hassan H, Li H, Desplan C, Özel MN</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1073/pnas.2614314123">10.1073/pnas.2614314123</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42616773/">https://pubmed.ncbi.nlm.nih.gov/42616773/</a></div><div class="d-block keywords">命中关键词：neurogenesis, neuron, Drosophila</div><div class="d-block"><span class="lbl">推荐理由：</span>该研究虽涉及果蝇视觉系统的单细胞多组学图谱构建与基因调控网络分析，但完全局限于单一物种内发育机制，缺乏跨物种比较、演化视角或细胞类型同源性分析，不符合该研究者核心的演化与比较研究方向。</div><div class="d-block"><span class="lbl">背景：</span>神经元类型的多样性是神经系统复杂功能的基础，其身份特化由特定转录因子组合控制。终端选择因子转录因子（tsTFs）被认为在神经元终末分化中起关键作用，但tsTF组合如何在发育过程中被建立、同一TF如何在不同时期和细胞类型中发挥不同功能，以及它们如何通过增强子协调下游分化程序，仍缺乏系统性的机制理解。果蝇视觉系统因其细胞类型丰富性和遗传可操作性，是研究这一问题的理想模型。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者对果蝇视叶发育的四个阶段（L3幼虫期、蛹期24小时、48小时和成虫期）进行单细胞RNA测序（scRNA-seq）和ATAC-seq联合分析；基于联合聚类鉴定细胞类型并构建跨阶段和细胞类型的基因调控网络；通过顺式调控元件分析表征神经元增强子特征；利用差异可及性分析推断tsTFs的调控逻辑。</div><div class="d-block"><span class="lbl">研究结果：</span>研究鉴定出果蝇视叶中超过250种 distinct 细胞类型，揭示神经元增强子具有共同的顺式调控特征，包括特定模序富集和染色质可及性模式。发现许多神经元基因具有细胞类型特异性和阶段特异性增强子，tsTFs、全神经元转录因子和蜕皮激素响应转录因子在这些增强子上协同作用。关键发现是相同的效应基因在不同神经元中常由不同的tsTF组合通过 distinct 增强子调控；tsTF编码在新生神经元的短暂关键时期内建立，且神经母细胞的 temporal patterning TFs 被再利用为tsTFs时，它们通过完全独立的增强子受调控。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究建立了果蝇视觉系统发育的单细胞多组学图谱，提出了神经元身份特化的&quot;多步骤调控程序&quot;模型，即同一转录因子在不同发育步骤和细胞类型中执行不同的调控编码。这一发现为理解神经系统细胞类型多样性的分子基础提供了重要框架，对比较不同物种神经元分化机制具有潜在参考价值。然而，该研究完全局限于单一物种内部，未涉及跨物种比较或演化分析。</div><div class="d-block"><span class="lbl">中文全摘要：</span>终端选择因子转录因子组合被认为建立和维持神经系统中众多细胞类型的独特身份，但其如何被指定以及如何协调类型特异性分化程序仍不清楚。研究对果蝇视叶发育四个阶段进行单细胞RNA和ATAC测序，鉴定超过250种细胞类型，表征神经元增强子的共同顺式调控特征，并推断跨细胞类型和阶段的基因调控网络。发现相同效应基因常由不同tsTF组合通过 distinct 增强子在不同神经元中调控；tsTF编码在新生神经元的关键短暂时期内建立，且当神经母细胞 temporal patterning TFs 被再利用为tsTFs时，它们通过独立的增强子调控。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Combinations of terminal selector transcription factors (tsTFs) are thought to establish and maintain the unique identities of the numerous cell types found in nervous systems. However, it remains largely unclear how tsTF combinations are specified during development and how they then coordinate the type-specific differentiation programs of each neuron. To investigate these regulatory mechanisms, we performed simultaneous single-cell RNA and ATAC (assay for transposase-accessible chromatin) sequencing on the Drosophila optic lobes at four stages of their development and identified over 250 distinct cell types. We characterized the common cis-regulatory features of neuronal enhancers and performed comprehensive inference of gene regulatory networks across cell types and stages. Our results reveal cell type- and stage-specific enhancers of many neuronal genes and the cooperative actions of tsTFs, pan-neuronal and ecdysone-responsive TFs on these enhancers. We show that the same effector genes are often regulated by different tsTF combinations acting through distinct enhancers in different neurons. During neurogenesis, tsTF codes are established within a brief critical period in newborn neurons, often through cell type-specific enhancers that are not accessible in their progenitors. Accordingly, when neuroblast temporal patterning TFs are reutilized as tsTFs in neurons, they are regulated independently through separate enhancers. Therefore, neuronal identity specification and differentiation is a multistep regulatory program, wherein the same TFs enact distinct regulatory codes at different steps and across cell types.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2614314123&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2614314123&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2614314123&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2614314123&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2614314123&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2614314123&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2614314123&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2614314123&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2614314123&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 5</span><span class="badge b-relate">Relate</span><span class="score">4.55</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42616866/" target="_blank" rel="noopener">Topological mixing and irreversibility in animal chromosome evolution.</a></div>
+  <div class="title-cn">动物染色体演化中的拓扑混合与不可逆性</div>
+  <div class="one-line">为理解动物染色体同源关系如何在数亿年中持续存在，作者开发了多尺度流形表示的&#x27;演化基因组拓扑学&#x27;方法，对19个门4454个物种的5821个染色体级别基因组进行分析，发现染色体融合、巩固和解离等不可逆基因组变化使不同支系处于基因组架构空间的不同区域，这些混合状态的渐进积累对包括关键发育基因座在内的广泛基因产生长期影响。</div>
+  
+  <div class="meta">Science advances · 2026-08-21</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Schultz DT, Blümel A, Destanović D, Sarigol F, Simakov O</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1126/sciadv.adz5561">10.1126/sciadv.adz5561</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42616866/">https://pubmed.ncbi.nlm.nih.gov/42616866/</a></div><div class="d-block keywords">命中关键词：ancestral, Genome evolution</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦于动物染色体演化的拓扑结构与不可逆性，虽涉及大规模跨物种比较基因组学，但核心关切为核型演化与基因组架构，而非研究者关注的神经系统、细胞类型或基因调控网络演化。</div><div class="d-block"><span class="lbl">背景：</span>动物染色体同源性能在数亿年中持续存在，但融合、易位等染色体变化的频率、速度和生物学影响仍不清楚。理解这些大规模基因组架构变化如何塑造基因调控和生物体演化是基因组学的核心问题之一。</div><div class="d-block"><span class="lbl">研究方法：</span>作者开发了&#x27;演化基因组拓扑学&#x27;方法，通过多尺度流形表示泛动物基因组同源性，整合5821个染色体级别基因组数据，涵盖19个门4454个物种；该方法同时捕获染色体水平和亚染色体水平的组织结构。</div><div class="d-block"><span class="lbl">研究结果：</span>研究发现29个祖先动物连锁群的所有406种成对融合已在后生动物基因组多样性中被采样，但染色体内的完整组合潜能远未探索；染色体巩固、解离和融合-混合等不可逆基因组变化使不同支系处于基因组架构空间的不同区域；这些混合状态在基因组尺度上的渐进积累导致动物基因组演化的分歧路径，并对广泛基因（包括关键发育基因座）产生长期影响。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究建立了连接微观基因组变化与宏观演化后果的定量框架，为理解动物基因组架构的演化规律提供了新视角，并揭示了染色体水平变化对基因调控的潜在深远影响。</div><div class="d-block"><span class="lbl">中文全摘要：</span>动物染色体同源关系可持久存在数亿年，尽管经历融合与易位。这些变化的频率、速度和影响仍不清楚。作者开发多尺度流形表示的泛动物基因组同源性方法，比较19门4454物种的5821个染色体级别基因组，发现29个祖先动物连锁群的406种成对融合已被后生动物基因组多样性所采样，但染色体内的完整组合潜能远未探索；不可逆的基因组变化（特别是染色体巩固、解离和融合-混合）使支系处于基因组架构空间的不同区域，这些混合状态的渐进积累导致动物基因组演化的分歧路径，并对包括关键发育基因座在内的广泛基因产生持久影响。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Animal chromosome homology can persist over hundreds of millions of years, despite fusions and translocations. The frequency, pace, and impact of these changes remain unclear. We develop a multiscale manifold representation of pan-animal genome homology to compare 5821 chromosome-scale genomes across 19 phyla and 4454 species. This &quot;evolutionary genome topology&quot; approach simultaneously captures chromosomal and subchromosomal organization. We find that while all 406 pairwise fusions of 29 ancestral animal linkage groups have been sampled by metazoan genome diversity, the full combinatorial potential within chromosomes remains far from explored. Our approach shows that irreversible genomic changes, caused in particular by chromosomal consolidation, dissociation, and fusion-with-mixing, place clades in distinct regions of genome architecture space. Progressive accumulation of these mixed states across genomic scales contributes to the diverging paths of animal genome evolution and has a long-lasting impact on a broad range of genes, including key developmental loci.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.adz5561&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.adz5561&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.adz5561&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.adz5561&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.adz5561&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.adz5561&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.adz5561&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.adz5561&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.adz5561&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 6</span><span class="badge b-relate">Relate</span><span class="score">4.14</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43159279/" target="_blank" rel="noopener">Neurotrophin-3 produced by motor neurons non-cell autonomously regulates the development of pre-motor interneurons in the mouse developing spinal cord.</a></div>
+  <div class="title-cn">运动神经元产生的神经营养因子-3非细胞自主性地调控小鼠发育中脊髓前运动中间神经元的发育</div>
+  <div class="one-line">为揭示脊髓运动回路形成的非细胞自主性调控机制，作者以小鼠为模型，通过条件性基因敲除和谱系追踪技术，发现运动神经元中Onecut转录因子通过调控Neurotrophin-3的分泌，非细胞自主性地影响前运动中间神经元的分化和定位，阐明了运动回路组装中的一种新型分子协调机制。</div>
+  
+  <div class="meta">eLife · 2026-12-09</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Angla Navarro A, Dominguez-Bajo A, Toch M, Francius C, Hidalgo-Figueroa M, Zhang J, Finet M, Schakman O, Martin M, Mu X, Rezsohazy R, Gofflot F, Clotman F</div><div class="d-block meta">DOI: <a href="https://doi.org/10.7554/eLife.110788">10.7554/eLife.110788</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43159279/">https://pubmed.ncbi.nlm.nih.gov/43159279/</a></div><div class="d-block keywords">命中关键词：neuron</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为单一物种（小鼠）的脊髓运动回路发育机制研究，聚焦于神经发育的分子细节，缺乏演化视角、跨物种比较或单细胞组学方法，与该研究者核心的演化比较和图谱构建方向关联较弱。</div><div class="d-block"><span class="lbl">背景：</span>多细胞生物发育需要细胞自主遗传程序与非细胞自主性过程的精密配合，后者协调不同细胞群体的增殖、命运决定、存活、定位和相互作用。神经系统发育中，非细胞自主性机制调控神经元命运、存活、分布、轴引导和连接，但脊髓运动回路形成中的具体分子机制仍大多未知。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者利用Onecut转录因子条件性敲除小鼠模型，特异性消除脊髓运动神经元中的Onecut功能；结合免疫组织化学、原位杂交和细胞谱系追踪技术，分析前运动中间神经元群体的分化状态和空间分布；通过分子筛选鉴定Neurotrophin-3作为候选效应分子，并验证其调控关系。</div><div class="d-block"><span class="lbl">研究结果：</span>运动神经元中Onecut因子的条件性失活导致前运动中间神经元群体的分化和定位异常；Neurotrophin-3被鉴定为受Onecut调控、由运动神经元分泌的关键因子；该因子非细胞自主性地调控前运动中间神经元的产生和分布，构成运动回路组装中的新型协调机制。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究阐明了脊髓运动回路发育中的一种非细胞自主性调控机制，为理解神经回路组装的分子协调提供了新见解。然而，该工作局限于单一脊椎动物模型（小鼠），未涉及跨物种比较、演化分析或单细胞组学方法，对演化神经生物学和比较细胞类型研究的直接参考价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>神经系统发育依赖细胞自主与非细胞自主性过程的协同。尽管脊髓运动回路形成涉及类似机制，分子细节尚不清楚。本研究发现，运动神经元中Onecut转录因子调控Neurotrophin-3的产生，后者非细胞自主性地调控前运动中间神经元的分化和空间分布，揭示了运动回路组装的分子协调机制。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The development of multicellular organisms requires proper interplays between cell-autonomous genetic programs controlled by combinations of transcription factors that regulate the differentiation of distinct cell populations and non-cell autonomous processes that coordinate the proliferation, the fate, the survival, the respective location, and the proper interactions of these populations. During the development of the nervous system, non-cell autonomous mechanisms determine neuronal fate, survival, distribution, axon guidance, and connectivity. Although similar processes are suggested to be at work in the formation of spinal motor circuits, the molecular mechanisms involved remain mostly elusive. Here, we provide evidence that the Onecut transcription factors regulate a non-cell autonomous mechanism that modulates pre-motor interneuron (IN) development. We show that conditional inactivation of the Onecut factors in spinal motor neurons (MNs) affects the differentiation and the positioning of pre-motor IN populations. We identify that Neurotrophin-3 produced by MNs under the control of the Onecut factors non-cell autonomously regulate the production and the distribution of pre-motor IN populations. Thus, we elucidated one of the non-cell autonomous mechanisms that coordinate the formation of the spinal motor circuits.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.110788&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.110788&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.110788&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.110788&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.110788&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.110788&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.110788&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.110788&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.7554/eLife.110788&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 7</span><span class="badge b-relate">Relate</span><span class="score">3.82</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43161455/" target="_blank" rel="noopener">Limb cell-fate commissioning is guided by widespread coordinated genome detachment from the nuclear lamina.</a></div>
+  <div class="title-cn">广泛的基因组与核纤层协调解离指导肢体细胞命运决定</div>
+  <div class="one-line">为探究细胞命运决定过程中基因表达程序如何在三维核空间内协调组织，作者开发了可在器官发生过程中同时追踪核纤层关联域和单细胞转录的小鼠转基因平台，发现早期肢体祖细胞中数百个基因调控域同步从核纤层释放，且该现象先于谱系特异性基因激活，揭示了三维染色质重构对细胞命运决定的 priming 作用。</div>
+  
+  <div class="meta">Nature genetics · 2026-12-09</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Chudzik K, Guerreiro I, Kefalopoulou S, Abraham A, Schindler M, Ringel A, Nicodemi M, Solovei I, Chiariello AM, Mundlos S, Kind J, Robson MI</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1038/s41588-026-02818-1">10.1038/s41588-026-02818-1</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43161455/">https://pubmed.ncbi.nlm.nih.gov/43161455/</a></div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦小鼠肢体发育中的染色质三维结构调控，虽涉及单细胞技术和基因组组织，但无跨物种比较、无神经系统/脑相关内容，与研究者核心方向差异较大。</div><div class="d-block"><span class="lbl">背景：</span>基因表达程序在多个尺度上受到调控，从转录因子结合到三维染色质组织，但分散于核内的众多基因座如何在空间上协调其调控状态以实现细胞命运决定，仍是未解难题。核纤层作为基因沉默的重要核区室，其关联域的动态变化与发育过程中的基因激活密切相关，但系统性、单细胞水平的时空动态仍缺乏研究。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者构建了可同步标记核纤层关联域（LADs）和进行单细胞RNA测序的转基因小鼠平台，实现在体器官发生过程中的单细胞追踪。结合单细胞多组学分析，系统检测肢体发育过程中核纤层-染色质相互作用的时空动态变化，并利用基因组编辑技术验证拓扑关联结构域（TAD）边界的功能。</div><div class="d-block"><span class="lbl">研究结果：</span>研究发现数百个基因调控域在早期肢体祖细胞中同步从核纤层释放，该过程与关键转录因子结合位点的染色质开放同步发生。重要的是，核纤层解离早于谱系特异性基因的实际激活，提示其对基因表达具有 priming 作用。此外，TAD边界有效阻止了核纤层释放向邻近区域的异常扩散，维持了基因调控的精确性。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究揭示了发育过程中三维基因组重构如何通过核纤层解离来&#x27;解锁&#x27;基因表达程序，为理解细胞命运决定的表观遗传调控机制提供了新视角。然而，该工作局限于单一物种（小鼠）的肢体发育系统，未涉及跨物种比较或神经系统相关研究。</div><div class="d-block"><span class="lbl">中文全摘要：</span>基因表达程序受多层次基因组调控，但其在核内的空间协调机制尚不明确。本研究通过转基因小鼠平台，发现早期肢体祖细胞中大量基因座同步从核纤层释放，与关键转录因子结合位点的染色质开放同步，且该释放先于谱系特异性基因激活，提示其对基因表达的 priming 作用；拓扑关联结构域边界阻止该释放向邻近区域扩散。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Gene expression programs guide cell fate and are controlled across genomic scales, from transcription factor binding to 3D chromatin organization. Yet, how these programs are spatially coordinated across many genes dispersed throughout the nucleus remains unresolved. Here we show that extensive, coordinated repositioning of loci away from the repressive nuclear lamina primes genes for future cell-fate specification in limb development. We developed a transgenic mouse platform to simultaneously track lamina-associated domains and transcription in single cells across tissues during organogenesis. We find hundreds of gene regulatory domains synchronously release the lamina in early limb progenitors, coinciding with chromatin opening at key transcription factor binding sites. Crucially, this genome-lamina release precedes lineage-specific gene activation, suggesting that it primes loci for future expression. Moreover, topologically associating domain boundaries prevent lamina release from inappropriately spreading to neighboring regions. Our findings reveal how chromatin is progressively reorganized across multiple scales to &#x27;unlock&#x27; gene expression programs and coordinate cell-fate decisions.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41588-026-02818-1&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41588-026-02818-1&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41588-026-02818-1&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41588-026-02818-1&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41588-026-02818-1&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41588-026-02818-1&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41588-026-02818-1&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41588-026-02818-1&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1038/s41588-026-02818-1&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 8</span><span class="badge b-relate">Relate</span><span class="score">3.05</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.09.772602" target="_blank" rel="noopener">Shared and unique type I IFN responses across organs and single cells in mice</a></div>
+  <div class="title-cn">小鼠器官及单细胞水平I型干扰素应答的共性与特异性</div>
+  <div class="one-line">为系统评估I型干扰素（IFN）在体动物中的组织与细胞特异性应答，作者对10个小鼠器官的68例样本进行bulk RNA-seq，并对12例肝肺样本的逾108,000个细胞进行scRNA-seq，发现IFN诱导存在跨器官共享核心程序但强度与协调性各异，肝脏和心脏贡献主要差异；肝内肝细胞IFN应答存在个体差异但无区带特异性，肺内24种细胞类型IFN应答广度差异显著，5种肺泡相关细胞类型共享核心程序但单个基因诱导幅度不同，为理解IFN的系统性免疫调节提供了体内单细胞图谱。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-10</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Ortiz, M. E.; Wells, A. I.; Caballero Van Dyke, M. C.; Schoggins, J. W.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.09.772602">10.64898/2026.12.09.772602</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.09.772602">https://www.biorxiv.org/content/10.64898/2026.12.09.772602</a></div><div class="d-block keywords">命中关键词：scRNA-seq</div><div class="d-block"><span class="lbl">推荐理由：</span>该研究为小鼠单一物种免疫应答图谱，虽涉及单细胞转录组学，但聚焦IFN免疫反应而非神经系统，缺乏演化比较视角，与研究者核心方向关联较弱。</div><div class="d-block"><span class="lbl">背景：</span>I型干扰素（IFNs）通过诱导转录反应促进抗病毒、抗增殖和适应性免疫应答，但其在小鼠活体主要器官间及器官内单个细胞水平的系统性比较研究尚缺乏。已有研究在多种细胞类型和物种中分析了IFN诱导基因库，但缺乏跨器官和器官内单细胞水平的系统性比较。</div><div class="d-block"><span class="lbl">研究方法：</span>作者采用bulk RNA-seq分析10个小鼠器官的68例样本（含对照和IFN处理组），并对12例肝肺样本进行scRNA-seq，获得超过108,000个细胞的单细胞转录组数据。通过比较分析鉴定跨器官共享及特异的IFN应答基因程序，评估基因诱导的广度、幅度和协调性。</div><div class="d-block"><span class="lbl">研究结果：</span>IFN诱导存在跨器官共享的核心转录程序，但不同器官在应答广度、幅度和基因诱导协调性上存在差异，心脏和肝脏贡献主要差异。肝脏scRNA-seq显示单个肝细胞IFN应答存在变异，但肝小叶区带间协调应答相似，无区带特异性差异基因。肺scRNA-seq揭示24种细胞类型IFN应答广泛变异，每群细胞诱导基因数从不足100到逾1,000个；5种肺泡相关细胞类型共享高度相关的核心IFN基因程序，但单个基因诱导幅度差异显著。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究提供了活体动物中IFN应答的体内单细胞图谱，揭示了共享和独特的IFN应答模式，为理解系统性免疫调节的细胞和组织特异性机制提供了资源。然而，该研究仅限于单一模式物种（小鼠），未涉及跨物种比较或神经系统，对演化和神经发育研究的直接参考价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>I型干扰素（IFNs）诱导的转录反应促进抗病毒、抗增殖和适应性免疫反应。作者通过bulk RNA-seq分析10个小鼠器官68例样本，及scRNA-seq分析12例肝肺样本超108,000个细胞，发现IFN诱导跨器官共享核心转录程序，但心脏和肝脏贡献主要差异；肝内单个肝细胞IFN应答存在变异但无区带特异性，肺内24种细胞类型IFN诱导基因数从不足100到逾1,000个，5种肺泡相关细胞类型核心程序高度相关但单个基因诱导幅度差异显著。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Type I Interferons (IFNs) induce a transcriptional response that promotes antiviral, antiproliferative, and adaptive immune responses. IFN-induced gene repertoires have been examined in numerous cell types and species. However, comparative assessment of IFN responses across and within the major organs of a living animal is lacking. Here, we profile systemic IFN responses across 80 samples, including bulk RNA-seq of 68 samples from 10 mouse organs and scRNA-seq of over 108,000 cells from 12 liver and lung samples. IFN induced a shared core transcriptional program across organs, but the breadth, magni-tude, and coordination of gene induction varied, with heart and liver contributing disproportionately to cross-organ differences. In the liver, scRNA-seq revealed variation in IFN responses among individual hepatocytes. However, the coordinated response to IFN was broadly similar across hepatic lobule zones, and no individual genes differed in their induction between zones. Lung scRNA-seq revealed broad varia-tion in IFN responses across 24 cell types, with fewer than 100 to more than 1,000 genes induced per population. Five alveolus-associated cell types exhibited strongly correlated core IFN gene programs but substantial differences in the magnitude of induction of individual genes. Collectively, these data provide an in vivo atlas of shared and unique responses to IFNs across diverse organs and cell types.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772602&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772602&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772602&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772602&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772602&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772602&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772602&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772602&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772602&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 9</span><span class="badge b-relate">Relate</span><span class="score">2.84</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42617082/" target="_blank" rel="noopener">Draft hybrid assembly and annotation of the Drosophila palustris and Drosophila subpalustris genomes.</a></div>
+  <div class="title-cn">果蝇palustris和subpalustris种基因组草图杂交组装与注释</div>
+  <div class="one-line">为支持果蝇quinaria物种群的演化基因组学研究，作者对Drosophila palustris和D. subpalustris进行杂交组装与注释，获得碎片化至近染色体水平的基因组草图，通过全基因组共线性分析和系统基因组学分析揭示quinaria群内部分化时间，为果蝇科基因组演化研究提供数据资源。</div>
+  
+  <div class="meta">G3 (Bethesda, Md.) · 2026-08-19</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Dion W, Washeleski E, Steenwinkel TE, Taylor E, Kokate PP, VanDrie A, Werner T, Goetsch PD</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1093/g3journal/jkag226">10.1093/g3journal/jkag226</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42617082/">https://pubmed.ncbi.nlm.nih.gov/42617082/</a></div><div class="d-block keywords">命中关键词：Drosophila, Genome evolution</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为基因组组装注释技术工作，缺乏跨物种比较、演化发育或细胞类型分析视角，与该研究者核心关注的脑演化及细胞类型同源性研究关联有限。</div><div class="d-block"><span class="lbl">背景：</span>quinaria群果蝇是研究形态多样性、颜色图案发育和取食行为等生态遗传学问题的模式系统。Drosophila palustris和D. subpalustris是该群内近缘种，主要在细微形态和行为特征上存在差异。高质量的基因组资源对于开展该群的比较演化基因组学研究至关重要。</div><div class="d-block"><span class="lbl">研究方法：</span>采用杂交组装策略（结合短读长和长读长测序）构建D. palustris和D. subpalustris的基因组草图，进行重复序列注释和基因注释；通过全基因组共线性分析比较quinaria群内基因组保守性；基于系统基因组学方法推断物种分化时间。</div><div class="d-block"><span class="lbl">研究结果：</span>获得D. palustris碎片化组装（N50=874 Kb）和D. subpalustris近染色体水平组装（N50=27.5 Mbp），组装指标与已发表quinaria群基因组相当；与D. innubila染色体水平组装比较显示，quinaria群基因组间共线性区块中值约1 Mb，受组装连续性影响；系统发育分析估计quinaria群两大分支约17.9百万年前分化，D. palustris与D. subpalustris约1-2百万年前分化。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究提供了两个quinaria群果蝇物种的基因组资源，可用于未来果蝇科内的比较基因组演化研究。然而，该工作聚焦于基因组组装技术本身，未涉及神经系统发育、脑演化、细胞类型或跨物种比较等该研究者关注的核心科学问题。</div><div class="d-block"><span class="lbl">中文全摘要：</span>quinaria群果蝇是生态遗传学研究的重要模式，涵盖形态多样性、颜色图案发育和取食行为等主题。本研究完成D. palustris和D. subpalustris的杂交组装与注释，D. palustris组装碎片化（N50=874 Kb），D. subpalustris达近染色体水平（N50=27.5 Mbp）。通过全基因组共线性分析和系统基因组比较，估计quinaria群两大分支约17.9百万年前分化，两物种约1-2百万年前分化。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Species within the quinaria group of the genus Drosophila are models for ecological genetic studies on topics that include morphological diversity, color pattern development, and feeding behavior. Drosophila palustris and Drosophila subpalustris are closely related members within the quinaria species group that differ primarily in subtle morphological and behavioral traits. To support future evolutionary genomic studies in drosophilids, we completed new draft hybrid assemblies and annotations of the D. palustris and D. subpalustris genomes. We obtained a fragmented assembly for D. palustris (N50 = 874 Kb) and a near chromosome-scale D. subpalustris assembly (N50 = 27.5 Mbp). Assembly contiguity, repeat content, and gene annotation compared well to other published quinaria group genomes. To demonstrate the utility of our hybrid assemblies, we performed whole genome synteny and phylogenomic comparisons within the quinaria clade. When compared to the chromosome-level Drosophila innubila assembly, the median size of syntenic blocks among quinaria group genomes was approximately 1 Mbp, although this estimate was influenced by assembly contiguity. Phylogenomic analyses estimated that the two major branches of the quinaria group diverged ∼17.9 MYA, with D. palustris and D. subpalustris diverging ∼1-2 MYA. We expect that our D. palustris and D. subpalustris assemblies will provide important additions to studies of genome evolution within Drosophilidae.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/g3journal/jkag226&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/g3journal/jkag226&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/g3journal/jkag226&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/g3journal/jkag226&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/g3journal/jkag226&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/g3journal/jkag226&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/g3journal/jkag226&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/g3journal/jkag226&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/g3journal/jkag226&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+<h2 class="section-title">计算生物学</h2>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 10</span><span class="badge b-relate">Relate</span><span class="score">4.19</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42854686/" target="_blank" rel="noopener">Mapping transcriptional responses to cellular perturbations with RNA fingerprinting.</a></div>
+  <div class="title-cn">利用RNA指纹图谱绘制细胞扰动的转录响应。</div>
+  <div class="one-line">为解决如何将新实验的转录响应映射到参考扰动词典以进行因果推断的问题，作者开发了RNA指纹图谱统计框架，从单细胞数据中学习扰动表征并概率性地将查询细胞分配给候选扰集；该框架在基准数据集上实现了单细胞精度的高效分配、全基因组筛选的可扩展性以及组合扰动的解析能力，并在p53调控、药物作用机制和流感感染B细胞异质性等场景中得到验证，为单细胞数据的功能注释提供了通用分析工具。</div>
+  
+  <div class="meta">Cell · 2026-12-10</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Grabski IN, Lee J, Blair JD, Dalgarno C, Mascio I, Bradu A, Knowles DA, Satija R</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1016/j.cell.2026.09.017">10.1016/j.cell.2026.09.017</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42854686/">https://pubmed.ncbi.nlm.nih.gov/42854686/</a></div><div class="d-block"><span class="lbl">推荐理由：</span>单细胞扰动分析方法学工具，可用于跨物种比较中的因果推断，但缺乏演化或神经系统应用场景。</div><div class="d-block"><span class="lbl">背景：</span>单细胞转录组学的发展使得细胞状态的精确描述成为可能，但如何将从观测数据中获得的相关性推断转化为因果性认识仍是关键挑战。遗传和化学扰集实验能够建立明确的因果联系，而构建系统性的扰集词典并将新数据与之匹配，有望为海量的单细胞观测数据提供功能注释和机制解读。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者开发了RNA指纹图谱统计框架，该框架从参考单细胞扰集数据中学习低维扰集表征，进而通过概率模型将查询细胞的转录特征与候选扰集进行匹配。方法设计上注重可扩展性，以支持全基因组规模的CRISPR筛选等大规模数据集，并能够解析组合扰集的复杂效应。</div><div class="d-block"><span class="lbl">研究结果：</span>RNA指纹图谱在多个基准数据集上实现了准确的单细胞分辨率扰集分配，证明了其对全基因组筛选的扩展能力，以及区分组合扰集的独特效果。应用层面，该方法成功识别了核糖体应激下p53的上下文特异性调控因子，表征了药物作用的剂量依赖性机制，并揭示了二次流感感染期间细胞因子驱动的B细胞异质性。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究为单细胞数据的因果功能注释提供了通用计算框架，其技术原理可借鉴于演化神经生物学中的跨物种扰集响应比较。然而，当前应用聚焦于分子与细胞水平的扰集分析，尚未直接涉及神经系统发育、脑演化或跨物种细胞类型同源性的核心科学问题，对该研究者的直接参考价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>单细胞扰动词典可测量细胞对遗传和化学扰集的响应，为观测数据赋予因果解释。本研究引入RNA指纹图谱，一种从单细胞数据中学习扰动表征（&quot;指纹&quot;）并将查询细胞概率性分配给候选扰集的统计框架。基准测试表明该方法具有单细胞精度、全基因组筛选可扩展性及组合扰动解析能力，并在p53调控、药物剂量效应和流感感染B细胞异质性等多样生物学场景中得到应用。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Single-cell perturbation dictionaries measure how cells respond to genetic and chemical perturbations, creating the opportunity to assign causal interpretations to observational data. We introduce RNA fingerprinting, a statistical framework that maps transcriptional responses from new experiments onto reference perturbation dictionaries. RNA fingerprinting learns perturbation representations, or &quot;fingerprints,&quot; from single-cell data, then probabilistically assigns query cells to one or more candidate perturbations. We benchmark on ground-truth datasets, demonstrating accurate assignments at single-cell resolution, scalability to genome-wide screens, and the ability to resolve combinatorial perturbations. We demonstrate broad utility across diverse biological settings: identifying context-specific regulators of p53 under ribosomal stress, characterizing dose-dependent drug mechanisms of action, and uncovering cytokine-driven B cell heterogeneity during secondary influenza infection in vivo. Together, these results establish RNA fingerprinting as a versatile framework for interpreting single-cell datasets by linking cellular states to their underlying perturbations.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cell.2026.09.017&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cell.2026.09.017&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cell.2026.09.017&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cell.2026.09.017&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cell.2026.09.017&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cell.2026.09.017&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cell.2026.09.017&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cell.2026.09.017&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.cell.2026.09.017&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 11</span><span class="badge b-relate">Relate</span><span class="score">3.0</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.09.771118" target="_blank" rel="noopener">Interface mimicry enables proteome-scale interaction discovery and modeling beyond coevolution</a></div>
+  <div class="title-cn">界面模拟实现超越共进化的大规模蛋白质相互作用发现与建模</div>
+  <div class="one-line">为解决缺乏序列共进化信号时蛋白质相互作用（PPI）预测困难的问题，作者开发了基于界面几何和理化模式模拟的MaSIF-mimicry框架，在人类蛋白质组规模上发现PPI，并应用于宿主-病原体跨物种互作和化学诱导相互作用预测，验证了界面相似性作为超越序列同源性的可转移结构信息源的潜力。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-11</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Xiao, S.; Galli, P.; Diaz-Rovira, A. M.; Meng, Y.; Asami, S.; Wei, Y.; Scheck, A.; Ito, S.; Bronstein, M. M.; Thoma, N. H.; Correia, B. E.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.09.771118">10.64898/2026.12.09.771118</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.09.771118">https://www.biorxiv.org/content/10.64898/2026.12.09.771118</a></div><div class="d-block keywords">命中关键词：cross-species</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦蛋白质相互作用预测的计算方法，虽涉及跨物种宿主-病原体互作，但核心为结构生物学工具开发，与该研究者关注的脑演化、细胞类型同源性及单细胞转录组学核心方向无直接关联。</div><div class="d-block"><span class="lbl">背景：</span>蛋白质相互作用（PPI）的预测传统上依赖序列共进化信号，但当蛋白伴侣缺乏显著共进化时，基于序列的方法面临瓶颈。结构生物学领域逐渐认识到，蛋白质结合界面存在可重复利用的局部几何和理化模式，这些模式可能超越序列同源性提供可转移的结构信息。</div><div class="d-block"><span class="lbl">研究方法：</span>作者采用MaSIF-mimicry框架，该框架基于蛋白质表面几何和化学特征深度学习表示，用于识别界面模拟事件；结合蛋白质结构数据库进行人类蛋白质组范围的界面相似性搜索；将预测的界面模拟事件作为结构先验，整合至共折叠预测流程中以改善PPI建模。</div><div class="d-block"><span class="lbl">研究结果：</span>在人类预测相互作用组分析中，发现结构多样的蛋白质在广泛的界面骨架相似度水平上广泛复用相关界面；MaSIF-mimicry框架成功预测了跨物种宿主-病原体相互作用，以及cereblon泛素连接酶与化学配体的诱导性相互作用；基于界面模拟的预测结合构象作为结构先验，显著改善了AlphaFold-Multimer等共折叠方法的预测性能，并实现了对实验验证结合物的高效优先排序。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究确立了界面相似性作为超越序列同源性和共进化的可转移结构信息源，为蛋白质组规模的相互作用发现提供了新范式；方法学上为蛋白质工程、药物设计和病原体宿主相互作用研究提供了通用工具，但其应用层面与演化发育生物学和单细胞组学的直接关联有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>蛋白质相互作用受结合界面几何和理化互补性调控。尽管PPI建模近年进展显著，但缺乏共进化信号的蛋白对仍难以预测。本文应用MaSIF-mimicry框架进行蛋白质组规模的界面模拟分析，发现结构多样的蛋白质在多种界面骨架相似度水平上广泛复用相关界面；进一步应用于跨物种宿主-病原体互作和cereblon泛素连接酶的化学诱导相互作用预测，所得结合构象改善了共折叠预测并优先验证实验结合物。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Protein-protein interactions (PPIs) are governed by geometric and physicochemical complementarity at binding interfaces. Although PPI modeling has advanced significantly in recent years, it remains challenging when protein partners lack coevolutionary signals in their sequences. We reason that this limitation can be addressed by a complementary approach that leverages recurring local geometric and physicochemical patterns at the surface level. Here, we apply MaSIF-mimicry, a previously introduced framework for identifying interface mimicry, to discover PPIs at proteome-scale. Evidence from our analysis of two predicted human interactomes supports this strategy: structurally diverse proteins extensively reused related interfaces across a range of interface-backbone similarity levels. We applied this framework to uncover cross-species host-pathogen interactions and chemically induced interactions with the ubiquitin ligase cereblon. Across these cases, MaSIF-mimicry-derived binding poses provided structural priors that improved co-folding predictions and enabled prioritization of experimentally validated binders. Together, these findings establish interface similarity as a transferable source of structural information for discovering and modeling interactions beyond sequence homology and coevolution.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.771118&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.771118&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.771118&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.771118&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.771118&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.771118&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.771118&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.771118&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.771118&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<h2 class="trend-title">今日推荐文献价值总结</h2>
+<p class="trend-layer">趋势分析层 · 基于今日 Must Read/Important 论文 AI 生成（无则取评分 Top 5）</p>
+<div class="trend-overview">今日推荐文献整体聚焦于神经发育、脑结构与功能及神经再生三大主题，涵盖从分子到系统层面的多层次研究。其中，利用超分子生物材料促进神经发育与功能成熟的工作尤为引人注目，为神经修复提供了创新材料策略；而海马衰老单细胞图谱与果蝇连接组解析则分别在认知衰退机制与脑网络组织原理上取得重要进展。</div>
+<div class="trend-block"><div class="trend-block-title">聚焦方向</div><div class="trend-dir"><span class="trend-dir-no">一是</span>神经发育与修复材料：通过设计富含离子云的超分子生物材料，促进神经元分支成熟与神经信号传导，为神经再生医学开辟新路径</div>
+<div class="trend-dir"><span class="trend-dir-no">二是</span>神经免疫交叉与细胞异质性：利用单细胞与蛋白质组学技术，揭示中枢神经系统中免疫基因的非常规表达及衰老相关细胞状态转变</div>
+<div class="trend-dir"><span class="trend-dir-no">三是</span>脑连接组与类器官模型：从果蝇全脑网络原型的层级解析到人脑类器官的技术演进，推动对神经回路组织与人类神经生物学的跨尺度理解</div></div>
+<div class="trend-block"><div class="trend-block-title">共同趋势</div><div class="trend-text">这些论文共同反映出神经科学研究正加速向单细胞分辨率、时空动态追踪及跨物种比较拓展。单细胞转录组、蛋白质组与连接组学等多组学技术的深度融合成为解析脑复杂性的核心手段；同时，类器官、生物材料等工程化平台的引入，正推动基础研究向转化应用过渡，计算建模与实验验证的结合也日益紧密。</div></div>
+<div class="trend-block"><div class="trend-block-title">对研究者的价值</div><div class="trend-text">这批文献为研究者提供了多维度的切入点：材料科学背景者可关注离子云仿生设计在神经接口中的拓展；从事衰老与认知的研究者可深入挖掘海马神经元状态转变的调控网络；计算神经科学工作者则可借鉴果蝇连接组的社群分析方法。此外，神经免疫交叉领域的非常规发现及爬行动物再生模型的蛋白组资源，均为开辟新研究方向提供了重要线索。</div></div>
+
+<h2 class="submit-title">告诉我你想看什么</h2>
+<p class="submit-layer">提交后次日检索即生效 · 数据保存在本机（127.0.0.1:8710），经 GitHub 同步进入每日流水线</p>
+
+<div class="submit-card">
+  <h3>新增关键词</h3>
+  <p>有想看但没收到的方向？直接填写提交，次日检索即生效。<br>如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）</p>
+  <textarea id="kw-input" rows="2" placeholder="CRISPR 递送, 单细胞测序"></textarea>
+  <button class="submit-btn" id="kw-submit">提交关键词</button><span class="submit-status" id="kw-status"></span>
+</div>
+
+<div class="submit-card">
+  <h3>用文献优化关键词</h3>
+  <p>粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效。</p>
+  <textarea id="papers-input" rows="4" placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+  <button class="submit-btn" id="papers-submit">提交文献</button><span class="submit-status" id="papers-status"></span>
+</div>
+
+<p class="footer">Research Radar · 按日期归档：<a href="../index.html">全部日报列表</a><br>
+反馈数据写入仓库（云端 Worker 优先，本机 127.0.0.1:8710 回退），用于持续优化推荐与关键词权重</p>
+</div>
+
+<script>
+// 优先走 Cloudflare Worker（云端直写仓库），部署前占位符未替换时自动跳过；
+// Worker 不通时回退本机 feedback/server.py（127.0.0.1:8710）。
+var WORKER_URL = 'https://WORKER_URL_PLACEHOLDER.workers.dev';
+var WORKER_KEY = 'APP_KEY_PLACEHOLDER';
+var SERVERS = [];
+if (WORKER_URL.indexOf('PLACEHOLDER') === -1 && WORKER_KEY.indexOf('PLACEHOLDER') === -1) {
+  SERVERS.push({ base: WORKER_URL, key: WORKER_KEY });
+}
+SERVERS.push({ base: 'http://127.0.0.1:8710', key: null });
+var FAIL_HINT = '记录失败：云端与本机反馈服务均不可达（feedback/server.py）';
+
+// pathAndQuery 形如 '/feedback?paper_id=x&rating=good'；依次尝试各服务器，
+// 第一个成功的即返回，全部失败抛错。
+async function send(pathAndQuery) {
+  var lastErr = null;
+  for (var i = 0; i < SERVERS.length; i++) {
+    var s = SERVERS[i];
+    var url = s.base + pathAndQuery + (s.key ? '&k=' + encodeURIComponent(s.key) : '');
+    try {
+      var resp = await fetch(url, { method: 'GET' });
+      if (resp.ok || resp.status === 204) { return resp; }
+      lastErr = new Error('HTTP ' + resp.status);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw (lastErr || new Error('no server'));
+}
+
+// data-url 属性里存的是完整本机 URL，拆出 path+query 以适配多服务器。
+function pathOf(fullUrl) {
+  try {
+    var u = new URL(fullUrl);
+    return u.pathname + u.search;
+  } catch (e) {
+    return fullUrl;
+  }
+}
+
+document.querySelectorAll('.fb-btn').forEach(function (btn) {
+  btn.addEventListener('click', async function () {
+    var row = btn.closest('.fb-row');
+    var status = row.querySelector('.fb-status');
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(btn.dataset.url));
+      row.querySelectorAll('.fb-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录 ✓';
+      status.className = 'fb-status ok';
+      if (btn.dataset.url.indexOf('rating=bad') !== -1) {
+        var card = btn.closest('.card');
+        var rr = card ? card.querySelector('.reason-row') : null;
+        if (rr) { rr.style.display = 'flex'; }
+      }
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+});
+
+function wireReasonBtn(btn) {
+  btn.addEventListener('click', async function () {
+    var rr = btn.closest('.reason-row');
+    var status = rr.querySelector('.reason-status');
+    var url = btn.dataset.url;
+    if (btn.classList.contains('reason-custom')) {
+      var input = rr.querySelector('.reason-input');
+      var text = (input.value || '').trim();
+      if (!text) { status.textContent = '请先填写原因'; status.className = 'fb-status fail'; return; }
+      url = btn.dataset.base + encodeURIComponent(text);
+    }
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(url));
+      rr.querySelectorAll('.reason-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录原因 ✓';
+      status.className = 'fb-status ok';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+}
+document.querySelectorAll('.reason-btn').forEach(wireReasonBtn);
+
+function wireSubmit(btnId, inputId, statusId, path) {
+  var btn = document.getElementById(btnId);
+  if (!btn) { return; }
+  btn.addEventListener('click', async function () {
+    var input = document.getElementById(inputId);
+    var status = document.getElementById(statusId);
+    var text = (input.value || '').trim();
+    if (!text) { status.textContent = '请先填写内容'; status.className = 'submit-status fail'; return; }
+    status.textContent = '提交中…';
+    status.className = 'submit-status pending';
+    try {
+      await send(path + encodeURIComponent(text));
+      status.textContent = '已提交 ✓ 次日检索生效';
+      status.className = 'submit-status ok';
+      input.value = '';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'submit-status fail';
+    }
+  });
+}
+wireSubmit('kw-submit', 'kw-input', 'kw-status', '/keywords?text=');
+wireSubmit('papers-submit', 'papers-input', 'papers-status', '/keyword_papers?ids=');
+</script>
+</body>
+</html>
