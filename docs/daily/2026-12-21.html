@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Literature Intelligence Report · 2026-12-21</title>
+<style>
+  body { font-family: -apple-system, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+         background: #f2f4f8; color: #222; margin: 0; padding: 28px 16px 64px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .subtitle { color: #66788c; font-size: 13px; margin: 0 0 18px; line-height: 1.7; }
+  .overview { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+              border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.7;
+              margin-bottom: 22px; }
+  /* 分区标题（图谱/研究/计算）与图谱质量小字；section-empty 为空分区占位提示 */
+  .section-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px;
+                   padding-bottom: 6px; border-bottom: 1px solid #e3eaf3; }
+  .section-empty { font-size: 13px; color: #98a4b0; margin: 6px 0 16px; }
+  .atlas-info { font-size: 12px; color: #8a97a5; margin: 4px 0; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #e0e5ec; border-radius: 10px;
+          padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(20,40,80,.05); }
+  .card.c-must { border-left: 5px solid #c0392b; }
+  .card.c-important { border-left: 5px solid #e67e22; }
+  .card.c-relate { border-left: 5px solid #8a97a5; }
+  .card-head { font-size: 12px; color: #8a97a5; margin-bottom: 8px; }
+  .rank { font-weight: bold; color: #333; margin-right: 10px; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 10px;
+           color: #fff; font-weight: bold; vertical-align: middle; }
+  .badge.b-must { background: #c0392b; }
+  .badge.b-important { background: #e67e22; }
+  .badge.b-relate { background: #8a97a5; }
+  .score { color: #0b5cad; font-weight: bold; margin-left: 10px; }
+  .title-en { font-size: 16px; font-weight: bold; line-height: 1.5; margin: 6px 0; }
+  .title-en a { color: #112233; text-decoration: none; }
+  .title-en a:hover { color: #0b5cad; text-decoration: underline; }
+  .title-cn { font-size: 14px; color: #555; line-height: 1.6; margin: 2px 0 8px; }
+  .one-line { font-size: 14px; color: #333; line-height: 1.7; margin: 6px 0; }
+  .meta { color: #66788c; font-size: 12px; margin: 4px 0; line-height: 1.7; }
+  .meta a { color: #0b5cad; text-decoration: none; }
+  .keywords { color: #7a6f9b; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #e0e5ec; padding-top: 10px; }
+  details.card-details summary { cursor: pointer; font-size: 13px; color: #0b5cad;
+                                 user-select: none; }
+  .d-block { font-size: 14px; color: #333; line-height: 1.8; margin: 10px 0; }
+  .d-block .lbl { color: #0b5cad; font-weight: bold; }
+  .en-abstract { font-size: 13px; color: #666; line-height: 1.7; margin: 10px 0 4px;
+                 padding: 8px 12px; border-left: 4px solid #ccd6e2;
+                 background: #f7f9fc; border-radius: 0 6px 6px 0; }
+  .fb-row { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e0e5ec;
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fb-btn { font-size: 12px; padding: 5px 14px; border: 1px solid #0b5cad;
+            border-radius: 14px; color: #0b5cad; background: #fff; cursor: pointer; }
+  .fb-btn:hover { background: #eef4fb; }
+  .fb-btn.selected { background: #0b5cad; color: #fff; }
+  .reason-row { margin-top: 8px; display: none; flex-wrap: wrap; gap: 6px; align-items: center;
+                font-size: 12px; color: #66788c; }
+  .reason-btn { font-size: 12px; padding: 3px 10px; border: 1px solid #c9a0a0;
+                border-radius: 12px; color: #a05252; background: #fff; cursor: pointer; }
+  .reason-btn:hover { background: #faf0f0; }
+  .reason-btn.selected { background: #a05252; color: #fff; border-color: #a05252; }
+  .reason-input { font-size: 12px; padding: 3px 8px; border: 1px solid #d5dce4;
+                  border-radius: 6px; width: 130px; }
+  .fb-status { font-size: 12px; margin-left: 4px; }
+  .fb-status.ok { color: #1a7f37; }
+  .fb-status.fail { color: #c0392b; }
+  .fb-status.pending { color: #8a97a5; }
+  .trend-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px; }
+  .trend-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .trend-overview { font-size: 14px; line-height: 1.7; background: #fff;
+                    border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+                    border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 14px; }
+  .trend-block { background: #fff; border: 1px solid #e4e9ef; border-radius: 8px;
+                 padding: 12px 16px; margin: 12px 0; font-size: 14px; line-height: 1.7; }
+  .trend-block-title { font-size: 14px; font-weight: bold; color: #0b5cad; margin: 0 0 8px; }
+  .trend-dir { margin: 6px 0; }
+  .trend-dir-no { display: inline-block; font-weight: bold; color: #0b5cad; margin-right: 8px; }
+  .trend-text { margin: 0; }
+  .submit-title { font-size: 18px; color: #0b5cad; margin: 34px 0 4px; }
+  .submit-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .submit-card { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #1a7f37;
+                 border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+  .submit-card h3 { font-size: 15px; margin: 0 0 6px; color: #222; }
+  .submit-card p { font-size: 13px; color: #66788c; margin: 0 0 10px; line-height: 1.6; }
+  .submit-card textarea { width: 100%; box-sizing: border-box; font-size: 13px;
+                          padding: 8px 10px; border: 1px solid #d5dce4; border-radius: 6px;
+                          resize: vertical; font-family: inherit; }
+  .submit-btn { margin-top: 8px; font-size: 13px; padding: 6px 18px; border: none;
+                border-radius: 14px; color: #fff; background: #1a7f37; cursor: pointer; }
+  .submit-btn:hover { background: #15692e; }
+  .submit-status { font-size: 12px; margin-left: 10px; }
+  .submit-status.ok { color: #1a7f37; }
+  .submit-status.fail { color: #c0392b; }
+  .submit-status.pending { color: #8a97a5; }
+  .footer { text-align: center; color: #9aa5b1; font-size: 12px; margin-top: 40px;
+            line-height: 1.8; }
+  .footer a { color: #0b5cad; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Daily Literature Intelligence Report · 2026-12-21</h1>
+<p class="subtitle">论文详情卡片 · 每卡可展开详情，卡底一键反馈（点击即记录，不跳转页面）· 文末为今日推荐文献价值总结与关键词提交</p>
+
+<div class="overview">今日推送 2 篇（Must Read 0 · Important 0 · Relate 2）· 命中关键词 19 个</div>
+
+<h2 class="section-title">新物种单细胞图谱</h2>
+<p class="section-empty">今日暂无新物种单细胞图谱发布。</p>
+<h2 class="section-title">单细胞与空间生物学</h2>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 1</span><span class="badge b-relate">Relate</span><span class="score">3.7</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.16.774538" target="_blank" rel="noopener">A developmental transcriptomic atlas of a paper wasp reveals when, where, and in which sex odorant receptors are expressed</a></div>
+  <div class="title-cn">纸蜂发育转录组图谱揭示气味受体在何时、何地及何种性别中表达</div>
+  <div class="one-line">为探究社会性昆虫嗅觉系统的发育动态，作者构建了纸蜂Polistes fuscatus从幼虫到成虫的多组织发育转录组图谱，系统分析了气味受体(OR)基因的表达模式，发现OR在蛹期前表达量急剧上升、主要局限于触角，且纸蜂OR表达缺乏性别二态性，与蚂蚁和社会性蜜蜂不同，为理解非模型社会性昆虫的感官能力提供了基础数据。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-20</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Brown, R. D.; Behrens, C. B.; Legan, A. W.; Sheehan, M. J.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.16.774538">10.64898/2026.12.16.774538</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.16.774538">https://www.biorxiv.org/content/10.64898/2026.12.16.774538</a></div><div class="d-block keywords">命中关键词：transcriptomic atlas, ant</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为昆虫嗅觉受体表达谱的批量转录组图谱，虽涉及社会性昆虫发育，但非单细胞分辨率、非脑/神经系统特异性、无跨物种比较或演化视角，与研究者核心方向差距较大。</div><div class="d-block"><span class="lbl">背景：</span>社会性昆虫如纸蜂(Polistes fuscatus)是研究社会行为、通讯和认知的重要模式生物，但其基因表达的时空动态，特别是发育过程中的转录组变化，尚未得到系统描述。嗅觉受体(Odorant Receptors, ORs)是昆虫感知化学信号的关键基因家族，在介导社会性昆虫多种行为中起核心作用，但已有研究多集中于OR的进化分析，其表达模式的时空动态了解不足。</div><div class="d-block"><span class="lbl">研究方法：</span>作者构建了覆盖纸蜂从第一龄幼虫到成虫雌蜂和雄蜂多个体节（头部、胸部、腹部）的发育转录组图谱，采用批量RNA测序技术。通过手动注释分析OR基因家族，并与蚂蚁、社会性蜜蜂等物种进行比较，分析OR的时空表达模式和性别差异。</div><div class="d-block"><span class="lbl">研究结果：</span>未注释蛋白基因比已注释基因具有更高的组织特异性和阶段特异性，且在变态发育期上调表达，表明该发育阶段的功能注释最不完整。幼虫期OR表达稀少，提示嗅觉能力有限；大多数OR及共受体Orco在蛹期前表达量急剧上升。OR表达主要局限于触角，但少数OR在多阶段和多组织中广泛表达，尽管非触角组织中Orco表达极低。广泛表达的OR比触角限制性OR具有更低的同义和非同义替换率，尽管dN/dS比值相似。与蚂蚁和社会性蜜蜂不同，纸蜂OR表达几乎没有性别偏向。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究提供了一个非模型社会性昆虫的通用发育转录组图谱，可用于界定感官能力并产生关于基因功能的假说。研究发现纸蜂OR表达的性别二态性远低于其他社会性昆虫，与其雄蜂较长的社会寿命一致。然而，该研究采用批量而非单细胞转录组技术，且主要关注嗅觉系统而非脑/神经系统的发育与演化，缺乏跨物种比较或演化视角，对理解脑和神经系统的演化起源价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>社会性昆虫纸蜂是行为学和认知研究的模式生物，但其基因表达的时空动态尚不清楚。作者利用覆盖多发育阶段和多体节的批量转录组图谱，发现未注释蛋白基因在变态发育期高度组织特异性和阶段特异性。针对嗅觉受体(OR)基因家族的分析显示，幼虫期OR表达有限，大多数OR在蛹期前表达量急剧上升；OR主要局限于触角表达，但少数OR广泛表达。广泛表达的OR比触角限制性OR具有更低的同义和非同义替换率，但dN/dS相似。与蚂蚁和社会性蜜蜂不同，纸蜂OR表达缺乏性别偏向，包括与表皮烃检测相关的9外显子亚家族。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Paper wasps are models for social behavior, communication, and cognition, but the temporal and spatial dynamics of their gene expression are largely undescribed. Here, we leverage a developmental transcriptomic atlas of Polistes fuscatus, spanning first-instar larvae to adult gynes and males across multiple body segments, to explore patterns of gene expression across development. Genes annotated only as uncharacterized proteins were more tissue- and stage-specific than annotated genes and were over-represented among genes upregulated during metamorphosis, indicating that functional annotation is least complete for this developmental period. As a contrast to uncharacterized genes discovered through automated annotation, we examined when, where, and in which sex the manually-annotated odorant receptor is expressed. Given the importance of this gene family for mediating many behaviors in social insects, substantial work has focused on OR evolution and less on its expression patterns. Larvae expressed few ORs, suggesting limited olfactory capabilities. Most ORs and the co-receptor Orco sharply increase expression just before the pupal molt. OR expression was primarily restricted to the antenna, but a small set of ORs was expressed broadly stages and tissues despite minimal non-antennal Orco expression. Broadly expressed ORs exhibited lower synonymous and non-synonymous substitution rates than antenna-restricted ORs, despite similar dN/dS, suggesting reduced sequence divergence without comparable shifts in selection. Unlike ants and social bees, paper wasps showed little sex bias in OR expression, including in the 9-exon subfamily implicated in cuticular hydrocarbon detection, consistent with the extended social lives of Polistes males. A general-purpose atlas can thus delimit sensory capacities and generate hypotheses about gene function in a non-model social insect.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.16.774538&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.16.774538&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.16.774538&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.16.774538&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.16.774538&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.16.774538&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.16.774538&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.16.774538&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.16.774538&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+<h2 class="section-title">计算生物学</h2>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 2</span><span class="badge b-relate">Relate</span><span class="score">4.3</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.05.05.723027" target="_blank" rel="noopener">BART-spatial unravels biologically significant transcriptional regulators from spatial omics data</a></div>
+  <div class="title-cn">BART-spatial 从空间组学数据中揭示具有生物学意义的转录调控因子</div>
+  <div class="one-line">为解决现有工具难以从空间组学数据中识别功能性转录调控因子的问题，作者开发了 BART-spatial 计算方法，整合空间变异性、拟时序信息和公共转录调控因子结合谱来推断功能性调控因子，在多种空间数据平台（10x Visium、Visium HD、Atera 及空间 RNA-ATAC-seq）上验证其优于现有方法，可识别表达水平无法检测的状态特异性调控因子，为解析空间解析的基因调控程序提供新工具。</div>
+  
+  <div class="meta">bioRxiv · 2026-08-20</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Wang, J.; Zhang, H.; Wang, Z.; Zang, C.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.05.05.723027">10.64898/2026.05.05.723027</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.05.05.723027">https://www.biorxiv.org/content/10.64898/2026.05.05.723027</a></div><div class="d-block keywords">命中关键词：spatial omics, Visium, ATAC-seq, Spatial transcriptomics</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为空间组学计算工具方法学论文，缺乏演化或跨物种比较视角，亦非动物单细胞图谱。</div><div class="d-block"><span class="lbl">背景：</span>转录调控因子是细胞命运决定的关键调控者，但其在空间组学数据中的识别面临表达量低且活性与 mRNA 水平不直接相关等挑战。现有工具主要针对非空间单细胞数据设计，忽视了空间异质性。</div><div class="d-block"><span class="lbl">研究方法：</span>作者开发了 BART-spatial 计算方法，整合空间变异性、拟时序信息与公共转录调控因子结合谱（来自 ChIP-seq 等数据库），从空间转录组和空间表观组学数据推断功能性转录调控因子。</div><div class="d-block"><span class="lbl">研究结果：</span>BART-spatial 在 10x Visium、Visium HD、Atera 和 spatial RNA-ATAC-seq 等多种空间数据平台中 consistently 优于现有方法，能够识别状态特异性的转录调控因子，并发现仅通过表达水平无法检测的调控因子；其与空间表观组学数据的兼容性实现了交叉验证。</div><div class="d-block"><span class="lbl">研究意义：</span>BART-spatial 为解码空间解析的基因调控程序提供了强大工具，但论文聚焦于方法学开发，未涉及任何物种的演化比较、细胞类型同源性分析或神经系统发育研究，对该研究者的核心研究方向参考价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>转录调控因子通过激活或抑制谱系特异性基因整合环境信号与内在网络，但现有工具难以从空间组学数据识别活性调控因子。作者开发 BART-spatial，整合空间变异性、拟时序信息与公共调控因子结合谱，在多种空间平台数据中表现优于现有方法，可识别表达水平无法检测的调控因子，并与空间表观组学数据兼容。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Transcriptional regulators (TRs) are crucial regulators of cell fate decisions by activating or repressing lineage-specific genes and integrating environmental signals with intrinsic networks. Identifying functional TRs is essential for understanding development, tissue organization, and disease. Emerging spatial transcriptomics and epigenomics technologies now provide near-single-cell resolution mapping of genomic features while preserving information of each cell&#x27;s physical location and microenvironment which influence TR activity. Despite these advances, identifying active TRs in spatial data remains challenging due to low TR expression and the fact that TR activity often does not correlate directly with mRNA levels. Moreover, existing tools mainly designed for non-spatial single-cell data overlook spatial heterogeneity. To bridge this gap, we developed BART-spatial (Binding Analysis for Regulation of Transcription for spatial omics data), an innovative computational method to infer functional TRs from spatial omics data. BART-spatial integrates spatial variability and pseudotemporal information with publicly available TR binding profiles. Applied to multiple spatial datasets from diverse platforms, including 10x Visium, Visium HD, Atera, and spatial RNA-ATAC-seq, BART-spatial consistently outperforms existing methods, identifying state-specific TRs and revealing regulators undetectable by expression alone. Its compatibility with spatial epigenomics data further strengthens its utility and enables cross-validation. Overall, BART-spatial provides a powerful and robust tool for decoding spatially resolved gene regulatory programs.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.05.05.723027&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.05.05.723027&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.05.05.723027&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.05.05.723027&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.05.05.723027&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.05.05.723027&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.05.05.723027&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.05.05.723027&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.05.05.723027&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<h2 class="trend-title">今日推荐文献价值总结</h2>
+<p class="trend-layer">趋势分析层 · 基于今日 Must Read/Important 论文 AI 生成（无则取评分 Top 5）</p>
+<div class="trend-overview">今日推荐文献聚焦神经科学前沿，涵盖神经发育调控、神经精神疾病机制、脑连接组学及神经修复等核心领域。其中最引人注目的是多组学整合解析神经精神特质遗传机制的工作，以及从母体微生物组到胎儿脑发育轴线的系列研究，体现了从分子到系统、从模型到临床的研究纵深。</div>
+<div class="trend-block"><div class="trend-block-title">聚焦方向</div><div class="trend-dir"><span class="trend-dir-no">一是</span>神经发育与调控机制：整合多组学、活体成像及数学建模，解析神经干细胞干性维持、神经元分化及早期脑发育的分子程序，代表性工作包括ReNcell VM多组学分化图谱与Her6振荡参数研究。</div>
+<div class="trend-dir"><span class="trend-dir-no">二是</span>神经精神疾病的系统生物学：从GWAS功能注释到母体-胎儿微生物-脑轴，再到雌二醇神经效应，多维度揭示神经精神特质与障碍的调控网络，尤其关注肠道微生物组介导的早期环境影响。</div>
+<div class="trend-dir"><span class="trend-dir-no">三是</span>神经环路连接与演化基础：跨越小鼠连接组学、哺乳动物连线原则及栉水母谷氨酸能系统，整合多尺度连接组数据与比较神经生物学方法，探索脑结构与功能的演化保守性及物种特异性。</div>
+<div class="trend-dir"><span class="trend-dir-no">四是</span>神经修复与保护策略：从中药活性成分靶向PKA/CREB/BDNF/TrkB通路改善认知，到内质网靶向Bcl2促进视网膜神经节细胞再生，体现从传统药物到精准亚细胞干预的治疗思路。</div></div>
+<div class="trend-block"><div class="trend-block-title">共同趋势</div><div class="trend-text">这些论文共同反映了多模态整合与跨尺度分析的方法学趋势：单细胞与空间组学、活体成像、数学建模与传统分子技术深度结合；同时强调从模式生物到人类源模型（如脑类器官、人源细胞系）的转化研究路径，以及发育生物学视角向神经修复和疾病干预的延伸。</div></div>
+<div class="trend-block"><div class="trend-block-title">对研究者的价值</div><div class="trend-text">研究者可借鉴的切入点包括：利用多组学整合策略优先排序GWAS候选基因的功能验证；探索微生物组-肠-脑轴中代谢物介导的因果机制；将亚细胞定位蛋白质工程应用于神经退行性疾病治疗；以及开发频率编码的神经干细胞命运调控模型。这些方向均具有从基础研究向临床转化延伸的潜力。</div></div>
+
+<h2 class="submit-title">告诉我你想看什么</h2>
+<p class="submit-layer">提交后次日检索即生效 · 数据保存在本机（127.0.0.1:8710），经 GitHub 同步进入每日流水线</p>
+
+<div class="submit-card">
+  <h3>新增关键词</h3>
+  <p>有想看但没收到的方向？直接填写提交，次日检索即生效。<br>如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）</p>
+  <textarea id="kw-input" rows="2" placeholder="CRISPR 递送, 单细胞测序"></textarea>
+  <button class="submit-btn" id="kw-submit">提交关键词</button><span class="submit-status" id="kw-status"></span>
+</div>
+
+<div class="submit-card">
+  <h3>用文献优化关键词</h3>
+  <p>粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效。</p>
+  <textarea id="papers-input" rows="4" placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+  <button class="submit-btn" id="papers-submit">提交文献</button><span class="submit-status" id="papers-status"></span>
+</div>
+
+<p class="footer">Research Radar · 按日期归档：<a href="../index.html">全部日报列表</a><br>
+反馈数据写入仓库（云端 Worker 优先，本机 127.0.0.1:8710 回退），用于持续优化推荐与关键词权重</p>
+</div>
+
+<script>
+// 优先走 Cloudflare Worker（云端直写仓库），部署前占位符未替换时自动跳过；
+// Worker 不通时回退本机 feedback/server.py（127.0.0.1:8710）。
+var WORKER_URL = 'https://WORKER_URL_PLACEHOLDER.workers.dev';
+var WORKER_KEY = 'APP_KEY_PLACEHOLDER';
+var SERVERS = [];
+if (WORKER_URL.indexOf('PLACEHOLDER') === -1 && WORKER_KEY.indexOf('PLACEHOLDER') === -1) {
+  SERVERS.push({ base: WORKER_URL, key: WORKER_KEY });
+}
+SERVERS.push({ base: 'http://127.0.0.1:8710', key: null });
+var FAIL_HINT = '记录失败：云端与本机反馈服务均不可达（feedback/server.py）';
+
+// pathAndQuery 形如 '/feedback?paper_id=x&rating=good'；依次尝试各服务器，
+// 第一个成功的即返回，全部失败抛错。
+async function send(pathAndQuery) {
+  var lastErr = null;
+  for (var i = 0; i < SERVERS.length; i++) {
+    var s = SERVERS[i];
+    var url = s.base + pathAndQuery + (s.key ? '&k=' + encodeURIComponent(s.key) : '');
+    try {
+      var resp = await fetch(url, { method: 'GET' });
+      if (resp.ok || resp.status === 204) { return resp; }
+      lastErr = new Error('HTTP ' + resp.status);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw (lastErr || new Error('no server'));
+}
+
+// data-url 属性里存的是完整本机 URL，拆出 path+query 以适配多服务器。
+function pathOf(fullUrl) {
+  try {
+    var u = new URL(fullUrl);
+    return u.pathname + u.search;
+  } catch (e) {
+    return fullUrl;
+  }
+}
+
+document.querySelectorAll('.fb-btn').forEach(function (btn) {
+  btn.addEventListener('click', async function () {
+    var row = btn.closest('.fb-row');
+    var status = row.querySelector('.fb-status');
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(btn.dataset.url));
+      row.querySelectorAll('.fb-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录 ✓';
+      status.className = 'fb-status ok';
+      if (btn.dataset.url.indexOf('rating=bad') !== -1) {
+        var card = btn.closest('.card');
+        var rr = card ? card.querySelector('.reason-row') : null;
+        if (rr) { rr.style.display = 'flex'; }
+      }
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+});
+
+function wireReasonBtn(btn) {
+  btn.addEventListener('click', async function () {
+    var rr = btn.closest('.reason-row');
+    var status = rr.querySelector('.reason-status');
+    var url = btn.dataset.url;
+    if (btn.classList.contains('reason-custom')) {
+      var input = rr.querySelector('.reason-input');
+      var text = (input.value || '').trim();
+      if (!text) { status.textContent = '请先填写原因'; status.className = 'fb-status fail'; return; }
+      url = btn.dataset.base + encodeURIComponent(text);
+    }
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(url));
+      rr.querySelectorAll('.reason-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录原因 ✓';
+      status.className = 'fb-status ok';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+}
+document.querySelectorAll('.reason-btn').forEach(wireReasonBtn);
+
+function wireSubmit(btnId, inputId, statusId, path) {
+  var btn = document.getElementById(btnId);
+  if (!btn) { return; }
+  btn.addEventListener('click', async function () {
+    var input = document.getElementById(inputId);
+    var status = document.getElementById(statusId);
+    var text = (input.value || '').trim();
+    if (!text) { status.textContent = '请先填写内容'; status.className = 'submit-status fail'; return; }
+    status.textContent = '提交中…';
+    status.className = 'submit-status pending';
+    try {
+      await send(path + encodeURIComponent(text));
+      status.textContent = '已提交 ✓ 次日检索生效';
+      status.className = 'submit-status ok';
+      input.value = '';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'submit-status fail';
+    }
+  });
+}
+wireSubmit('kw-submit', 'kw-input', 'kw-status', '/keywords?text=');
+wireSubmit('papers-submit', 'papers-input', 'papers-status', '/keyword_papers?ids=');
+</script>
+</body>
+</html>
