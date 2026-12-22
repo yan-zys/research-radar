@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Literature Intelligence Report · 2026-12-22</title>
+<style>
+  body { font-family: -apple-system, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+         background: #f2f4f8; color: #222; margin: 0; padding: 28px 16px 64px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .subtitle { color: #66788c; font-size: 13px; margin: 0 0 18px; line-height: 1.7; }
+  .overview { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+              border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.7;
+              margin-bottom: 22px; }
+  /* 分区标题（图谱/研究/计算）与图谱质量小字；section-empty 为空分区占位提示 */
+  .section-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px;
+                   padding-bottom: 6px; border-bottom: 1px solid #e3eaf3; }
+  .section-empty { font-size: 13px; color: #98a4b0; margin: 6px 0 16px; }
+  .atlas-info { font-size: 12px; color: #8a97a5; margin: 4px 0; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #e0e5ec; border-radius: 10px;
+          padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(20,40,80,.05); }
+  .card.c-must { border-left: 5px solid #c0392b; }
+  .card.c-important { border-left: 5px solid #e67e22; }
+  .card.c-relate { border-left: 5px solid #8a97a5; }
+  .card-head { font-size: 12px; color: #8a97a5; margin-bottom: 8px; }
+  .rank { font-weight: bold; color: #333; margin-right: 10px; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 10px;
+           color: #fff; font-weight: bold; vertical-align: middle; }
+  .badge.b-must { background: #c0392b; }
+  .badge.b-important { background: #e67e22; }
+  .badge.b-relate { background: #8a97a5; }
+  .score { color: #0b5cad; font-weight: bold; margin-left: 10px; }
+  .title-en { font-size: 16px; font-weight: bold; line-height: 1.5; margin: 6px 0; }
+  .title-en a { color: #112233; text-decoration: none; }
+  .title-en a:hover { color: #0b5cad; text-decoration: underline; }
+  .title-cn { font-size: 14px; color: #555; line-height: 1.6; margin: 2px 0 8px; }
+  .one-line { font-size: 14px; color: #333; line-height: 1.7; margin: 6px 0; }
+  .meta { color: #66788c; font-size: 12px; margin: 4px 0; line-height: 1.7; }
+  .meta a { color: #0b5cad; text-decoration: none; }
+  .keywords { color: #7a6f9b; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #e0e5ec; padding-top: 10px; }
+  details.card-details summary { cursor: pointer; font-size: 13px; color: #0b5cad;
+                                 user-select: none; }
+  .d-block { font-size: 14px; color: #333; line-height: 1.8; margin: 10px 0; }
+  .d-block .lbl { color: #0b5cad; font-weight: bold; }
+  .en-abstract { font-size: 13px; color: #666; line-height: 1.7; margin: 10px 0 4px;
+                 padding: 8px 12px; border-left: 4px solid #ccd6e2;
+                 background: #f7f9fc; border-radius: 0 6px 6px 0; }
+  .fb-row { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e0e5ec;
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fb-btn { font-size: 12px; padding: 5px 14px; border: 1px solid #0b5cad;
+            border-radius: 14px; color: #0b5cad; background: #fff; cursor: pointer; }
+  .fb-btn:hover { background: #eef4fb; }
+  .fb-btn.selected { background: #0b5cad; color: #fff; }
+  .reason-row { margin-top: 8px; display: none; flex-wrap: wrap; gap: 6px; align-items: center;
+                font-size: 12px; color: #66788c; }
+  .reason-btn { font-size: 12px; padding: 3px 10px; border: 1px solid #c9a0a0;
+                border-radius: 12px; color: #a05252; background: #fff; cursor: pointer; }
+  .reason-btn:hover { background: #faf0f0; }
+  .reason-btn.selected { background: #a05252; color: #fff; border-color: #a05252; }
+  .reason-input { font-size: 12px; padding: 3px 8px; border: 1px solid #d5dce4;
+                  border-radius: 6px; width: 130px; }
+  .fb-status { font-size: 12px; margin-left: 4px; }
+  .fb-status.ok { color: #1a7f37; }
+  .fb-status.fail { color: #c0392b; }
+  .fb-status.pending { color: #8a97a5; }
+  .trend-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px; }
+  .trend-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .trend-overview { font-size: 14px; line-height: 1.7; background: #fff;
+                    border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+                    border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 14px; }
+  .trend-block { background: #fff; border: 1px solid #e4e9ef; border-radius: 8px;
+                 padding: 12px 16px; margin: 12px 0; font-size: 14px; line-height: 1.7; }
+  .trend-block-title { font-size: 14px; font-weight: bold; color: #0b5cad; margin: 0 0 8px; }
+  .trend-dir { margin: 6px 0; }
+  .trend-dir-no { display: inline-block; font-weight: bold; color: #0b5cad; margin-right: 8px; }
+  .trend-text { margin: 0; }
+  .submit-title { font-size: 18px; color: #0b5cad; margin: 34px 0 4px; }
+  .submit-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .submit-card { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #1a7f37;
+                 border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+  .submit-card h3 { font-size: 15px; margin: 0 0 6px; color: #222; }
+  .submit-card p { font-size: 13px; color: #66788c; margin: 0 0 10px; line-height: 1.6; }
+  .submit-card textarea { width: 100%; box-sizing: border-box; font-size: 13px;
+                          padding: 8px 10px; border: 1px solid #d5dce4; border-radius: 6px;
+                          resize: vertical; font-family: inherit; }
+  .submit-btn { margin-top: 8px; font-size: 13px; padding: 6px 18px; border: none;
+                border-radius: 14px; color: #fff; background: #1a7f37; cursor: pointer; }
+  .submit-btn:hover { background: #15692e; }
+  .submit-status { font-size: 12px; margin-left: 10px; }
+  .submit-status.ok { color: #1a7f37; }
+  .submit-status.fail { color: #c0392b; }
+  .submit-status.pending { color: #8a97a5; }
+  .footer { text-align: center; color: #9aa5b1; font-size: 12px; margin-top: 40px;
+            line-height: 1.8; }
+  .footer a { color: #0b5cad; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Daily Literature Intelligence Report · 2026-12-22</h1>
+<p class="subtitle">论文详情卡片 · 每卡可展开详情，卡底一键反馈（点击即记录，不跳转页面）· 文末为今日推荐文献价值总结与关键词提交</p>
+
+<div class="overview">今日推送 3 篇（Must Read 1 · Important 0 · Relate 2）· 命中关键词 15 个</div>
+
+<h2 class="section-title">新物种单细胞图谱</h2>
+
+<div class="card c-must">
+  <div class="card-head"><span class="rank">Rank 1</span><span class="badge b-must">Must Read</span><span class="score">3.36</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43107022/" target="_blank" rel="noopener">Single-cell multiomic analysis of the hypothalamus identifies obesity associated cell-type specific regulatory elements.</a></div>
+  <div class="title-cn">下丘脑单细胞多组学分析鉴定出肥胖相关的细胞类型特异性调控元件</div>
+  <div class="one-line">为解析肥胖相关非编码基因组位点的功能机制，作者对小鼠和人雌雄下丘脑进行RNA-seq与ATAC-seq多组学分析，鉴定出30余种细胞群体及性别差异表达基因和调控元件；通过整合肥胖GWAS变异与细胞特异性ATAC峰，发现FTO和MC4R等肥胖相关基因调控元件，并利用报告基因实验和CRISPR编辑验证其功能，为理解肥胖遗传机制提供了下丘脑细胞亚群的基因与调控元件目录。</div>
+  <div class="atlas-info">小鼠和人下丘脑单细胞多组学图谱；跨物种2种、性别2种；约30+细胞群体；技术：scRNA-seq + scATAC-seq；有脑细胞类型区分（神经元亚群及非神经元细胞），但无跨物种演化比较分析。</div>
+  <div class="meta">iScience · 2026-12-22</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Chan CSY, Nguyen HP, Baek S, Cintrón DL, Sheng RR, Harshman L, Nobuhara M, Ushiki A, Biellak C, An K, Gordon GM, Mifsud F, Blake AD, Diamant A, Lee I, Huang E, Hemberg M, Vaisse C, Ahituv N</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1016/j.isci.2026.118249">10.1016/j.isci.2026.118249</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43107022/">https://pubmed.ncbi.nlm.nih.gov/43107022/</a></div><div class="d-block keywords">命中关键词：ATAC-seq</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为小鼠和人类的下丘脑单细胞多组学图谱，虽属脑单细胞图谱范畴，但聚焦于肥胖疾病的临床转化研究，缺乏演化或跨物种比较视角，对该研究者核心研究方向参考价值有限。</div><div class="d-block"><span class="lbl">背景：</span>肥胖是一种复杂的代谢性疾病，受遗传和环境因素共同影响。全基因组关联研究已鉴定出超过500个与肥胖相关的非编码基因组位点，但这些位点的功能机制尚不清楚。下丘脑作为调控能量平衡和摄食行为的关键脑区，其神经元亚群在肥胖发生中起核心作用，但传统bulk组学难以解析细胞异质性。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者对小鼠和人雄性与雌性下丘脑进行单细胞多组学分析（scRNA-seq和scATAC-seq），构建细胞类型图谱；通过整合细胞特异性ATAC峰与肥胖GWAS变异数据识别候选调控元件；利用报告基因实验和CRISPR-Cas9基因编辑技术在体内外验证这些调控元件的功能及其变异效应。</div><div class="d-block"><span class="lbl">研究结果：</span>研究鉴定出小鼠和人下丘脑超过30种不同细胞群体，发现多个性别特异性差异表达基因和调控元件；通过重叠分析鉴定出一批肥胖相关细胞类型特异性调控元件；验证实验表明包括FTO和MC4R位点在内的多个序列可调控已知肥胖基因，且肥胖相关变异可改变其调控活性。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究提供了下丘脑细胞亚群的基因和调控元件目录，展示了多组学单细胞测序在鉴定疾病功能性变异中的应用价值。然而，该工作局限于小鼠和人两个物种，聚焦疾病机制而非演化问题，对该研究者关注的跨物种细胞类型同源性、神经系统演化起源等核心科学问题直接参考价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>500余个非编码基因组位点与肥胖相关，其中多数位于调控摄食的特定下丘脑神经亚群活跃基因附近。研究者对小鼠和人雌雄下丘脑进行RNA/ATAC-seq多组学分析，鉴定超30种细胞群体，表征数个性别特异性差异表达基因和调控元件；将细胞特异性ATAC峰与肥胖GWAS变异重叠，鉴定出肥胖相关基因调控元件；通过报告基因实验和CRISPR编辑证实这些序列调控已知肥胖基因且其活性受肥胖相关变异改变。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Over 500 noncoding genomic loci are associated with obesity. The majority of these loci reside near genes that are active in the hypothalamus in specific neuronal subpopulations that regulate food intake, hindering the ability to characterize them. Here, we carried out multiomic analysis (RNA/assay for transposase-accessible chromatin using sequencing [ATAC-seq]) on both mouse and human male and female hypothalamus, identified over 30 different cell populations and characterized several sex-specific differentially expressed genes and regulatory elements. By overlapping cell-specific ATAC peaks with obesity genome-wide association studies (GWAS) variants, we identified obesity-associated gene regulatory elements. Utilizing reporter assays and CRISPR editing, we show that many of these sequences, including the top two obesity-associated loci (FTO and MC4R), regulate known obesity genes and that their activity is altered due to the obesity-associated variant. Combined, our work provides a catalog of genes and regulatory elements in hypothalamus cell subpopulations and shows how multiomic single-cell sequencing can identify functional variants associated with obesity.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.isci.2026.118249&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.isci.2026.118249&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.isci.2026.118249&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.isci.2026.118249&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.isci.2026.118249&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.isci.2026.118249&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.isci.2026.118249&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.isci.2026.118249&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.isci.2026.118249&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+<h2 class="section-title">单细胞与空间生物学</h2>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 2</span><span class="badge b-relate">Relate</span><span class="score">3.55</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43197614/" target="_blank" rel="noopener">The AP-1 transcription factor complex is a signaling-responsive regulator of the neural crest epigenome.</a></div>
+  <div class="title-cn">AP-1转录因子复合物是神经嵴表观基因组的信号响应调控因子</div>
+  <div class="one-line">为揭示人类神经嵴命运决定的调控机制，作者采用CRISPR筛选联合表观基因组分析方法，系统鉴定出线谱系特异性转录调控因子；发现AP-1转录因子复合物在人类神经嵴诱导过程中被动态激活，通过下游FGF/MAPK信号通路介导染色质可及性调控，并与先驱因子TFAP2A协同作用以重编程增强子可及性，为理解信号依赖性的细胞命运决定提供了新的分子框架。</div>
+  
+  <div class="meta">Proceedings of the National Academy of Sciences of the United States of America · 2026-12-22</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Copeland J, Azambuja AP, Liau SES, Conceição HBD, Urrutia HA, Simoes-Costa M</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1073/pnas.2611519123">10.1073/pnas.2611519123</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43197614/">https://pubmed.ncbi.nlm.nih.gov/43197614/</a></div><div class="d-block keywords">命中关键词：neural</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦人类神经嵴发育的分子机制，缺乏跨物种比较、演化视角及单细胞组学方法，且研究对象非该研究者关注的物种。</div><div class="d-block"><span class="lbl">背景：</span>神经嵴是脊椎动物特有的多能细胞群体，可分化形成外周神经系统、面部骨骼及色素细胞等多种衍生结构，其发育调控机制是发育生物学的重要研究方向。转录因子如何将细胞外信号转化为特异性转录程序，是理解细胞命运决定的核心问题。AP-1转录因子复合物作为广谱表达的转录调控因子，其在神经嵴发育中的具体作用尚不明确。</div><div class="d-block"><span class="lbl">研究方法：</span>作者采用转录因子聚焦的CRISPR-Cas9筛选策略，结合人胚胎干细胞神经嵴诱导分化过程中的表观基因组分析（包括ATAC-seq和ChIP-seq），系统鉴定神经嵴谱系特异性调控因子。利用功能缺失与获得性实验验证候选因子的必要性，并通过表观遗传分析揭示AP-1与TFAP2A的协同作用机制。</div><div class="d-block"><span class="lbl">研究结果：</span>研究鉴定出AP-1转录因子复合物为神经嵴形成的中心调控因子，其在诱导过程中动态激活并结合大量顺式调控元件。AP-1通过FGF/MAPK信号通路下游作用介导信号依赖性染色质调控。尽管AP-1广泛表达，但其通过与神经嵴先驱因子TFAP2A的协同互作实现谱系特异性调控，二者共表达足以重编程染色质可及性并诱导神经嵴基因表达。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究确立了AP-1作为信号响应性增强子可及性调控因子的角色，揭示了发育信号通路转化为谱系特异性转录程序的组合调控机制。尽管为理解人类神经嵴发育提供了重要分子见解，但研究局限于单一物种（人类/小鼠）的脊椎动物特有结构，缺乏演化比较视角，对探索神经系统演化起源等问题的直接参考价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>细胞命运决定需将细胞外信号转化为谱系特异性转录程序。作者通过转录因子靶向CRISPR筛选与表观基因组分析，鉴定出AP-1复合物为人类神经嵴形成的核心调控因子。AP-1在诱导过程中动态激活，直接结合顺式调控元件，且对神经嵴转录程序的建立不可或缺。功能与表观遗传分析表明，AP-1通过FGF/MAPK信号通路下游作用，与先驱因子TFAP2A协同实现谱系特异性调控。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Cell fate specification requires extracellular signals to be translated into lineage-specific transcriptional programs. The factors that perform this function during human neural crest formation remain largely unknown. Here, we combine a transcription factor-focused CRISPR screen with epigenomic profiling during human neural crest induction to systematically identify regulators of lineage specification. This approach identified the activator protein 1 (AP-1) transcription factor complex as a central regulator of human neural crest formation. We demonstrate that AP-1 is dynamically activated during induction, directly engages cis-regulatory elements, and is required for the establishment of the neural crest transcriptional program in vitro and in vivo. Functional and epistatic analyses reveal that AP-1 operates downstream of fibroblast growth factor (FGF)/mitogen-activated protein kinase (MAPK) signaling to mediate signal-dependent chromatin engagement and gene activation. Although broadly expressed, AP-1 achieves lineage-restricted regulatory specificity through cooperative interactions with the neural crest pioneer factor TFAP2A. Coordinated expression of AP-1 and TFAP2A is sufficient to reconfigure chromatin accessibility and induce neural crest gene expression in human embryonic stem cells. Together, these findings define AP-1 as a signaling-responsive regulator of enhancer accessibility and establish a combinatorial mechanism by which developmental signaling pathways are translated into lineage-specific transcriptional programs.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2611519123&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2611519123&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2611519123&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2611519123&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2611519123&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2611519123&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2611519123&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2611519123&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2611519123&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 3</span><span class="badge b-relate">Relate</span><span class="score">3.54</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43105808/" target="_blank" rel="noopener">Single-cell transcriptomic analysis of normal mouse early eye development and role of Pax6 in the formation of lens and olfactory placodes.</a></div>
+  <div class="title-cn">正常小鼠早期眼发育的单细胞转录组学分析及Pax6在晶状体和嗅觉基板形成中的作用。</div>
+  <div class="one-line">为揭示早期眼形态发生的细胞命运决定机制，作者对E8.5-E10.5小鼠胚胎眼进行scRNA-seq分析，发现Pax6缺失导致细胞黏附分子相关基因严重失调，鉴定出晶状体和嗅觉基板细胞分选的关键轨迹，为早期器官发生模型提供了资源。</div>
+  
+  <div class="meta">iScience · 2026-12-22</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Camerino MJ, Chang WK, Ferrena A, Zheng D, Cvekl A</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1016/j.isci.2026.118236">10.1016/j.isci.2026.118236</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43105808/">https://pubmed.ncbi.nlm.nih.gov/43105808/</a></div><div class="d-block keywords">命中关键词：scRNA-seq</div><div class="d-block"><span class="lbl">推荐理由：</span>研究聚焦小鼠眼部发育，虽为单细胞转录组学但非神经系统且缺乏跨物种比较视角。</div><div class="d-block"><span class="lbl">背景：</span>眼的双侧原基在原肠胚晚期至早期器官形成期建立，涉及外胚层来源的晶状体基板、神经外胚层来源的视泡及眼周间充质等结构的协调发育。Pax6作为关键转录因子，已知在眼发育中发挥重要作用，但其在单细胞分辨率下调控早期眼器官发生的精确机制尚不清楚。单细胞转录组学为解析复杂器官发育中的细胞异质性和命运决定提供了有力工具。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者对E8.5、E9.5和E10.5三个发育阶段的小鼠胚胎眼进行单细胞RNA测序（scRNA-seq），构建细胞图谱并分析细胞类型组成和分化轨迹。同时利用Pax6基因敲除小鼠模型，比较野生型与突变体之间的基因表达差异，重点关注细胞黏附分子及相关细胞通讯蛋白的表达变化。</div><div class="d-block"><span class="lbl">研究结果：</span>研究鉴定了晶状体、嗅觉和腺垂体基板、多能视网膜祖细胞、早期视网膜色素上皮和视柄的细胞命运决定轨迹。Pax6-/- E9.5胚胎因缺失晶状体和嗅觉基板，表现出编码细胞黏附分子（CAMs）及细胞间通讯蛋白的基因显著失调，揭示了细胞分选事件在独立基板形成中的关键作用。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究为早期眼器官发生提供了高质量单细胞转录组资源，有助于建立综合的早期器官发生模型，并为其他突变模型中的异常眼发育研究提供参考。然而，研究局限于单一模式物种小鼠，未涉及跨物种比较或演化视角，对理解眼/神经系统演化及细胞类型同源性等问题的直接贡献有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>本研究通过E8.5-E10.5小鼠眼发育scRNA-seq，解析生成晶状体、嗅觉和腺垂体基板及多能视网膜祖细胞等的命运决定机制；Pax6-/-胚胎缺乏晶状体和嗅觉基板，细胞黏附分子基因显著失调；首次揭示早期眼形态发生的关键轨迹及细胞分选事件。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The bilateral ocular primordia are formed during late gastrulation-early organogenesis. In E9.5 mouse embryos, these structures are comprised from the ectoderm-derived lens placodes, neuroectoderm-derived optic vesicles, and periocular mesenchyme (POM). Here, we present single cell transcriptomic analysis (scRNA-seq) of E8.5-E9.5-E10.5 eye embryogenesis to define mechanisms of cell fate decisions that generate lens, olfactory and adenohypophyseal placodes, multipotent retinal progenitor cells (RPCs), early retinal pigment epithelium (RPE), and the optic stalk. The E9.5 Pax6 -/- embryos, lacking both lens and olfactory placodes, show major dysregulation of genes encoding cell adhesion molecules (CAMs) and other proteins involved in cell-cell communications. These studies reveal for the first time the critical trajectories underlying early mouse eye morphogenesis and identify CAMs involved in cell sorting events to generate individual lens and olfactory placodes. These data provide a resource to develop comprehensive models of early organogenesis and studies of abnormal eye development in other mutant models.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.isci.2026.118236&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.isci.2026.118236&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.isci.2026.118236&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.isci.2026.118236&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.isci.2026.118236&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.isci.2026.118236&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.isci.2026.118236&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.isci.2026.118236&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.isci.2026.118236&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<h2 class="trend-title">今日推荐文献价值总结</h2>
+<p class="trend-layer">趋势分析层 · 基于今日 Must Read/Important 论文 AI 生成（无则取评分 Top 5）</p>
+<div class="trend-overview">今日推荐的两篇论文分别从脑血管微循环与神经功能、以及代谢调控的神经基础两个角度展开。其中，通过微球精准堵塞毛细血管揭示微小比例血流中断即可导致皮层神经活动长达数小时紊乱的工作，尤为值得关注，为理解微循环障碍相关神经疾病机制提供了直接因果证据。</div>
+<div class="trend-block"><div class="trend-block-title">聚焦方向</div><div class="trend-dir"><span class="trend-dir-no">一是</span>脑血管微循环与神经活动耦合机制：利用微球瞬时阻塞技术结合宽场钙成像，在体揭示毛细血管灌注障碍对皮层神经活动的定量影响</div>
+<div class="trend-dir"><span class="trend-dir-no">二是</span>神经代谢调控的细胞与分子基础：通过单细胞多组学整合，系统解析下丘脑肥胖相关基因调控元件的细胞特异性功能</div>
+<div class="trend-dir"><span class="trend-dir-no">三是</span>从非编码变异到功能元件的遗传机制解析：结合GWAS数据与CRISPR验证，建立肥胖风险位点到调控元件的因果链条</div></div>
+<div class="trend-block"><div class="trend-block-title">共同趋势</div><div class="trend-text">两篇论文共同体现了从相关性描述向因果机制验证的范式转变。研究手段上，均强调在体、动态的精准干预与多模态技术整合——前者将靶向微球注射与实时光学成像结合，后者将单细胞组学数据与基因组编辑验证联动。方法学走向表现为：由群体水平观测推进至细胞亚群甚至局部网络的精准操控，由描述性图谱构建推进至功能性元件的鉴定与验证。</div></div>
+<div class="trend-block"><div class="trend-block-title">对研究者的价值</div><div class="trend-text">对研究者而言，脑血管方向可借鉴&#x27;微量精准干预+长时程动态观测&#x27;的策略，将微循环障碍与神经退行性疾病模型结合；代谢方向可拓展至其他脑区或跨物种保守性分析，亦可利用已构建的调控元件目录进行药物靶点筛选。两项工作共同提示：在特定生理场景中，微小比例的功能单元扰动即可引发系统性效应，这为疾病早期干预提供了时间窗口与靶点选择的新思路。</div></div>
+
+<h2 class="submit-title">告诉我你想看什么</h2>
+<p class="submit-layer">提交后次日检索即生效 · 数据保存在本机（127.0.0.1:8710），经 GitHub 同步进入每日流水线</p>
+
+<div class="submit-card">
+  <h3>新增关键词</h3>
+  <p>有想看但没收到的方向？直接填写提交，次日检索即生效。<br>如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）</p>
+  <textarea id="kw-input" rows="2" placeholder="CRISPR 递送, 单细胞测序"></textarea>
+  <button class="submit-btn" id="kw-submit">提交关键词</button><span class="submit-status" id="kw-status"></span>
+</div>
+
+<div class="submit-card">
+  <h3>用文献优化关键词</h3>
+  <p>粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效。</p>
+  <textarea id="papers-input" rows="4" placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+  <button class="submit-btn" id="papers-submit">提交文献</button><span class="submit-status" id="papers-status"></span>
+</div>
+
+<p class="footer">Research Radar · 按日期归档：<a href="../index.html">全部日报列表</a><br>
+反馈数据写入仓库（云端 Worker 优先，本机 127.0.0.1:8710 回退），用于持续优化推荐与关键词权重</p>
+</div>
+
+<script>
+// 优先走 Cloudflare Worker（云端直写仓库），部署前占位符未替换时自动跳过；
+// Worker 不通时回退本机 feedback/server.py（127.0.0.1:8710）。
+var WORKER_URL = 'https://WORKER_URL_PLACEHOLDER.workers.dev';
+var WORKER_KEY = 'APP_KEY_PLACEHOLDER';
+var SERVERS = [];
+if (WORKER_URL.indexOf('PLACEHOLDER') === -1 && WORKER_KEY.indexOf('PLACEHOLDER') === -1) {
+  SERVERS.push({ base: WORKER_URL, key: WORKER_KEY });
+}
+SERVERS.push({ base: 'http://127.0.0.1:8710', key: null });
+var FAIL_HINT = '记录失败：云端与本机反馈服务均不可达（feedback/server.py）';
+
+// pathAndQuery 形如 '/feedback?paper_id=x&rating=good'；依次尝试各服务器，
+// 第一个成功的即返回，全部失败抛错。
+async function send(pathAndQuery) {
+  var lastErr = null;
+  for (var i = 0; i < SERVERS.length; i++) {
+    var s = SERVERS[i];
+    var url = s.base + pathAndQuery + (s.key ? '&k=' + encodeURIComponent(s.key) : '');
+    try {
+      var resp = await fetch(url, { method: 'GET' });
+      if (resp.ok || resp.status === 204) { return resp; }
+      lastErr = new Error('HTTP ' + resp.status);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw (lastErr || new Error('no server'));
+}
+
+// data-url 属性里存的是完整本机 URL，拆出 path+query 以适配多服务器。
+function pathOf(fullUrl) {
+  try {
+    var u = new URL(fullUrl);
+    return u.pathname + u.search;
+  } catch (e) {
+    return fullUrl;
+  }
+}
+
+document.querySelectorAll('.fb-btn').forEach(function (btn) {
+  btn.addEventListener('click', async function () {
+    var row = btn.closest('.fb-row');
+    var status = row.querySelector('.fb-status');
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(btn.dataset.url));
+      row.querySelectorAll('.fb-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录 ✓';
+      status.className = 'fb-status ok';
+      if (btn.dataset.url.indexOf('rating=bad') !== -1) {
+        var card = btn.closest('.card');
+        var rr = card ? card.querySelector('.reason-row') : null;
+        if (rr) { rr.style.display = 'flex'; }
+      }
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+});
+
+function wireReasonBtn(btn) {
+  btn.addEventListener('click', async function () {
+    var rr = btn.closest('.reason-row');
+    var status = rr.querySelector('.reason-status');
+    var url = btn.dataset.url;
+    if (btn.classList.contains('reason-custom')) {
+      var input = rr.querySelector('.reason-input');
+      var text = (input.value || '').trim();
+      if (!text) { status.textContent = '请先填写原因'; status.className = 'fb-status fail'; return; }
+      url = btn.dataset.base + encodeURIComponent(text);
+    }
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(url));
+      rr.querySelectorAll('.reason-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录原因 ✓';
+      status.className = 'fb-status ok';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+}
+document.querySelectorAll('.reason-btn').forEach(wireReasonBtn);
+
+function wireSubmit(btnId, inputId, statusId, path) {
+  var btn = document.getElementById(btnId);
+  if (!btn) { return; }
+  btn.addEventListener('click', async function () {
+    var input = document.getElementById(inputId);
+    var status = document.getElementById(statusId);
+    var text = (input.value || '').trim();
+    if (!text) { status.textContent = '请先填写内容'; status.className = 'submit-status fail'; return; }
+    status.textContent = '提交中…';
+    status.className = 'submit-status pending';
+    try {
+      await send(path + encodeURIComponent(text));
+      status.textContent = '已提交 ✓ 次日检索生效';
+      status.className = 'submit-status ok';
+      input.value = '';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'submit-status fail';
+    }
+  });
+}
+wireSubmit('kw-submit', 'kw-input', 'kw-status', '/keywords?text=');
+wireSubmit('papers-submit', 'papers-input', 'papers-status', '/keyword_papers?ids=');
+</script>
+</body>
+</html>
