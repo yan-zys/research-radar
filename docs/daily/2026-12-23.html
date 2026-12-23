@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Literature Intelligence Report · 2026-12-23</title>
+<style>
+  body { font-family: -apple-system, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+         background: #f2f4f8; color: #222; margin: 0; padding: 28px 16px 64px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .subtitle { color: #66788c; font-size: 13px; margin: 0 0 18px; line-height: 1.7; }
+  .overview { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+              border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.7;
+              margin-bottom: 22px; }
+  /* 分区标题（图谱/研究/计算）与图谱质量小字；section-empty 为空分区占位提示 */
+  .section-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px;
+                   padding-bottom: 6px; border-bottom: 1px solid #e3eaf3; }
+  .section-empty { font-size: 13px; color: #98a4b0; margin: 6px 0 16px; }
+  .atlas-info { font-size: 12px; color: #8a97a5; margin: 4px 0; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #e0e5ec; border-radius: 10px;
+          padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(20,40,80,.05); }
+  .card.c-must { border-left: 5px solid #c0392b; }
+  .card.c-important { border-left: 5px solid #e67e22; }
+  .card.c-relate { border-left: 5px solid #8a97a5; }
+  .card-head { font-size: 12px; color: #8a97a5; margin-bottom: 8px; }
+  .rank { font-weight: bold; color: #333; margin-right: 10px; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 10px;
+           color: #fff; font-weight: bold; vertical-align: middle; }
+  .badge.b-must { background: #c0392b; }
+  .badge.b-important { background: #e67e22; }
+  .badge.b-relate { background: #8a97a5; }
+  .score { color: #0b5cad; font-weight: bold; margin-left: 10px; }
+  .title-en { font-size: 16px; font-weight: bold; line-height: 1.5; margin: 6px 0; }
+  .title-en a { color: #112233; text-decoration: none; }
+  .title-en a:hover { color: #0b5cad; text-decoration: underline; }
+  .title-cn { font-size: 14px; color: #555; line-height: 1.6; margin: 2px 0 8px; }
+  .one-line { font-size: 14px; color: #333; line-height: 1.7; margin: 6px 0; }
+  .meta { color: #66788c; font-size: 12px; margin: 4px 0; line-height: 1.7; }
+  .meta a { color: #0b5cad; text-decoration: none; }
+  .keywords { color: #7a6f9b; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #e0e5ec; padding-top: 10px; }
+  details.card-details summary { cursor: pointer; font-size: 13px; color: #0b5cad;
+                                 user-select: none; }
+  .d-block { font-size: 14px; color: #333; line-height: 1.8; margin: 10px 0; }
+  .d-block .lbl { color: #0b5cad; font-weight: bold; }
+  .en-abstract { font-size: 13px; color: #666; line-height: 1.7; margin: 10px 0 4px;
+                 padding: 8px 12px; border-left: 4px solid #ccd6e2;
+                 background: #f7f9fc; border-radius: 0 6px 6px 0; }
+  .fb-row { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e0e5ec;
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fb-btn { font-size: 12px; padding: 5px 14px; border: 1px solid #0b5cad;
+            border-radius: 14px; color: #0b5cad; background: #fff; cursor: pointer; }
+  .fb-btn:hover { background: #eef4fb; }
+  .fb-btn.selected { background: #0b5cad; color: #fff; }
+  .reason-row { margin-top: 8px; display: none; flex-wrap: wrap; gap: 6px; align-items: center;
+                font-size: 12px; color: #66788c; }
+  .reason-btn { font-size: 12px; padding: 3px 10px; border: 1px solid #c9a0a0;
+                border-radius: 12px; color: #a05252; background: #fff; cursor: pointer; }
+  .reason-btn:hover { background: #faf0f0; }
+  .reason-btn.selected { background: #a05252; color: #fff; border-color: #a05252; }
+  .reason-input { font-size: 12px; padding: 3px 8px; border: 1px solid #d5dce4;
+                  border-radius: 6px; width: 130px; }
+  .fb-status { font-size: 12px; margin-left: 4px; }
+  .fb-status.ok { color: #1a7f37; }
+  .fb-status.fail { color: #c0392b; }
+  .fb-status.pending { color: #8a97a5; }
+  .trend-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px; }
+  .trend-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .trend-overview { font-size: 14px; line-height: 1.7; background: #fff;
+                    border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+                    border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 14px; }
+  .trend-block { background: #fff; border: 1px solid #e4e9ef; border-radius: 8px;
+                 padding: 12px 16px; margin: 12px 0; font-size: 14px; line-height: 1.7; }
+  .trend-block-title { font-size: 14px; font-weight: bold; color: #0b5cad; margin: 0 0 8px; }
+  .trend-dir { margin: 6px 0; }
+  .trend-dir-no { display: inline-block; font-weight: bold; color: #0b5cad; margin-right: 8px; }
+  .trend-text { margin: 0; }
+  .submit-title { font-size: 18px; color: #0b5cad; margin: 34px 0 4px; }
+  .submit-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .submit-card { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #1a7f37;
+                 border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+  .submit-card h3 { font-size: 15px; margin: 0 0 6px; color: #222; }
+  .submit-card p { font-size: 13px; color: #66788c; margin: 0 0 10px; line-height: 1.6; }
+  .submit-card textarea { width: 100%; box-sizing: border-box; font-size: 13px;
+                          padding: 8px 10px; border: 1px solid #d5dce4; border-radius: 6px;
+                          resize: vertical; font-family: inherit; }
+  .submit-btn { margin-top: 8px; font-size: 13px; padding: 6px 18px; border: none;
+                border-radius: 14px; color: #fff; background: #1a7f37; cursor: pointer; }
+  .submit-btn:hover { background: #15692e; }
+  .submit-status { font-size: 12px; margin-left: 10px; }
+  .submit-status.ok { color: #1a7f37; }
+  .submit-status.fail { color: #c0392b; }
+  .submit-status.pending { color: #8a97a5; }
+  .footer { text-align: center; color: #9aa5b1; font-size: 12px; margin-top: 40px;
+            line-height: 1.8; }
+  .footer a { color: #0b5cad; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Daily Literature Intelligence Report · 2026-12-23</h1>
+<p class="subtitle">论文详情卡片 · 每卡可展开详情，卡底一键反馈（点击即记录，不跳转页面）· 文末为今日推荐文献价值总结与关键词提交</p>
+
+<div class="overview">今日推送 12 篇（Must Read 1 · Important 2 · Relate 9）· 命中关键词 20 个</div>
+
+<h2 class="section-title">新物种单细胞图谱</h2>
+<p class="section-empty">今日暂无新物种单细胞图谱发布。</p>
+<h2 class="section-title">单细胞与空间生物学</h2>
+
+<div class="card c-must">
+  <div class="card-head"><span class="rank">Rank 1</span><span class="badge b-must">Must Read</span><span class="score">7.14</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43227290/" target="_blank" rel="noopener">Serotonin signaling from heightened juvenile sleep gates experience-dependent synaptic remodeling during critical periods.</a></div>
+  <div class="title-cn">幼年期睡眠增强的5-羟色胺信号在关键期内门控经验依赖性突触重塑</div>
+  <div class="one-line">为探究睡眠在关键期突触重塑中的作用，作者以果蝇嗅觉神经发育为模型，利用睡眠剥夺和基因靶向操作，发现幼年期睡眠通过局部5-HT2A受体信号促进星形胶质细胞样胶质吞噬性浸润和JNK介导的突触修剪，而睡眠剥夺导致全局5-羟色胺升高掩盖了这一靶向信号，揭示了睡眠在优化早期感觉经验依赖性脑环路中的调控机制。</div>
+  
+  <div class="meta">Science signaling · 2026-12-22</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Lin Z, Sears JC, Broadie K</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1126/scisignal.aej5225">10.1126/scisignal.aej5225</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43227290/">https://pubmed.ncbi.nlm.nih.gov/43227290/</a></div><div class="d-block keywords">命中关键词：neurodevelopment, brain, glia, Drosophila</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦果蝇单一物种的睡眠-神经胶质相互作用，虽涉及脑发育和神经胶质功能，但缺乏跨物种比较、演化视角及单细胞组学方法，与研究者核心的演化与比较研究取向不符。</div><div class="d-block"><span class="lbl">背景：</span>突触连接在关键期随环境输入重塑，表现为时间受限的经验依赖性胶质介导突触修剪。睡眠在关键期增加，可能参与这一连接编辑机制，但其具体调控机制尚不清楚。果蝇作为经典的神经发育模型，为研究睡眠-胶质-突触相互作用提供了可遗传操作的平台。</div><div class="d-block"><span class="lbl">研究方法：</span>作者以黑腹果蝇为模型，建立嗅觉神经发育关键期范式；采用睡眠剥夺与恢复实验操纵睡眠状态；利用基因靶向表达技术在星形胶质细胞样胶质中过表达5-HT2A受体；通过免疫组织化学和荧光成像追踪胶质浸润和突触修剪；运用遗传学手段操控JNK信号通路（Basket）分析下游机制。</div><div class="d-block"><span class="lbl">研究结果：</span>睡眠剥夺阻断气味经验依赖性胶质突触修剪，且在关键期内可逆；睡眠剥夺阻碍吞噬性胶质向靶向修剪位点的浸润，此过程依赖局部胶质5-HT2AR信号；睡眠剥夺升高全局5-羟色胺水平，掩盖靶向浸润信号，并阻断星形胶质细胞样胶质中5-HT2AR的经验依赖性上调；胶质靶向5-HT2AR表达可恢复睡眠剥夺动物的突触修剪；JNK/Basket信号介导下游胶质吞噬，睡眠剥夺阻断该信号。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究揭示了幼年期睡眠通过局部5-羟色胺信号门控经验依赖性突触重塑的新机制，为理解睡眠在脑发育中的功能提供了新视角。然而，该研究完全局限于单一模式物种的功能性神经生物学，未涉及跨物种比较、细胞类型演化或单细胞组学，与研究者核心的演化与比较研究方向关联有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>关键期突触连接随环境输入重塑，表现为时间受限的经验依赖性胶质突触修剪。基于幼年期睡眠增加的现象，作者以黑腹果蝇嗅觉脑区关键期为模型，发现睡眠剥夺阻断气味经验依赖性胶质突触修剪，该效应在关键期内可逆。睡眠剥夺阻碍吞噬性胶质向靶向修剪位点的浸润，此过程依赖局部胶质5-HT2A受体信号；剥夺增加全局5-羟色胺，掩盖靶向浸润信号，并阻断星形胶质细胞样胶质中5-HT2A受体的经验依赖性上调。胶质靶向表达5-HT2A受体可恢复睡眠剥夺动物的突触修剪。下游JNK信号（Basket）介导胶质吞噬修剪，睡眠剥夺阻断该信号。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Synaptic connectivity is remodeled in response to environmental input in critical periods, characterized by temporally restricted, experience-dependent pruning of synapses by glia. Sleep may contribute to this connectivity-editing mechanism, based on increased juvenile sleep during critical periods. Using a Drosophila melanogaster model of a juvenile critical period in olfactory neurodevelopment in the brain, we found that sleep deprivation blocked odorant experience-dependent glial synaptic pruning. This effect was reversible with normal sleep within the critical period. Sleep deprivation blocked the infiltration of phagocytic glial into targeted pruning sites, which depended on local glial serotonergic 5-HT2A receptor (5-HT2AR) signaling. Sleep deprivation increased global serotonin amounts, masking this targeted infiltration signal, and blocked the experience-dependent increase in 5-HT2AR abundance in astrocyte-like glia. Cell-targeted expression of 5-HT2AR in astrocyte-like glia restored experience-dependent synaptic pruning during critical periods in sleep-deprived animals. Downstream of serotonergic signaling, glial phagocytosis-mediated pruning was facilitated by the c-Jun N-terminal kinase (JNK) ortholog Basket. Sleep deprivation blocked experience-dependent JNK signaling in phagocytic glia to prevent synapse elimination during the critical period. Together, our findings show that increased sleep during a critical period of development in juvenile flies enables circuit-localized, serotonergic 5-HT2AR signaling-dependent infiltration of glial phagocytes to optimize brain circuitry in response to early-life sensory experience.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/scisignal.aej5225&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/scisignal.aej5225&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/scisignal.aej5225&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/scisignal.aej5225&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/scisignal.aej5225&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/scisignal.aej5225&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/scisignal.aej5225&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/scisignal.aej5225&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/scisignal.aej5225&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 2</span><span class="badge b-important">Important</span><span class="score">6.02</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42771501/" target="_blank" rel="noopener">System-level synchronization and subtype-specific modules govern brain-wide serotonin axon innervation.</a></div>
+  <div class="title-cn">系统水平同步化与亚型特异性模块调控全脑5-羟色胺能轴突支配</div>
+  <div class="one-line">为揭示5-羟色胺能神经元全脑支配的发育机制，作者整合全脑发育投射图谱与单细胞转录组学，通过深度学习生成四维全脑轴突密度图，发现胚胎期已建立神经元异质性，出生后存在系统水平同步化与亚型特异性终端发育两层调控，且小鼠与人类亚型分类高度保守。</div>
+  
+  <div class="meta">Proceedings of the National Academy of Sciences of the United States of America · 2026-09-29</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Adams AMJ, Wu KLK, Li Z, Li P, Pan H, Huang Z, Migliarini S, Dear R, Sun B, Chan ZC, Liang J, Li H, Vértes PE, Pasqualetti M, Isakova A, Ren J</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1073/pnas.2611533123">10.1073/pnas.2611533123</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42771501/">https://pubmed.ncbi.nlm.nih.gov/42771501/</a></div><div class="d-block keywords">命中关键词：brain, neuron, neural</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文涉及单细胞转录组学与脑发育研究，且包含小鼠-人类跨物种保守性比较，符合研究者对神经系统发育和单细胞技术的关注，但缺乏演化比较的核心视角。</div><div class="d-block"><span class="lbl">背景：</span>5-羟色胺系统是重要的神经调制系统，参与调控情绪、焦虑等神经精神疾病，其神经元具有分子异质性与投射特异性。然而，这些投射定义的亚系统如何在发育过程中组装，尤其是分子程序如何与空间投射模式协调，仍缺乏系统理解。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者利用深度学习管道生成出生后5-羟色胺能轴突密度的四维全脑图谱，结合单细胞RNA测序从胚胎期至出生后阶段分析前脑投射5-羟色胺能神经元的转录组，并追踪发育保守标记定义的亚型以重建发育轨迹。</div><div class="d-block"><span class="lbl">研究结果：</span>研究发现两种耦合的调控模式：区域特异性的轴突生长与 refinement 轨迹，以及出生后早期的全脑同步化支配。单细胞分析揭示5-羟色胺能神经元异质性在胚胎期已建立，小鼠与人类亚型分类高度保守。出生后第4天出现轴突分子表达协调性激增，与后续全脑支配波对齐。不同亚型具有互补投射区域并激活不同的出生后连接模块。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究揭示了5-羟色胺能系统全脑支配的两层调控机制：胚胎期亚型规格化与出生后系统水平同步化及亚型特异性终端发育，为理解神经调制系统的发育组装原理提供了框架，并为比较不同物种间神经调制系统的演化提供了发育基础。</div><div class="d-block"><span class="lbl">中文全摘要：</span>5-羟色胺系统调控几乎所有神经回路，但其前脑投射亚系统如何在发育中组装仍不清楚。作者结合全脑发育投射图谱与单细胞转录组学，通过深度学习生成四维轴突密度图，发现区域特异性生长轨迹与全脑同步化两种调控模式。单细胞分析显示神经元异质性胚胎期即已建立，亚型分类在小鼠与人类间保守，出生后第4天出现轴突分子表达高峰并与全脑支配波同步。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The serotonin system modulates nearly all neural circuits across development and adulthood and is a major pharmacological target for mood and anxiety disorders. Forebrain-projecting serotonin neurons are organized into projection-defined subsystems that align with molecular heterogeneity, but how these subsystems assemble during development remains unclear. We combined whole-brain developmental projection maps with single-cell transcriptomics to define the spatiotemporal and molecular logic of postnatal serotonin innervation. Using a deep-learning pipeline, we generated four-dimensional whole-brain maps of postnatal serotonin axon density and uncovered two coupled modes of regulation: region-specific trajectories of axon growth and refinement, and an early-postnatal, brain-wide synchronization of innervation. To link these dynamics to cell-intrinsic programs, we profiled single-cell transcriptomes of forebrain-projecting serotonin neurons from embryonic through postnatal stages and reconstructed developmental trajectories. We found that serotonin neuron heterogeneity was established embryonically and that the subtype taxonomy was largely conserved between mice and humans. Across serotonin subtypes, we observed a coordinated surge in wiring-molecule expression at mouse postnatal day 4 that aligned with the subsequent global innervation wave. Tracing subtypes defined by developmentally conserved markers at birth revealed complementary projection territories and engagement of distinct postnatal wiring modules that matched region-specific terminal maturation. Together, these results show that brain-wide serotonin innervation is built through embryonic subtype specification and two layers of postnatal control: system-level synchronization and subtype-specific terminal development.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2611533123&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2611533123&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2611533123&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2611533123&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2611533123&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2611533123&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2611533123&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2611533123&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1073/pnas.2611533123&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 3</span><span class="badge b-important">Important</span><span class="score">5.65</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.01.21.700891" target="_blank" rel="noopener">Epigenetic characterization and manipulation of rare circadian neuron subtypes</a></div>
+  <div class="title-cn">稀有昼夜节律神经元亚型的表观遗传特征与操控</div>
+  <div class="one-line">为解决果蝇昼夜节律钟细胞类型特异性调控机制不清问题，作者开发了El-INTACT核纯化方法，结合ATAC-Seq和CRISPR/Cas9多重gRNA策略，解析Clock基因染色质可及性动态并发现新增强子，揭示细胞类型特异性昼夜节律调控的染色质逻辑。</div>
+  
+  <div class="meta">bioRxiv · 2026-09-21</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Ojha, P.; Berglund, G.; Yu, A. D.; Richhariya, S.; Rosbash, M.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.01.21.700891">10.64898/2026.01.21.700891</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.01.21.700891">https://www.biorxiv.org/content/10.64898/2026.01.21.700891</a></div><div class="d-block keywords">命中关键词：brain, neuron, glia, ATAC-seq, Drosophila</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦于果蝇昼夜节律神经元的表观遗传调控机制，虽涉及神经科学，但缺乏演化、跨物种比较或细胞类型同源性的视角。</div><div class="d-block"><span class="lbl">中文全摘要：</span>果蝇昼夜节律钟在头部和全身多个位置运行，但其主转录因子Clock（Clk）的调控机制尚不清楚。ATAC-Seq显示Clk染色质在大多数非昼夜节律神经元中不可接近。作者开发新型核纯化方法El-INTACT，首次获得~120个果蝇昼夜节律神经元/脑在时间尺度上的染色质可及性图谱，并发现PDF表达腹外侧神经元（LNvs）中新的Clk增强子。CRISPR/Cas9多重gRNA干扰实验表明增强子功能具有显著特异性。该研究为稀有细胞群体的染色质调控研究提供了新工具。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The molecular circadian clock ticks away similarly in several distinct locations throughout the Drosophila head and body, yet regulation of this clock and specifically that of master transcription factor gene Clock (Clk) and its transcription is largely unknown. ATAC-Seq assays indicate that Clk chromatin appears inaccessible in most head neurons outside the circadian brain network, indicating that circadian clock functionality is gated by access to Clk chromatin. Moreover, distinct Clk enhancers function in circadian neurons versus glia, corresponding to distinct transcripts. To address the chromatin landscape of Clk with more temporal and spatial resolution, we developed a novel, high-purity, nuclear purification method, Elution-based INTACT (El-INTACT). It enabled the first time-resolved, six-timepoint chromatin accessibility landscape of ~120 Drosophila circadian neurons/brain. It moreover allowed chromatin accessibility characterization of the 16 PDF-expressing ventrolateral circadian neurons (LNvs), which identified an additional, previously unidentified Clk enhancer. A CRISPR/Cas9 multiplexed gRNA-based strategy was used to disrupt these enhancers and indicated striking functional specificity. The findings establish a chromatin-level logic for cell type-specific circadian regulation and show that El-INTACT and the multiplexed gRNA-disruption of enhancer function are broadly applicable tools for exploring chromatin regulation in rare cell populations.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.01.21.700891&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.01.21.700891&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.01.21.700891&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.01.21.700891&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.01.21.700891&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.01.21.700891&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.01.21.700891&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.01.21.700891&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.01.21.700891&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 4</span><span class="badge b-relate">Relate</span><span class="score">4.45</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.09.16.752041" target="_blank" rel="noopener">From Genes to Brains: Molecular Evolution and Mammalian Brain Cellular Diversity</a></div>
+  <div class="title-cn">从基因到脑：分子演化与哺乳动物脑细胞多样性</div>
+  <div class="one-line">为探究蛋白质序列演化与哺乳动物脑表型定量差异的关联，作者整合18种哺乳动物的直系同源蛋白序列与29项脑/身体性状，使用RERconverge分析基因特异性相对演化速率与代表性状的关联，发现23个基因与脑表型变化显著相关，这些基因在成人脑组织中呈异质性表达模式，为理解哺乳动物脑细胞结构的分子演化提供了比较框架。</div>
+  
+  <div class="meta">bioRxiv · 2026-09-22</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Solovyov, A.; Kazanskii, M. A.; Suraganov, A.; Kasianov, A.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.09.16.752041">10.64898/2026.09.16.752041</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.09.16.752041">https://www.biorxiv.org/content/10.64898/2026.09.16.752041</a></div><div class="d-block keywords">命中关键词：brain, neural, Molecular evolution, Cellular diversity</div><div class="d-block"><span class="lbl">推荐理由：</span>该研究仅限于哺乳动物内的跨物种比较，未涉及两侧动物神经系统演化的核心问题，缺乏单细胞转录组学和细胞类型同源性的分析视角。</div><div class="d-block"><span class="lbl">背景：</span>哺乳动物脑在大小、细胞组成和组织结构上表现出广泛的多样性，但这种表型多样化背后的分子演化机制尚不完全清楚。蛋白质序列的演化变化如何与定量的脑表型差异相协变，是理解脑形态和功能演化的关键问题。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者整合18种哺乳动物的直系同源蛋白质序列与29项脑和身体性状数据，计算10,395个基因的基因特异性分子演化指标。为降低高度相关性状间的冗余，采用线性重构选取5个代表性状，并使用RERconverge工具检测基因相对演化速率与性状演化变化之间的关联，同时进行GTex成人脑组织表达谱分析和功能富集分析。</div><div class="d-block"><span class="lbl">研究结果：</span>基于对数转换表型的主要分析鉴定出25个显著的基因-性状关联，涉及23个基因；其中19个关联在未转换表型分析中同样被恢复，表明部分关联对表型转换具有稳健性。候选基因在成人脑组织中呈现从广泛表达到低表达的异质性表达模式，功能富集于代谢、细胞和神经等多种生物学通路。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究建立了将蛋白质编码基因相对演化速率与哺乳动物脑细胞结构定量变异相联系的比较框架，并考虑了共享演化历史的影响。然而，该工作仅限于哺乳动物内部，未涉及两侧动物脑的起源与演化、细胞类型同源性及跨门类比较等该研究者关注的核心科学问题。</div><div class="d-block"><span class="lbl">中文全摘要：</span>哺乳动物脑在大小、细胞组成和组织上具有广泛多样性，但与此表型多样化相关的分子演化变化尚不完全清楚。本研究整合18种哺乳动物的直系同源蛋白序列与29项脑/身体性状，对10,395个基因进行分子演化测量，选取解释88.12%标准化性状方差的5个代表性状，使用RERconverge检测基因相对演化速率与性状演化的关联。主要分析发现25个显著的基因-性状关联（涉及23个基因），其中19个在未转换表型中同样得到验证；这些共享候选基因在成人脑组织中呈现从广泛表达到低表达的异质性模式，功能富集于代谢、细胞和神经通路。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Mammalian brains exhibit extensive diversity in size, cellular composition, and organization, yet the molecular evolutionary changes associated with this phenotypic diversification remain incompletely understood. Here, we investigated whether protein-sequence evolution covaries with quantitative differences in brain phenotypes across mammals. We integrated 29 brain and body traits with orthologous protein sequences from 18 mammalian species and obtained gene-specific molecular evolutionary measures for 10,395 genes. To reduce redundancy among strongly correlated phenotypes, we selected five representative traits that explained 88.12% of the standardized trait variance under linear reconstruction. Using RERconverge, we tested for associations between gene-specific relative evolutionary rates and evolutionary changes in these five representative traits. The primary analysis, based on log-transformed phenotypes, identified 25 significant gene--trait associations involving 23 genes, 19 of which were also recovered using untransformed phenotypes, indicating that a substantial subset of the associations was robust to phenotype transformation. Expression profiling of these shared candidate genes across adult human GTEx brain tissues revealed heterogeneous patterns ranging from broad expression across the examined tissues to low adult brain expression. Functional enrichment analysis further showed that the gene set retained for comparative analysis was enriched for diverse biological processes, including metabolic, cellular, and neural pathways. These results identify gene-specific evolutionary-rate associations with quantitative mammalian phenotypes and provide functional context for the genes represented in the comparative analysis. Our study provides a comparative framework linking relative evolutionary rates of protein-coding genes to quantitative variation in mammalian brain cellular architecture while accounting for shared evolutionary history.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.16.752041&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.16.752041&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.16.752041&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.16.752041&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.16.752041&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.16.752041&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.16.752041&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.16.752041&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.16.752041&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 5</span><span class="badge b-relate">Relate</span><span class="score">4.43</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.09.19.752914" target="_blank" rel="noopener">Gradual evolution of multiplexed spatial coding within a conserved hippocampal scaffold</a></div>
+  <div class="title-cn">保守海马支架内多重空间编码的逐步演化</div>
+  <div class="one-line">为探究海马空间表征格式差异的本质原因，作者在相同任务和分析条件下比较记录大鼠和树鼩（Tupaia belangeri chinensis）的CA1神经元活动，发现树鼩表现出介于啮齿类和灵长类之间的混合表征：位置选择性较弱、非位置调谐更强、多重编码更普遍，提示在保守的神经环路基础上，表征格式可独立调谐而无需改变底层回路架构。</div>
+  
+  <div class="meta">bioRxiv · 2026-09-21</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Ge, X.-F.; Deng, C.; Zou, J.-W.; Hui, Y.-Q.; Ye, Y.-F.; Long, J.-L.; Xu, Q.-C.; Duan, Y.-L.; Hu, S.-Y.; Kang, W.-B.; Li, W.-C.; Jiang, K.; Liu, C.-R.; Yao, Y.-G.; Cai, X.; Si, B.-L.; Lu, L.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.09.19.752914">10.64898/2026.09.19.752914</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.09.19.752914">https://www.biorxiv.org/content/10.64898/2026.09.19.752914</a></div><div class="d-block keywords">命中关键词：neuron, ancestral</div><div class="d-block"><span class="lbl">推荐理由：</span>该研究虽涉及跨物种比较和演化中间态，但为电生理记录而非单细胞组学，且仅比较两个脊椎动物物种，缺乏大尺度跨物种单细胞图谱构建或细胞类型同源分析。</div><div class="d-block"><span class="lbl">背景：</span>海马是脊椎动物导航系统的关键结构，其空间编码在不同物种间存在显著差异。啮齿类动物表现出以位置为主导的编码模式，而灵长类则倾向于混合多重编码。树鼩作为系统发育和生态上介于啮齿类和灵长类之间的哺乳动物，为研究空间表征的演化转变提供了理想的中间态模型。然而，表征格式的差异究竟反映了生态适应、系统发育约束还是保守环路内的灵活编码策略，此前难以区分。</div><div class="d-block"><span class="lbl">研究方法：</span>作者在相同的行为任务（线性轨道和开放场）和相同的分析方法下，对大鼠和树鼩进行CA1区在体电生理记录。通过分析神经元的位置选择性、非位置调谐特性、多重编码程度、群体解码性能以及网络动态特性（包括近远轴梯度、模式补全和全局重映射），系统比较两种物种的空间表征格式。</div><div class="d-block"><span class="lbl">研究结果：</span>研究发现树鼩CA1表现出混合表征特征：位置选择性较弱、非位置调（如速度、方向）较强、多重编码神经元比例更高，这些特征接近灵长类。多重编码群体能够以更少神经元实现与rat位置群体相当的位置解码精度，表明高维编码的计算效率。尽管表征格式发生转变，近远轴梯度、模式补和全局重映射等保守的网络动态特性仍然存在。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究表明空间表征格式可以在不改变底层神经环路架构的情况下独立调谐，为理解神经表征的演化灵活性提供了重要见解。树鼩作为演化中间态，揭示了从啮齿类样到灵长类样空间表征转变的潜在轨迹。然而，该研究仅基于两个物种的电生理记录，未涉及单细胞转录组学或细胞类型水平的分析，对研究者的核心方法体系（单细胞图谱、跨物种细胞类型同源比较）的直接参考价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>海马构建导航空间地图，但其格式在不同物种间差异显著。为区分生态适应、系统发育架构与保守环路内灵活编码策略的作用，作者在相同任务和分析条件下记录大鼠和树鼩的CA1活动。树鼩CA1呈现混合表征：位置选择性较弱、非位置调较强、多重编码普遍且接近灵长类特征。多重编码群体虽用更少神经元却能像大鼠位置群体一样精确解码位置，提示高维编码的计算优势。尽管表征格式转变，近远轴梯度、模式补全和全局重映射仍保留。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>The hippocampus constructs spatial maps for navigation, yet their format differs markedly across species. Whether divergences reflect ecological adaptation, phylogenetic architecture, or flexible coding strategy within a conserved circuit has been difficult to disentangle. We recorded CA1 in rats and tree shrews (Tupaia belangeri chinensis), a mammal phylogenetically and ecologically between rodents and primates, using identical tasks and analyses. Unlike the position-dominant code of rats, tree shrew CA1 exhibited a hybrid representation: weaker position selectivity, stronger non-positional tuning, and prevalent multiplexing approaching primate characteristics. Multiplexed populations decoded location as accurately as rat position populations while using fewer neurons, suggesting computational advantages of high-dimensional coding. Despite this representational shift, proximo-distal gradient, pattern completion, and global remapping persisted. Representational format can be tuned without altering the underlying circuit. Tree shrews occupy an evolutionary intermediate in which ancestral network dynamics are repurposed for efficient multiplexed coding, tracing a transition toward primate-like spatial representations.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.19.752914&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.19.752914&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.19.752914&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.19.752914&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.19.752914&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.19.752914&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.19.752914&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.19.752914&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.19.752914&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 6</span><span class="badge b-relate">Relate</span><span class="score">4.29</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.09.21.753234" target="_blank" rel="noopener">Recording proteome dynamics in the late-stage embryo at hour-timescale, spatial, and single-cell resolution with MEMBRYO</a></div>
+  <div class="title-cn">MEMBRYO：以小时时间尺度、空间和单细胞分辨率记录晚期胚胎蛋白质组动态</div>
+  <div class="one-line">为揭示蛋白质翻译与周转如何调控发育进程，作者开发了MEMBRYO方法实现活胚胎中新生蛋白质的连续稳定同位素标记，并将其应用于晚期器官发生阶段的小鼠前脑神经发生研究，发现蛋白质合成与周转模式与转录本存在显著差异并影响皮质神经元分化，建立了发育蛋白质组时空动态分析的新范式。</div>
+  
+  <div class="meta">bioRxiv · 2026-09-22</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Couce-Iglesias, M.; Oliani, E.; Kerridge, R.; Mutschler, F.; Valdes, D. S.; Welter, A. S.; Lukaszewska-McGreal, B.; Meierhofer, D.; Imami, K.; Fornasiero, E. F.; Coscia, F.; Selbach, M.; Kraushar, M. L.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.09.21.753234">10.64898/2026.09.21.753234</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.09.21.753234">https://www.biorxiv.org/content/10.64898/2026.09.21.753234</a></div><div class="d-block keywords">命中关键词：neurogenesis, neuron</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦小鼠晚期胚胎蛋白质组动力学，虽涉及神经发生但无演化或跨物种比较视角，属于脊椎动物特有特征研究。</div><div class="d-block"><span class="lbl">背景：</span>发育过程中细胞命运由基因表达状态的更替所决定，蛋白质翻译的起始时间与亚细胞定位、以及蛋白质寿命直接影响基因表型效应的时机与程度。然而，在快速发育的胚胎中获取蛋白质合成与周转信息仍面临技术瓶颈，尤其是晚期胚胎器官发生阶段。现有方法难以在维持胚胎活性的同时实现蛋白质组的连续标记与高分辨率分析。</div><div class="d-block"><span class="lbl">研究方法：</span>作者开发MEMBRYO技术，通过连续稳定同位素标记（SILAC）对活胚胎中的新生蛋白质进行代谢标记，将胚胎培养扩展至晚期器官发生阶段；结合高深度标记策略，开展空间分辨和单细胞水平的SILAC蛋白质组学分析，定量追踪蛋白质合成与周转动态。</div><div class="d-block"><span class="lbl">研究结果：</span>MEMBRYO成功实现小时尺度的蛋白质组连续标记，并应用于小鼠前脑神经发生研究；发现蛋白质合成与周转的变异性导致表达模式与相应转录本显著偏离，影响皮质神经元分化的关键分子通路和里程碑事件；空间与单细胞SILAC分析揭示了祖细胞与神经元中不同层次的转录后基因表达调控机制，证明翻译后调控在神经发育中的重要性。</div><div class="d-block"><span class="lbl">研究意义：</span>MEMBRYO为发育蛋白质组学研究提供了首个能够在活胚胎中以小时时间尺度、空间和单细胞分辨率追踪蛋白质动态的技术平台，揭示了转录组与蛋白质组之间的系统性差异及其对神经发育的功能影响，为理解基因型到表型的转化机制提供了新维度。然而，该研究仅聚焦小鼠模型，未涉及跨物种比较或演化分析，对专注于演化生物学和比较基因组学的研究者参考价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>细胞命运由新基因表达状态取代旧状态所指导，但胚胎中蛋白质合成与周转信息的获取仍是重大挑战。作者开发MEMBRYO方法，通过连续稳定同位素标记（SILAC）在活胚胎中以小时尺度标记新生蛋白质，并将其应用于晚期器官发生阶段的前脑神经发生研究，发现蛋白质合成与周转的变异导致表达模式与转录本偏离，影响皮质神经元分化的分子通路，还通过空间与单细胞SILAC蛋白质组学揭示了祖细胞与神经元中转录后调控的不同层次。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Cell fate during development is directed by new gene expression states that replace prior ones. When and where a protein is first translated, and how long it will remain in the cell, dictate the timing and extent of a gene&#x27;s phenotypic effect. Accessing protein synthesis and turnover information in the rapidly developing embryo remains a major challenge. Here we present MEMBRYO: a method for continuous stable isotope labeling (SILAC) of newly synthesized proteins throughout the live embryo at the hour-timescales of developmental phenotypes. We extend embryo culture into the late stages of organogenesis, thereby accessing the proteome of neurogenesis in the forebrain ex utero. Variations in protein synthesis and turnover activity lead to expression patterns that diverge from the corresponding transcripts, impacting molecular pathways and key milestones of cortical neuron differentiation. The high labeling depth enabled both spatial and single-cell SILAC proteomics analysis of cortical cells, revealing distinct layers of post-transcriptional gene expression regulation in progenitors and neurons. By continuous metabolic labeling in the live embryo, MEMBRYO tracks the past, present, and future of the developmental proteome.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.21.753234&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.21.753234&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.21.753234&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.21.753234&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.21.753234&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.21.753234&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.21.753234&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.21.753234&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.09.21.753234&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 7</span><span class="badge b-relate">Relate</span><span class="score">3.79</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42766664/" target="_blank" rel="noopener">Mapping a differentiation architecture for hard tissue mineralization with large-scale single-cell atlases.</a></div>
+  <div class="title-cn">利用大规模单细胞图谱绘制硬组织矿化的分化架构</div>
+  <div class="one-line">为解析硬组织矿化的细胞机制，作者整合了15个项目的261,929个细胞数据构建了牙齿发育单细胞图谱，并开发了TrajDTW算法以识别跨数据集的保守发育轨迹动态；通过与骨骼图谱整合分析，揭示了骨、牙釉质和牙本质形成中的共享分子通路，以及人与小鼠间保守的间充质/成牙本质细胞程序，为硬组织发育生物学提供了资源。</div>
+  
+  <div class="meta">PLoS computational biology · 2026-09-21</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Han L, Wei Y, Yu Y, Feng M, Lin Z, Wang Y, Xia T, Fan Q, Liu H, Zhang Y</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1371/journal.pcbi.1014788">10.1371/journal.pcbi.1014788</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42766664/">https://pubmed.ncbi.nlm.nih.gov/42766664/</a></div><div class="d-block keywords">命中关键词：single-cell atlas, cross-species, Cell atlas</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文虽涉及跨物种比较和单细胞图谱，但核心聚焦于牙齿/骨骼硬组织矿化，而非神经系统或脑演化，与研究者核心方向存在显著偏差。</div><div class="d-block"><span class="lbl">背景：</span>硬组织矿化是发育生物学的重要过程，涉及骨、牙齿等结构的形成，但其细胞水平的分子调控机制仍有大量未知。单细胞转录组学技术为解析组织发育的细胞异质性和分化轨迹提供了有力工具，但大规模数据整合和跨组织比较仍面临技术挑战。</div><div class="d-block"><span class="lbl">研究方法：</span>作者整合15个项目的单细胞RNA测序数据，构建了包含261,929个细胞的牙齿发育图谱；开发了名为TrajDTW的新算法，用于识别跨数据集具有一致轨迹动态的基因；将牙齿图谱与已发表的骨骼图谱进行整合分析；进行人和小鼠之间的跨物种比较。</div><div class="d-block"><span class="lbl">研究结果：</span>TrajDTW算法成功检测出大规模数据中的稳健发育信号；牙齿与骨骼图谱的整合揭示了骨、牙釉质和牙本质形成中的共享分子通路；跨物种分析鉴定出人与小鼠间保守的间充质/成牙本质细胞程序。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究为硬组织发育生物学提供了前所未有的单细胞资源，建立了跨组织和跨物种的矿化分子框架。然而，该研究聚焦于牙齿和骨骼系统，与神经系统演化、脑发育及细胞类型同源性等核心问题关联有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>矿化是骨和牙齿等硬组织形成的关键过程，但其细胞机制尚不完全清楚。本研究构建了涵盖15个项目261,929个细胞的牙齿发育综合单细胞图谱，涵盖牙发生和釉质发生。作者开发了新算法TrajDTW以识别跨大数据集的一致性轨迹动态基因，并将牙齿图谱与骨骼图谱整合，揭示了调控不同硬组织形成的共同分子通路。跨物种分析发现人与小鼠间保守的间充质/成牙本质程序。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Mineralization is a critical process in the formation of hard tissues such as bones and teeth, yet the cellular mechanisms underlying this process remain incompletely understood. To address this, we constructed a comprehensive single-cell atlas of tooth development, integrating data from 261,929 cells across 15 projects and encompassing both odontogenesis and amelogenesis. We developed a novel algorithm, TrajDTW, to identify genes with concordant trajectory dynamics across these large-scale datasets, allowing us to detect robust developmental signals. To define a shared mineralization trajectory architecture, we then integrated our tooth atlas with a previously constructed bone atlas. Applying TrajDTW to this combined resource revealed common molecular pathways governing the formation of distinct hard tissues, including bone, enamel, and dentin. Furthermore, cross-species analysis between human and mouse data uncovered cross-species conserved mesenchymal/odontoblast programs. This study provides an unprecedented resource for developmental biology and defines a molecular framework for mineralization that is shared across tissues and species.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pcbi.1014788&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pcbi.1014788&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pcbi.1014788&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pcbi.1014788&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pcbi.1014788&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pcbi.1014788&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pcbi.1014788&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pcbi.1014788&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pcbi.1014788&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 8</span><span class="badge b-relate">Relate</span><span class="score">3.78</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.08.23.746534" target="_blank" rel="noopener">Tracking major evolutionary transitions to superorganismality</a></div>
+  <div class="title-cn">追踪向超有机体性的主要演化转变</div>
+  <div class="one-line">为解答高等选择单位如何演化的问题，作者对白蚁不同社会系统的比较发育转录组学分析，发现从全能工蚁到多能工蚁再到单能工蚁的逐步演化历程，揭示保幼激素、蜕皮激素和TGF-β信号通路的古老GRN被反复挪用，为理解社会昆虫超有机体演化与后生动物个体演化之间的平行性提供了发育层面的机制解释。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-15</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Qiu, B.; Li, S.; Henschel, J.; Hanus, R.; Dedeine, F.; Jia, B.; Gao, Q.; Korb, J.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.08.23.746534">10.64898/2026.08.23.746534</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.08.23.746534">https://www.biorxiv.org/content/10.64898/2026.08.23.746534</a></div><div class="d-block keywords">命中关键词：ancestral</div><div class="d-block"><span class="lbl">推荐理由：</span>论文虽涉及社会昆虫发育转录组学与GRN演化，但核心关注超级有机体演化而非脑/神经系统，与白蚁社会等级分化相关，对该研究者脑演化方向参考价值有限。</div><div class="d-block"><span class="lbl">背景：</span>主要演化转变（METs）是演化生物学中的核心问题，涉及较低层级自主单元如何放弃独立繁殖以形成更高层级选择单位。白蚁作为社会昆虫的典型代表，其工蚁等级从全能到单能的转变为研究METs提供了理想模型。然而，这些转变的发育分子机制及其与昆虫变态发育GRN的关系长期存在争议。</div><div class="d-block"><span class="lbl">研究方法：</span>作者选取具有不同社会系统的白蚁物种，采用比较发育转录组学方法，对不同发育阶段和社会等级的个体进行RNA测序分析；通过跨物种比较鉴定差异表达基因和调控网络模块；利用时序表达分析推断异时性发育转变。</div><div class="d-block"><span class="lbl">研究结果：</span>研究表明白蚁社会演化遵循逐步路径：全能工蚁通过延长早期幼龄阶段从线性发育演化而来；多能工蚁的反复独立演化由线性发育GRN表达向早期阶段的异时性转移驱动；单能工蚁的最终演化则招募了成体分化的保守内分泌GRN，不可逆地将其转化为群体层面的体细胞。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究揭示了社会昆虫超有机体演化与后生动物个体演化之间的深层平行性，强调发育GRN的重复挪用是主要演化转变的分子基础。尽管聚焦于社会昆虫而非脑神经系统，但其关于GRN演化、异时性调控和跨物种比较的方法论思路对比较发育研究具有参考价值。</div><div class="d-block"><span class="lbl">中文全摘要：</span>主要演化转变如何产生更高水平的选择单位？作者利用跨白蚁不同社会系统的比较发育转录学，解决了40年来关于白蚁社会演化的争论，重建了从全能工蚁到多能工蚁再到单能不育工蚁的逐步历史。以保幼激素、蜕皮激素和TGF-β信号为中心的半变态昆虫发育古老GRN在社会转变中被招募。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>How do higher-level units of selection evolve, when formerly autonomous lower-level units give up independent reproduction during major evolutionary transitions (METs)? Using comparative developmental transcriptomics across termites with diverse social systems, we resolved a 40-year-old debate on termite social evolution and reconstructed a stepwise history of METs from totipotent workers, which retain full reproductive potential, through repeated, independent evolution of pluripotent workers with reduced reproductive potential to unipotent, sterile workers. An ancestral developmental gene regulatory network (GRN) underlying hemimetabolous insect development, centred on juvenile hormone, ecdysone and TGF-{beta} signalling, was co-opted during social transitions. Totipotent workers with linear development evolved through extension of an ancestral early juvenile stage. Repeated transitions to pluripotent workers, associated with bifurcated development into apterous worker and nymphal dispersal pathways, were driven by heterochronic shifts of linear development GRN expression to earlier stages. In the final step, a conserved endocrine GRN for adult differentiation was co-opted during the evolution of unipotent workers, irreversibly transforming them into colony-level soma. These findings highlight parallels between superorganismal evolution in social insects and organismal evolution in metazoans</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.23.746534&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.23.746534&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.23.746534&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.23.746534&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.23.746534&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.23.746534&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.23.746534&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.23.746534&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.23.746534&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 9</span><span class="badge b-relate">Relate</span><span class="score">3.07</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.06.08.730799" target="_blank" rel="noopener">The phylogenetic affinities of Chaetognathifera and a new method to assess the robustness of macrosyntenic results</a></div>
+  <div class="title-cn">毛颚动物超门的系统发育亲缘关系及评估宏观共线性结果稳健性的新方法</div>
+  <div class="one-line">为解决毛颚动物超门内部的系统发育关系争议，作者对颚口动物、毛颚动物和轮形动物（含棘头动物）进行系统发育和宏观共线性分析，并开发了一种新的刀切法评估共线性连锁群的稳健性，发现颚口动物为姊妹群、棘头动物为轮形动物内的衍生支，但宏观共线性无法提供系统发育信息，因超门内各门发生了独立的染色体重排。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-15</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Fleming, J. F.; Roberts, N. G.; Herlyn, H. F.; Ahlrichs, W.; Kocot, K.; Struck, T. H.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.06.08.730799">10.64898/2026.06.08.730799</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.06.08.730799">https://www.biorxiv.org/content/10.64898/2026.06.08.730799</a></div><div class="d-block keywords">命中关键词：ancestral</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦于毛颚动物超门的系统发育关系和大尺度基因组共线性分析，虽涉及比较基因组学方法，但完全不涉及脑/神经系统、单细胞转录组学或细胞类型演化等研究者核心方向。</div><div class="d-block"><span class="lbl">背景：</span>毛颚动物超门（包括轮形动物、微颚动物、颚口动物和毛颚动物）的系统发育位置已基本确定为其他冠轮动物的总姐妹群，但其内部的关键演化关系仍不明确，特别是颚口动物与毛颚动物何者为Syndermata+Micrognathozoa的姐妹群，以及棘头动物在轮形动物内的位置。大尺度染色体共线性（macrosynteny）作为一种新兴的比较基因组学方法，被用于推断深层系统发育关系，但其结果的稳健性评估仍缺乏标准化流程。</div><div class="d-block"><span class="lbl">研究方法：</span>作者采集并测序了颚口动物、毛颚动物、轮形动物及棘头动物的基因组数据，基于多种基因选择和建树策略进行系统发育分析。同时开发了一种基于刀切法（jackknifing）的新程序，通过逐步移除染色体片段来评估宏观共线性推断的连锁群是否稳健。</div><div class="d-block"><span class="lbl">研究结果：</span>系统发育分析支持颚口动物为Syndermata+Micrognathozoa的姊妹群，棘头动物为轮形动物内的衍生类群，尽管Syndermata内部关系仍有挑战。然而，宏观共线性分析未能稳健恢复任何跨越三个毛颚动物门的连锁群，也无法重建两侧动物的祖先连锁群，表明该超门内各支系经历了独立的染色体重排事件。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究强调了在进行宏观共线性分析时评估结果稳健性的重要性，并提供了一套可重复的计算流程（MacrosyntenicJackknife）。尽管方法学上有贡献，但该工作主要服务于深层动物系统发育研究，与脑演化、神经系统发育或细胞类型演化的直接关联有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>毛颚动物超门系统发育位置虽已基本明确，但其内部关系仍存争议。作者整合颚口动物、毛颚动物和轮形动物（含棘头动物）的基因组数据，结合系统发育重建与新开发的刀切法稳健性检验程序，解析该超门内部亲缘关系。结果显示颚口动物是Syndermata+Micrognathozoa的姊妹群，棘头动物为轮形动物内的衍生类群，但宏观共线性分析未能稳健恢复任何祖先连锁群，提示该超门内发生了广泛的独立染色体重排。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Chaetognathifera, a superphylum comprising Syndermata (Rotifera including Acanthocephala), Micrognathozoa, Gnathostomulida and Chaetognatha, is generally recovered as the sister clade to all other Lophotrochozoa. However, within this group two key phylogenetic questions remain. The first is whether Gnathostomulida or Chaetognatha represent the sister group to Syndermata+Micrognathozoa. The second is the position of the Acanthocephala within Syndermata. Here, we present a phylogenetic and macrosyntenic study of Chaetognathifera with genomic representation from Gnathostomulida, Chaetognatha and Syndermata (including Acanthocephala). For this, we also developed a new jackknifing procedure to assess the robustness of linkage groups inferred by macrosyntenic analyses. We found Gnathostomulida as sister to Syndermata+Micrognathozoa, and Acanthocephala as a derived clade within Syndermata (though the internal relationships of Syndermata remain challenging), corroborated through a variety of gene selection and analysis methodologies. However, we found that macrosynteny was not informative with regards to either question. No linkage groups were robustly recovered across all 3 chaetognathiferan phyla, and no bilaterian ancestral linkage groups could be robustly recovered, indicating that independent chromosomal rearrangements occurred across the superphylum. We strongly suggest that studies of macrosynteny should consider whether linkage groups can be robustly inferred, and present a script to assess this, which can be found at: https://github.com/JFFleming/MacrosyntenicJackknife</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.06.08.730799&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.06.08.730799&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.06.08.730799&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.06.08.730799&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.06.08.730799&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.06.08.730799&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.06.08.730799&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.06.08.730799&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.06.08.730799&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+<h2 class="section-title">计算生物学</h2>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 10</span><span class="badge b-relate">Relate</span><span class="score">4.67</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.18.775202" target="_blank" rel="noopener">SEAReg decodes multi-scale chromatin regulation from spatial epigenomics data across diverse tissues, modalities and developmental stages</a></div>
+  <div class="title-cn">SEAReg解码跨组织、多模态和发育阶段的空间表观组学数据中的多尺度染色质调控</div>
+  <div class="one-line">为解决空间表观组学数据难以关联组织空间结构与调控元件及转录因子的问题，作者开发了多关系异构图表示学习框架SEAReg，整合空间、表观和序列信息实现共嵌入；应用于小鼠胚胎发育、出生后小鼠脑和人扁桃体数据集，揭示小鼠胚胎脑皮质发育中调控元件的时空模式及人扁桃体B细胞状态的调控程序；为跨组织区域、细胞状态和发育阶段的多尺度染色质调控研究提供统一计算框架。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-21</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Xie, M.; Dang, D.; Dong, K.; Zhang, S.-W.; Zhang, S.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.18.775202">10.64898/2026.12.18.775202</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.18.775202">https://www.biorxiv.org/content/10.64898/2026.12.18.775202</a></div><div class="d-block keywords">命中关键词：brain, cell state</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文虽聚焦空间表观组学方法学，但涉及小鼠胚胎脑发育及跨阶段皮质发育调控元件分析，其多尺度染色质调控解析框架可为该研究者理解脑发育中的基因调控网络演化提供方法参考，且与TranscriptFormer等工具的功能有一定互补性。</div><div class="d-block"><span class="lbl">背景：</span>空间表观组学技术（如空间ATAC-seq、空间CUT&amp;Tag）的快速发展为在组织原位解析染色质状态和基因调控提供了可能。然而，如何有效整合空间位置信息、表观信号和基因组序列特征，以系统识别功能调控元件及其与转录因子的关联，仍是该领域的核心瓶颈。现有方法多侧重于单一模态分析，缺乏跨模态、跨组织、跨发育阶段的整合框架。</div><div class="d-block"><span class="lbl">研究方法：</span>作者开发了SEAReg，一种基于多关系异构图的表示学习框架，将组织空间位点（spots）、基因组峰（peaks）和转录因子基序（motifs）作为三类节点，构建异构图神经网络进行联合嵌入学习。该方法支持空间域识别、表观信号插补、TF活性推断和空间调控程序发现等功能，并应用于多种空间表观组学数据集。</div><div class="d-block"><span class="lbl">研究结果：</span>SEAReg在小鼠胚胎发育、出生后小鼠脑和人扁桃体数据集中成功识别出与组织结构和细胞状态相关的空间表观域。跨模态分析优先确定了候选增强子并推断TF-增强子-靶基因关系；H3K4me3和H3K27me3修饰数据为靶基因染色质状态提供补充证据。人扁桃体分析揭示与不同B细胞状态和受体基因表达相关的空间调控程序。跨阶段整合胚胎小鼠脑空间染色质可及性数据，揭示与皮质发育相关的调控元件时空动态模式。</div><div class="d-block"><span class="lbl">研究意义：</span>SEAReg为空间表观组学数据提供了统一的计算分析框架，其跨模态、跨阶段整合能力具有方法论创新性。对于关注基因调控网络演化和脑发育的研究者，该工具未来可能应用于比较不同物种脑发育过程中的染色质调控差异，但目前研究仅限于小鼠单一物种，未涉及跨物种比较或演化分析。该方法的通用性框架为其在演化发育生物学中的应用提供了潜在可能。</div><div class="d-block"><span class="lbl">中文全摘要：</span>链接组织空间与调控元件和转录因子是空间表观组学的核心挑战。SEAReg通过多关系异构图表示学习，整合空间、表观和序列信息，在共享潜空间中联合嵌入组织位点、基因组峰和TF基序。应用于小鼠胚胎发育、出生后小鼠脑和人扁桃体数据集（涵盖染色质可及性及H3K27ac、H3K4me3、H3K27me3修饰），SEAReg实现空间表观域识别、信号插补、TF活性推断和空间调控程序发现，揭示小鼠胚胎脑皮质发育中调控元件的时空模式。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Linking tissue organization to regulatory elements and transcription factors (TFs) remains challenging using spatial epigenomic data. Here, we present SEAReg, a multi-relational heterogeneous graph representation-learning framework that integrates spatial, epigenomic and sequence information to jointly embed tissue spots, genomic peaks and TF motifs in a shared latent space. SEAReg supports diverse spatial epigenomic analyses, including spatial domain identification, epigenomic signal imputation, inference of putative TF activity and spatial regulatory-program discovery. We apply SEAReg to spatial epigenomic datasets spanning mouse embryonic development, the postnatal mouse brain and the human tonsil, encompassing chromatin accessibility and profiles of H3K27ac, H3K4me3 and H3K27me3. SEAReg delineates spatial epigenomic domains, identifies domain-associated regulatory features, and reveals distinct spatial patterns of motif-peak associations across tissue interfaces. Cross-modality analysis of chromatin accessibility and H3K27ac prioritizes candidate enhancers and identifies putative TF-enhancer-target gene relationships in the postnatal mouse brain, while H3K4me3 and H3K27me3 profiles provide additional evidence for the chromatin states of target genes. Analysis of human tonsil reveals spatial regulatory programs associated with distinct B-cell states and receptor gene expression. Cross-stage integration of spatial chromatin accessibility data reveals spatiotemporal patterns of regulatory elements associated with pallial development in the embryonic mouse brain. Together, SEAReg provides a unified framework for decoding multi-scale chromatin regulation across tissue regions, cellular states and developmental stages.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.18.775202&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.18.775202&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.18.775202&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.18.775202&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.18.775202&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.18.775202&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.18.775202&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.18.775202&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.18.775202&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 11</span><span class="badge b-relate">Relate</span><span class="score">3.78</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.09.772128" target="_blank" rel="noopener">SCALER: A Unified Generative Framework for Virtual Embryo Modeling from Cell States to Tissue Organization</a></div>
+  <div class="title-cn">SCALER：从细胞状态到组织组织的虚拟胚胎建模统一生成框架</div>
+  <div class="one-line">为解决发育观测离散非配对及扰动数据稀缺导致的连续发育动力学学习难题，作者开发了SCALER统一生成框架，整合胚胎发育与遗传扰动响应的时空多尺度建模，在2026虚拟胚胎挑战赛中排名第一，为虚拟细胞建模向多细胞系统时空动态的扩展奠定方法论基础。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-15</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>IterMIX Labs Team,  ; Wang, C.; Chen, X.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.09.772128">10.64898/2026.12.09.772128</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.09.772128">https://www.biorxiv.org/content/10.64898/2026.12.09.772128</a></div><div class="d-block keywords">命中关键词：cell state</div><div class="d-block"><span class="lbl">推荐理由：</span>SCALER是虚拟胚胎建模的生成式AI框架，虽聚焦发育动态模拟而非直接演化比较，但其跨尺度整合分子-细胞-组织的方法论可为该研究者构建跨物种单细胞发育图谱提供技术参考，尤其是整合时空动态与扰动响应的能力。</div><div class="d-block"><span class="lbl">背景：</span>虚拟细胞建模主要关注细胞分子状态及其对扰动的响应，而虚拟胚胎建模进一步探究细胞动态如何在多细胞系统中协调以塑造组织组织和器官发育。从细胞分子预测到多细胞系统多尺度建模的扩展，为理解复杂生物过程、阐明疾病机制和预测药物对组织器官的影响提供了更广阔的机会。然而，发育观测的离散非配对特性以及扰动数据的稀缺性，给学习连续发育动态和泛化到未见生物条件带来了重大挑战。</div><div class="d-block"><span class="lbl">研究方法：</span>作者开发了SCALER（Shared Conditional Architecture for Latent Evolution and Reconstruction），一种统一的生成式框架，用于虚拟胚胎建模。该框架整合了胚胎发育建模和遗传扰动响应，跨越时间、空间和生物学尺度。具体技术细节未在摘要中详述，但涉及条件生成模型、潜在空间进化建模以及跨尺度的重构机制。</div><div class="d-block"><span class="lbl">研究结果：</span>SCALER在多个预测任务中综合表现优于所有基线方法，并在2026年虚拟胚胎挑战赛（VEC 2026）的临时排行榜上排名第一。该框架成功实现了从分子到组织器官尺度的多尺度整合建模，为虚拟胚胎建模提供了方法论基础。</div><div class="d-block"><span class="lbl">研究意义：</span>这项工作为将虚拟细胞建模扩展到发育中多细胞系统的时空动态提供了方法论基础，未来有望整合人类发育图谱和药物暴露数据，识别药物敏感细胞群体、易感组织和关键发育窗口，从而指导药物筛选、发育毒性评估和临床前实验设计。对于发育生物学和系统生物学领域具有重要方法学意义。</div><div class="d-block"><span class="lbl">中文全摘要：</span>虚拟胚胎建模旨在统一重建和预测细胞状态动态、群体组成变化及组织器官形态发生。针对发育观测离散非配对和扰动数据稀缺的挑战，作者提出SCALER（共享条件架构用于潜在进化和重建），该统一生成框架整合胚胎发育与遗传扰动的时间、空间和生物学尺度建模，在多项预测任务中超越基线方法，于2026虚拟胚胎挑战赛暂居榜首。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Virtual embryo modeling aims to reconstruct and predict cell-state dynamics, changes in cell population composition, and the morphogenesis of tissues and organs within a unified computational framework spanning molecular, cellular, tissue, and organ scales. Whereas virtual cell modeling primarily focuses on cellular molecular states and their responses to perturbations, virtual embryo modeling further investigates how cellular dynamics are coordinated within multicellular systems to shape tissue organization and organ development. This extension from cellular molecular prediction to multiscale modeling of multicellular systems offers broader opportunities for understanding complex biological processes, elucidating disease mechanisms, and predicting the effects of drugs on tissues and organs. In drug discovery and development, virtual embryos offer a promising avenue for investigating how drug-induced perturbations propagate across biological scales. By integrating human developmental atlases and drug exposure data, future virtual embryo models could identify drug-sensitive cell populations, susceptible tissues, and critical developmental windows, thereby informing drug screening, developmental toxicity assessment, and preclinical experimental design. However, the discrete and unpaired nature of developmental observations, coupled with the scarcity of perturbation data, poses substantial challenges to learning continuous developmental dynamics and generalizing to unseen biological conditions. Here, we introduce SCALER (Shared Conditional Architecture for Latent Evolution and Reconstruction), a unified generative framework for virtual embryos that integrates the modeling of embryonic development and responses to genetic perturbations across time, space, and biological scales. SCALER outperformed all baseline methods in aggregate across multiple prediction tasks and ranked first on the provisional leaderboard of the 2026 Virtual Embryo Challenge (VEC 2026). This work provides a methodological foundation for extending virtual cell modeling to the spatiotemporal dynamics of developing multicellular systems.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772128&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772128&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772128&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772128&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772128&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772128&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772128&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772128&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.09.772128&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 12</span><span class="badge b-relate">Relate</span><span class="score">3.63</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.08.10.744007" target="_blank" rel="noopener">orthoSynAssign: partition orthogroups into positional orthologs using local synteny</a></div>
+  <div class="title-cn">orthoSynAssign：利用局部同线性将正交群分割为位置正交同源基因</div>
+  <div class="one-line">为解决序列相似性聚类得到的正交群包含多个基因而难以区分位置正交同源基因的问题，作者开发了orthoSynAssign工具（Python界面与Rust核心引擎的混合架构），通过整合同线性信息将正交群精细分割为位置正交同源基因，在酵母和十字花科植物基因组中验证显示其精确率-召回率曲线下面积分别提升至0.896和0.976，且在193个真菌基因组分析中表现出优异的多线程可扩展性，为高通量比较基因组学工作流程提供了可靠且可扩展的框架。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-21</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Tsai, C.-H.; Pina Paez, C. G.; Stajich, J. E.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.08.10.744007">10.64898/2026.08.10.744007</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.08.10.744007">https://www.biorxiv.org/content/10.64898/2026.08.10.744007</a></div><div class="d-block keywords">命中关键词：ancestral, Phylogenomics, Gene family evolution</div><div class="d-block"><span class="lbl">推荐理由：</span>该工具为跨物种比较基因组学提供正交同源基因鉴定方法，可辅助该研究者进行神经元类型同源性分析中的直系同源基因识别，但非神经/脑研究专属工具。</div><div class="d-block"><span class="lbl">背景：</span>在比较基因组学研究中，准确识别直系同源基因是进行跨物种基因功能比较和进化分析的基础。传统的基于序列相似性的聚类方法虽然能够捕获基因家族的复制历史，但往往将同一物种内的旁系同源基因与不同物种间的直系同源基因混淆在一起。同线性信息——即基因在基因组上的相对位置保守性——为区分真正的位置直系同源基因提供了重要依据。随着测序技术发展，大规模比较基因组学分析对计算工具的准确性和效率提出了更高要求。</div><div class="d-block"><span class="lbl">研究方法：</span>作者采用Python与Rust混合架构重新实现了OrthoRefine算法，开发orthoSynAssign工具；利用局部同线性信息对基于序列相似性的正交群进行精细分割；在酵母（与YGOB数据库 curated 同线性正交群比较）和十字花科四倍体植物基因组（与亚基因组解析的同线性正交群比较）中评估准确性；在193个Eurotiomycetes真菌基因组上进行多线程性能基准测试。</div><div class="d-block"><span class="lbl">研究结果：</span>与酵母基因顺序浏览器（YGOB）的 curated 同线性正交群相比，orthoSynAssign将精确率-召回率曲线下面积从0.516提升至0.896；在四个中六倍体十字花科基因组中，相对于亚基因组解析的同线性正交群，该值从0.706提升至0.976；多线程基准测试显示，从1线程到32线程运行时间从14.0分钟降至1.6分钟，峰值内存仅增加约12%，表现出强可扩展性。</div><div class="d-block"><span class="lbl">研究意义：</span>orthoSynAssign为高通量比较基因组学工作流程提供了可靠且可扩展的位置正交同源基因识别框架。对于从事跨物种细胞类型同源性比较和祖先细胞类型重建的研究者，该工具可辅助正交同源基因的准确识别，但其应用范围不限于神经系统研究，需结合具体生物学问题进行定制化使用。</div><div class="d-block"><span class="lbl">中文全摘要：</span>序列相似性聚类推断的正交群捕获基因家族完整复制历史，但常包含每个物种的多个基因。对于系统基因组学、基因家族进化和泛基因组比较等分析，识别占据相同祖先基因组位点的基因至关重要。整合同线性提供了一种将聚类精细分割为位点级别位置正交同源基因组的稳健策略。作者推出orthoSynAssign，这是正交群优化工具OrthoRefine的用户友好、高性能重写版，结合直观Python界面与Rust核心计算引擎，确保简便安装、无缝数据解析和卓越计算效率。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Orthogroups inferred by sequence-similarity clustering capture the full duplication history of a gene family and often contain several genes per species. For analyses such as phylogenomics, gene family evolution and pangenome comparison, it is also useful to know which of these genes occupy the same ancestral genomic locus. Incorporating synteny offers a robust strategy to partition these clusters into locus-level groups of positional orthologs, the orthologs that retain a shared ancestral genomic position. We introduce orthoSynAssign, a user-friendly, high-performance rewrite of the orthogroup refinement tool OrthoRefine, combining an intuitive Python interface with a core computing engine written in Rust. This hybrid architecture ensures straightforward installation, seamless data parsing, and exceptional computational efficiency. Compared with the curated syntenic orthogroups of the Yeast Gene Order Browser (YGOB), orthoSynAssign increased the area under the precision-recall curve from 0.516 to 0.896. In four mesohexaploid Brassiceae genomes, it raised this value from 0.706 to 0.976 against subgenome-resolved syntenic orthologs. Multi-threading benchmarks across 193 Eurotiomycetes genomes confirmed strong scalability, reducing runtime from 14.0 to 1.6 minutes between 1 and 32 threads while peak memory rose by only about 12%. orthoSynAssign provides a reliable and scalable framework for identifying positional orthologs in high-throughput comparative genomic workflows.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.10.744007&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.10.744007&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.10.744007&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.10.744007&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.10.744007&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.10.744007&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.10.744007&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.10.744007&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.08.10.744007&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<h2 class="trend-title">今日推荐文献价值总结</h2>
+<p class="trend-layer">趋势分析层 · 基于今日 Must Read/Important 论文 AI 生成（无则取评分 Top 5）</p>
+<div class="trend-overview">今日推荐的6篇文献聚焦于神经发育与调控的前沿机制研究，涵盖睡眠、昼夜节律、5-HT系统发育、病毒感染、创伤损伤及酒精暴露等多维度的神经环路塑造因素。其中，睡眠与5-羟色胺信号的交互调控以及胶质细胞在神经退变中的染色质机制尤为引人注目，为理解早期脑发育与神经病理提供了新视角。</div>
+<div class="trend-block"><div class="trend-block-title">聚焦方向</div><div class="trend-dir"><span class="trend-dir-no">一是</span>神经发育调控与环路与生：两篇5-HT相关研究分别从睡眠依赖的突触修剪和全脑轴突支配同步化角度，揭示了神经调制系统在早期脑环路精细化中的核心作用</div>
+<div class="trend-dir"><span class="trend-dir-no">二是</span>神经-胶质互作与表观调控：两研究分别以果蝇昼夜节律神经元和创伤损伤胶质为模型，阐明了细胞类型特异性染色质可及性与异染色质稳定性对神经功能的调控</div>
+<div class="trend-dir"><span class="trend-dir-no">三是</span>疾病模型与类器官技术：两篇利用人源类器官研究HCMV感染及酒精暴露对神经发育的影响，展示了体外模型在解析人类特异性病理机制中的独特价值</div></div>
+<div class="trend-block"><div class="trend-block-title">共同趋势</div><div class="trend-text">这些研究共同体现了多组学整合与跨尺度成像的技术融合趋势：从单细胞转录组、ATAC-Seq染色质图谱到深度学习驱动的全脑四维重建，从传统模式生物基因操作到微流控人源类器官芯片，研究范式正从单一分子描述转向系统水平的时空动态解析。同时，非神经元细胞（胶质、星形胶质细胞样细胞）在神经发育与病理中的主动调控角色日益受到重视。</div></div>
+<div class="trend-block"><div class="trend-block-title">对研究者的价值</div><div class="trend-text">这批文献为研究者提供了可资借鉴的多重切入点：一是关注神经调制系统（如5-HT）的发育时空特异性与行为状态（睡眠/觉醒）的交互，可拓展至其他神经调质系统；二是将表观遗传工具与细胞类型特异性操作结合，解析罕见神经亚型的调控逻辑；三是善用类器官-芯片-多组学整合平台，建立更具生理相关性的疾病模型，尤其适用于感染性疾病和神经发育障碍的机制研究与药物筛选。</div></div>
+
+<h2 class="submit-title">告诉我你想看什么</h2>
+<p class="submit-layer">提交后次日检索即生效 · 数据保存在本机（127.0.0.1:8710），经 GitHub 同步进入每日流水线</p>
+
+<div class="submit-card">
+  <h3>新增关键词</h3>
+  <p>有想看但没收到的方向？直接填写提交，次日检索即生效。<br>如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）</p>
+  <textarea id="kw-input" rows="2" placeholder="CRISPR 递送, 单细胞测序"></textarea>
+  <button class="submit-btn" id="kw-submit">提交关键词</button><span class="submit-status" id="kw-status"></span>
+</div>
+
+<div class="submit-card">
+  <h3>用文献优化关键词</h3>
+  <p>粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效。</p>
+  <textarea id="papers-input" rows="4" placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+  <button class="submit-btn" id="papers-submit">提交文献</button><span class="submit-status" id="papers-status"></span>
+</div>
+
+<p class="footer">Research Radar · 按日期归档：<a href="../index.html">全部日报列表</a><br>
+反馈数据写入仓库（云端 Worker 优先，本机 127.0.0.1:8710 回退），用于持续优化推荐与关键词权重</p>
+</div>
+
+<script>
+// 优先走 Cloudflare Worker（云端直写仓库），部署前占位符未替换时自动跳过；
+// Worker 不通时回退本机 feedback/server.py（127.0.0.1:8710）。
+var WORKER_URL = 'https://WORKER_URL_PLACEHOLDER.workers.dev';
+var WORKER_KEY = 'APP_KEY_PLACEHOLDER';
+var SERVERS = [];
+if (WORKER_URL.indexOf('PLACEHOLDER') === -1 && WORKER_KEY.indexOf('PLACEHOLDER') === -1) {
+  SERVERS.push({ base: WORKER_URL, key: WORKER_KEY });
+}
+SERVERS.push({ base: 'http://127.0.0.1:8710', key: null });
+var FAIL_HINT = '记录失败：云端与本机反馈服务均不可达（feedback/server.py）';
+
+// pathAndQuery 形如 '/feedback?paper_id=x&rating=good'；依次尝试各服务器，
+// 第一个成功的即返回，全部失败抛错。
+async function send(pathAndQuery) {
+  var lastErr = null;
+  for (var i = 0; i < SERVERS.length; i++) {
+    var s = SERVERS[i];
+    var url = s.base + pathAndQuery + (s.key ? '&k=' + encodeURIComponent(s.key) : '');
+    try {
+      var resp = await fetch(url, { method: 'GET' });
+      if (resp.ok || resp.status === 204) { return resp; }
+      lastErr = new Error('HTTP ' + resp.status);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw (lastErr || new Error('no server'));
+}
+
+// data-url 属性里存的是完整本机 URL，拆出 path+query 以适配多服务器。
+function pathOf(fullUrl) {
+  try {
+    var u = new URL(fullUrl);
+    return u.pathname + u.search;
+  } catch (e) {
+    return fullUrl;
+  }
+}
+
+document.querySelectorAll('.fb-btn').forEach(function (btn) {
+  btn.addEventListener('click', async function () {
+    var row = btn.closest('.fb-row');
+    var status = row.querySelector('.fb-status');
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(btn.dataset.url));
+      row.querySelectorAll('.fb-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录 ✓';
+      status.className = 'fb-status ok';
+      if (btn.dataset.url.indexOf('rating=bad') !== -1) {
+        var card = btn.closest('.card');
+        var rr = card ? card.querySelector('.reason-row') : null;
+        if (rr) { rr.style.display = 'flex'; }
+      }
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+});
+
+function wireReasonBtn(btn) {
+  btn.addEventListener('click', async function () {
+    var rr = btn.closest('.reason-row');
+    var status = rr.querySelector('.reason-status');
+    var url = btn.dataset.url;
+    if (btn.classList.contains('reason-custom')) {
+      var input = rr.querySelector('.reason-input');
+      var text = (input.value || '').trim();
+      if (!text) { status.textContent = '请先填写原因'; status.className = 'fb-status fail'; return; }
+      url = btn.dataset.base + encodeURIComponent(text);
+    }
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(url));
+      rr.querySelectorAll('.reason-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录原因 ✓';
+      status.className = 'fb-status ok';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+}
+document.querySelectorAll('.reason-btn').forEach(wireReasonBtn);
+
+function wireSubmit(btnId, inputId, statusId, path) {
+  var btn = document.getElementById(btnId);
+  if (!btn) { return; }
+  btn.addEventListener('click', async function () {
+    var input = document.getElementById(inputId);
+    var status = document.getElementById(statusId);
+    var text = (input.value || '').trim();
+    if (!text) { status.textContent = '请先填写内容'; status.className = 'submit-status fail'; return; }
+    status.textContent = '提交中…';
+    status.className = 'submit-status pending';
+    try {
+      await send(path + encodeURIComponent(text));
+      status.textContent = '已提交 ✓ 次日检索生效';
+      status.className = 'submit-status ok';
+      input.value = '';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'submit-status fail';
+    }
+  });
+}
+wireSubmit('kw-submit', 'kw-input', 'kw-status', '/keywords?text=');
+wireSubmit('papers-submit', 'papers-input', 'papers-status', '/keyword_papers?ids=');
+</script>
+</body>
+</html>
