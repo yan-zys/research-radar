@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Literature Intelligence Report · 2026-12-24</title>
+<style>
+  body { font-family: -apple-system, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+         background: #f2f4f8; color: #222; margin: 0; padding: 28px 16px 64px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .subtitle { color: #66788c; font-size: 13px; margin: 0 0 18px; line-height: 1.7; }
+  .overview { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+              border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.7;
+              margin-bottom: 22px; }
+  /* 分区标题（图谱/研究/计算）与图谱质量小字；section-empty 为空分区占位提示 */
+  .section-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px;
+                   padding-bottom: 6px; border-bottom: 1px solid #e3eaf3; }
+  .section-empty { font-size: 13px; color: #98a4b0; margin: 6px 0 16px; }
+  .atlas-info { font-size: 12px; color: #8a97a5; margin: 4px 0; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #e0e5ec; border-radius: 10px;
+          padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(20,40,80,.05); }
+  .card.c-must { border-left: 5px solid #c0392b; }
+  .card.c-important { border-left: 5px solid #e67e22; }
+  .card.c-relate { border-left: 5px solid #8a97a5; }
+  .card-head { font-size: 12px; color: #8a97a5; margin-bottom: 8px; }
+  .rank { font-weight: bold; color: #333; margin-right: 10px; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 10px;
+           color: #fff; font-weight: bold; vertical-align: middle; }
+  .badge.b-must { background: #c0392b; }
+  .badge.b-important { background: #e67e22; }
+  .badge.b-relate { background: #8a97a5; }
+  .score { color: #0b5cad; font-weight: bold; margin-left: 10px; }
+  .title-en { font-size: 16px; font-weight: bold; line-height: 1.5; margin: 6px 0; }
+  .title-en a { color: #112233; text-decoration: none; }
+  .title-en a:hover { color: #0b5cad; text-decoration: underline; }
+  .title-cn { font-size: 14px; color: #555; line-height: 1.6; margin: 2px 0 8px; }
+  .one-line { font-size: 14px; color: #333; line-height: 1.7; margin: 6px 0; }
+  .meta { color: #66788c; font-size: 12px; margin: 4px 0; line-height: 1.7; }
+  .meta a { color: #0b5cad; text-decoration: none; }
+  .keywords { color: #7a6f9b; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #e0e5ec; padding-top: 10px; }
+  details.card-details summary { cursor: pointer; font-size: 13px; color: #0b5cad;
+                                 user-select: none; }
+  .d-block { font-size: 14px; color: #333; line-height: 1.8; margin: 10px 0; }
+  .d-block .lbl { color: #0b5cad; font-weight: bold; }
+  .en-abstract { font-size: 13px; color: #666; line-height: 1.7; margin: 10px 0 4px;
+                 padding: 8px 12px; border-left: 4px solid #ccd6e2;
+                 background: #f7f9fc; border-radius: 0 6px 6px 0; }
+  .fb-row { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e0e5ec;
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fb-btn { font-size: 12px; padding: 5px 14px; border: 1px solid #0b5cad;
+            border-radius: 14px; color: #0b5cad; background: #fff; cursor: pointer; }
+  .fb-btn:hover { background: #eef4fb; }
+  .fb-btn.selected { background: #0b5cad; color: #fff; }
+  .reason-row { margin-top: 8px; display: none; flex-wrap: wrap; gap: 6px; align-items: center;
+                font-size: 12px; color: #66788c; }
+  .reason-btn { font-size: 12px; padding: 3px 10px; border: 1px solid #c9a0a0;
+                border-radius: 12px; color: #a05252; background: #fff; cursor: pointer; }
+  .reason-btn:hover { background: #faf0f0; }
+  .reason-btn.selected { background: #a05252; color: #fff; border-color: #a05252; }
+  .reason-input { font-size: 12px; padding: 3px 8px; border: 1px solid #d5dce4;
+                  border-radius: 6px; width: 130px; }
+  .fb-status { font-size: 12px; margin-left: 4px; }
+  .fb-status.ok { color: #1a7f37; }
+  .fb-status.fail { color: #c0392b; }
+  .fb-status.pending { color: #8a97a5; }
+  .trend-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px; }
+  .trend-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .trend-overview { font-size: 14px; line-height: 1.7; background: #fff;
+                    border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+                    border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 14px; }
+  .trend-block { background: #fff; border: 1px solid #e4e9ef; border-radius: 8px;
+                 padding: 12px 16px; margin: 12px 0; font-size: 14px; line-height: 1.7; }
+  .trend-block-title { font-size: 14px; font-weight: bold; color: #0b5cad; margin: 0 0 8px; }
+  .trend-dir { margin: 6px 0; }
+  .trend-dir-no { display: inline-block; font-weight: bold; color: #0b5cad; margin-right: 8px; }
+  .trend-text { margin: 0; }
+  .submit-title { font-size: 18px; color: #0b5cad; margin: 34px 0 4px; }
+  .submit-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .submit-card { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #1a7f37;
+                 border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+  .submit-card h3 { font-size: 15px; margin: 0 0 6px; color: #222; }
+  .submit-card p { font-size: 13px; color: #66788c; margin: 0 0 10px; line-height: 1.6; }
+  .submit-card textarea { width: 100%; box-sizing: border-box; font-size: 13px;
+                          padding: 8px 10px; border: 1px solid #d5dce4; border-radius: 6px;
+                          resize: vertical; font-family: inherit; }
+  .submit-btn { margin-top: 8px; font-size: 13px; padding: 6px 18px; border: none;
+                border-radius: 14px; color: #fff; background: #1a7f37; cursor: pointer; }
+  .submit-btn:hover { background: #15692e; }
+  .submit-status { font-size: 12px; margin-left: 10px; }
+  .submit-status.ok { color: #1a7f37; }
+  .submit-status.fail { color: #c0392b; }
+  .submit-status.pending { color: #8a97a5; }
+  .footer { text-align: center; color: #9aa5b1; font-size: 12px; margin-top: 40px;
+            line-height: 1.8; }
+  .footer a { color: #0b5cad; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Daily Literature Intelligence Report · 2026-12-24</h1>
+<p class="subtitle">论文详情卡片 · 每卡可展开详情，卡底一键反馈（点击即记录，不跳转页面）· 文末为今日推荐文献价值总结与关键词提交</p>
+
+<div class="overview">今日推送 10 篇（Must Read 1 · Important 2 · Relate 7）· 命中关键词 32 个</div>
+
+<h2 class="section-title">新物种单细胞图谱</h2>
+<p class="section-empty">今日暂无新物种单细胞图谱发布。</p>
+<h2 class="section-title">单细胞与空间生物学</h2>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 1</span><span class="badge b-important">Important</span><span class="score">5.62</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42776996/" target="_blank" rel="noopener">Failure to classically condition G. dorotocephala and S. mediterranea flatworms using historical and contemporary light-shock paradigms.</a></div>
+  <div class="title-cn">使用历史和当代光-电击范式对G. dorotocephala和S. mediterranea扁形虫进行经典条件反射的失败尝试</div>
+  <div class="one-line">为验证扁形虫经典条件反射实验的可重复性，作者采用计算机视觉辅助的历史及当代光-电击条件化范式，未发现G. dorotocephala和S. mediterranea的学习证据。</div>
+  
+  <div class="meta">PloS one · 2026-09-23</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Kelso ZS, Snyder MC, Gershman SJ</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1371/journal.pone.0358756">10.1371/journal.pone.0358756</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42776996/">https://pubmed.ncbi.nlm.nih.gov/42776996/</a></div><div class="d-block keywords">命中关键词：neural development, brain, neural, planarian</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为纯行为学实验，聚焦扁形虫经典条件反射的行为范式验证，缺乏演化或跨物种比较视角，无单细胞转录组学或分子机制分析。</div><div class="d-block"><span class="lbl">中文全摘要：</span>扁形虫是研究古老双侧对称动物脑的重要演化模型，但其学习与记忆研究不足。本研究复制并扩展了20世纪扁形虫经典条件反射实验，采用历史及当代方案，结合计算机视觉方法排除人工视频注释的主观性。结果显示，两种扁形虫均未能展现学习行为，质疑了历史条件化方案对该物种的适用性，建议未来采用更具生态相关性的行为范式。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Planarian flatworms represent one of the most evolutionarily informative nervous systems for an account of ancient bilaterian brains. Likewise, the unparalleled regenerative ability of planarians makes possible certain investigations of neural development, memory, and behavior that are simply impossible with other model organisms. Despite these facts, learning and memory are today underexplored in planarians, likely due in part to the controversial legacy of 20th-century experiments on the transfer of memories between individual flatworms. Here, we attempted to replicate and extend the classical conditioning experiments in planarians that were the basis of the later memory transfer work. We failed to find evidence of learning using both historical and contemporary conditioning protocols, and using computer vision methods to avoid subjectivity in manual video annotation. Our results cast doubt on the suitability of historic conditioning protocols for Girardia dorotocephala and Schmidtea mediterranea planarians. We encourage future researchers to explore more ethologically relevant conditioning paradigms to establish a behavioral foundation for investigating the molecular basis of learning.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pone.0358756&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pone.0358756&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pone.0358756&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pone.0358756&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pone.0358756&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pone.0358756&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pone.0358756&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pone.0358756&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1371/journal.pone.0358756&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 2</span><span class="badge b-important">Important</span><span class="score">5.4</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42777036/" target="_blank" rel="noopener">Coordinated neural progenitor adaptations contribute to primate neocortical downscaling.</a></div>
+  <div class="title-cn">神经前体细胞的协调性适应促进灵长类新皮层缩小。</div>
+  <div class="one-line">为探究新大陆猴类新皮层缩小的发育基础，作者利用普通狨猴和人类大脑类器官、胎儿狨猴新皮层组织及组织学数据，系统比较顶端和基底神经前体细胞的动态变化，发现多种祖细胞适应性改变汇聚于降低增殖能力和改变早期动力学，从而限制神经元产出和皮层大小。</div>
+  
+  <div class="meta">Science advances · 2026-09-25</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Tynianskaia L, Bastidas-Betancourt CM, Grewe EM, Kniep JM, Liutikaite N, Esiyok N, Göloğlu İB, Heide S, Rüger N, Lindenwald D, Drummer C, Petkov S, Di Donato N, Heide M</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1126/sciadv.aeg5563">10.1126/sciadv.aeg5563</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42777036/">https://pubmed.ncbi.nlm.nih.gov/42777036/</a></div><div class="d-block keywords">命中关键词：neural, ancestral</div><div class="d-block"><span class="lbl">推荐理由：</span>该研究仅聚焦于灵长类新皮层缩小的发育机制，虽涉及神经祖细胞和类器官技术，但缺乏演化比较视角与跨物种分析，局限于脊椎动物特有特征。</div><div class="d-block"><span class="lbl">背景：</span>灵长类新皮层的演化扩张与折叠是理解人类认知起源的关键，但新大陆猴中存在的较小、较光滑的新皮层代表了一种演化上的缩减现象。揭示其背后的神经发育程序改变，对于理解皮层大小调控的机制具有重要意义。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者利用普通狨猴和人类大脑类器官模型，结合胎儿狨猴新皮层组织的单细胞分析，以及已发表的组织学数据，系统比较了两物种神经前体细胞的增殖动态和分化特征。</div><div class="d-block"><span class="lbl">研究结果：</span>研究发现狨猴神经前体细胞存在多种适应性改变，包括顶端和基底祖细胞增殖能力下降、早期祖细胞动力学改变，这些变化共同导致神经元产出减少，从而限制新皮层的大小和折叠程度。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究为理解灵长类新皮层大小的发育调控提供了机制性见解，但局限于单一物种内的比较，缺乏演化框架下的跨物种分析，对非模型动物神经系统演化的直接参考价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>大多数灵长类具有大而高度折叠的新皮层，但部分新大陆猴（如普通狨猴）呈现小而光滑的无脑回皮层。作者结合狨猴和人类大脑类器官、胎儿狨猴新皮层组织及组织学分析，揭示顶端和基底神经前体细胞的多项协调性适应，这些改变汇聚于降低祖细胞扩增能力、改变早期动力学并限制神经元产出，从而导致新皮层缩小。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Most primates have a large, highly folded (gyrencephalic) neocortex, a feature present in the primate common ancestor. In contrast, several New World monkey species display a comparatively small and largely smooth, unfolded (lissencephalic) neocortex. One prominent example is the common marmoset, an increasingly popular model in neuroscience. This phenotype likely reflects an evolutionary reduction from the ancestral primate condition, implying modifications in neurodevelopmental programs. One essential basis for neocortical development is the activity and behavior of neural progenitor cells (NPCs). Here, we identify coordinated adaptations in NPC biology that bias neurodevelopmental trajectories toward neocortical downscaling. By combining marmoset and human cerebral organoids with analyses of fetal marmoset neocortical tissue and previously published histological data, we uncover multiple adaptations in apical and basal progenitors that converge on reduced progenitor capacity, alter early progenitor dynamics, and likely constrain neuronal output, thereby limiting the size and folding of the marmoset neocortex.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg5563&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg5563&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg5563&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg5563&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg5563&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg5563&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg5563&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg5563&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aeg5563&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 3</span><span class="badge b-relate">Relate</span><span class="score">4.8</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42777033/" target="_blank" rel="noopener">Transposable elements as evolutionary catalysts of ant macrodiversity.</a></div>
+  <div class="title-cn">转座元件作为蚂蚁宏观多样性演化的催化剂</div>
+  <div class="one-line">为揭示转座元件在适应性辐射中的宏观演化作用，作者分析了163个覆盖12个蚂蚁亚科的基因组，通过比较基因组学方法鉴定了物种最丰富蚁类支系祖先中趋同的转座元件爆发事件，发现转座元件与嗅觉受体等关键基因家族扩张相关，并揭示蚂蚁基因组的区室化特征，为理解转座元件依赖的基因组演化在白垩纪-古近纪灭绝事件后蚂蚁快速多样化中的作用提供了证据。</div>
+  
+  <div class="meta">Science advances · 2026-09-25</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Schrader L, Rinke JL, Errbii M, Teresi SJ, van den Bos E, Xiong Z, Vizueta J, Boomsma JJ, Gadau J, Zhang G</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1126/sciadv.aee0306">10.1126/sciadv.aee0306</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42777033/">https://pubmed.ncbi.nlm.nih.gov/42777033/</a></div><div class="d-block keywords">命中关键词：transposable element, macroevolutionary, ant, Genome evolution</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文虽涉及蚂蚁基因组演化，但缺乏单细胞/神经发育视角，且未涉及脑细胞类型同源比较或神经系统演化，与研究者核心方向差距较大。</div><div class="d-block"><span class="lbl">背景：</span>基因组演化如何驱动生物多样性的形成是进化生物学的核心问题。转座元件作为基因组的重要组成部分，其在适应性辐射中的宏观演化角色因缺乏足够系统发育覆盖度的基因组资源和适当的比较方法而长期不明。蚂蚁作为物种极其丰富的昆虫类群，其基因组演化与生态多样化的关系为研究这一问题提供了理想系统。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者构建163个蚂蚁基因组的比较基因组学数据集，覆盖12个现存蚂蚁亚科；采用系统发育基因组学方法鉴定转座元件的获得历史和时间分布；通过关联分析探究转座元件与基因家族扩张的关系；分析基因组的区室化特征，比较转座元件富集区与贫乏区的进化动态。</div><div class="d-block"><span class="lbl">研究结果：</span>研究鉴定出物种最丰富蚁类支系祖先中趋同的转座元件爆发事件，这些爆发早于约6600万年前白垩纪-古近纪灭绝事件后的快速物种多样化；发现转座元件与嗅觉受体等关键基因家族的扩张显著相关；揭示蚂蚁基因组存在明显的区室化，分为快速演化的转座元件富集区和更保守的转座元件贫乏区。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究建立了转座元件在蚂蚁适应性辐射中宏观演化作用的框架，表明转座元件依赖的基因组演化对蚂蚁的快速多样化具有广泛影响。研究提示在其他主要生物谱系中进行类似比较分析以重建转座元件更广泛宏观演化影响的价值，但主要聚焦于基因组架构层面，未深入探讨神经系统或行为演化的细胞分子基础。</div><div class="d-block"><span class="lbl">中文全摘要：</span>转座元件是基因组演化的关键驱动因素，但其在适应性辐射中的宏观演化作用因缺乏高质量基因组资源和适当比较方法而了解不足。本研究分析163个跨越12个现存蚂蚁亚科的基因组，以表征过去1亿年间转座元件的影响。研究发现最丰富蚁类支系祖先中存在趋同的转座元件获得爆发，早于白垩纪-古近纪灭绝事件后的快速多样化；转座元件与嗅觉受体等关键基因家族扩张相关，并揭示蚂蚁基因组区室化为快速演化的转座元件富集区和更保守的转座元件贫乏区。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Transposable elements (TEs) are key contributors to genome evolution, yet their macroevolutionary roles in adaptive radiations remain poorly understood, as high-quality genomic resources at sufficient phylogenetic breadth and appropriate comparative methods have been lacking. Here, we analyze 163 genomes spanning 12 of 16 extant ant subfamilies to characterize TE impacts over the past 100 million years. We identify convergent TE acquisition bursts in ancestors of the most speciose ant clades, preceding rapid diversification following the Cretaceous-Paleogene extinction event approximately 66 million years ago. We demonstrate that TEs associate with expansions of odorant receptors and other key gene families and reveal notable compartmentalization of ant genomes into faster-evolving TE-rich and more conserved TE-poor regions. Our findings demonstrate the broad-scale impact of TE-dependent genome evolution during ant adaptive radiation and suggest that similar comparative analyses across other major lineages will be worthwhile to reconstruct the wider macroevolutionary impact of TEs.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aee0306&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aee0306&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aee0306&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aee0306&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aee0306&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aee0306&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aee0306&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aee0306&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1126/sciadv.aee0306&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 4</span><span class="badge b-relate">Relate</span><span class="score">4.66</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43230495/" target="_blank" rel="noopener">Early evolution of salinity adaptation in vertebrates and its hormonal control in anadromous sea lamprey.</a></div>
+  <div class="title-cn">脊椎动物早期盐度适应性演化及其在溯河洄游海七鳃鳗中的激素调控</div>
+  <div class="one-line">为探究脊椎动物渗透调节机制的演化起源，作者以海七鳃鳗为模型，采用比较基因组学、系统发育和生理学方法，分析离子转运蛋白基因家族的扩增历史及激素调控，发现Na+/K+-ATPase等基因通过环口类六倍化和串联重复产生旁系同源基因，且催乳素样激素与生长激素对渗透调节具有功能分化，提示复杂离子转运网络和激素调控在脊椎动物演化早期即已出现。</div>
+  
+  <div class="meta">Molecular biology and evolution · 2026-12-23</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Gong N, Norstog JL, Regish AM, McCormick SD, Sheridan MA</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1093/molbev/msag311">10.1093/molbev/msag311</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43230495/">https://pubmed.ncbi.nlm.nih.gov/43230495/</a></div><div class="d-block keywords">命中关键词：whole-genome duplication, genome duplication, vertebrate evolution, lamprey</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦海七鳃鳗渗透压调控的生理学与比较基因组学，虽涉及脊椎动物早期演化，但完全未涉及神经系统、脑发育、单细胞组学或细胞类型演化等研究者核心方向。</div><div class="d-block"><span class="lbl">背景：</span>脊椎动物从海水到淡水的适应性演化是其成功殖民多样生境的关键，但渗透调节机制的分子基础仍不明确。海七鳃鳗作为无颌脊椎动物的代表，其独特的溯河洄游生活史使其成为研究古老渗透调节系统的理想模型。此外，环口类经历的全基因组加倍事件为理解基因重复与功能分化提供了研究窗口。</div><div class="d-block"><span class="lbl">研究方法：</span>研究采用比较基因组学分析海七鳃鳗及其他脊椎动物的离子转运蛋白基因家族；通过系统发育方法重建基因重复历史；利用盐度胁迫实验检测基因表达变化；通过激素处理（催乳素样激素和生长激素）评估内分泌调控效应。</div><div class="d-block"><span class="lbl">研究结果：</span>鉴定了海七鳃鳗中Na+/K+-ATPase和H+/K+-ATPase的α/β亚基及多种Na+-Cl-协同转运蛋白的旁系同源基因，揭示其起源于环口类六倍化和串联重复。两种Na+-K+-2Cl-协同转运蛋白旁系同源基因在共享的1R事件后分化。盐度挑战诱导组织特异性和盐度依赖性的转运蛋白基因表达变化。激素处理显示催乳素样激素增强淡水适应相关反应，而生长激素作用有限。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究揭示了脊椎动物早期渗透调节网络和激素控制的出现，表明复杂的离子转运蛋白网络和内分泌调控在 gnathostome-cyclostome 分裂之前即已建立，为理解脊椎动物淡水适应性演化的分子基础提供了重要见解。</div><div class="d-block"><span class="lbl">中文全摘要：</span>环境盐度适应性促进脊椎动物在水生和陆地生境中多样化，但其基因组和调控起源仍不清楚。溯河洄游的海七鳃鳗为研究渗透调节机制的早期演化提供了宝贵模型。研究结合比较基因组学、系统发育学和生理学方法，揭示Na+/K+-ATPase和H+/K+-ATPase的α/β亚基及多种Na+-Cl-协同转运蛋白的旁系同源基因通过环口类六倍化和串联重复产生；两种Na+-K+-2Cl-协同转运蛋白在1R全基因组 duplication后保留。盐度挑战实验显示这些基因的组织特异性和盐度依赖性表达变化，且催乳素样激素和生长激素对转运蛋白表达具有 contrasting 效应。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Adaptation to environmental salinities has enabled vertebrate diversification across aquatic and terrestrial habitats, yet its genomic and regulatory origins remain poorly understood. The jawless vertebrate sea lamprey (Petromyzon marinus), which migrates between freshwater and seawater habitats, provides a valuable model for investigating the early evolution of osmoregulatory mechanisms. We combined comparative genomic, phylogenetic, and physiological approaches to examine the diversification and endocrine regulation of ion transporters associated with ancient whole-genome duplication events, including the shared 1R event, gnathostome-specific 2R, and cyclostome hexaploidization. We elucidated the origins and duplication history of Na+/K+-ATPase (NKA) and H+/K+-ATPase (HKA) α- and β-subunit paralogs and multiple Na+-Cl- cotransporter paralogs in lamprey, revealing that these paralogs likely arose through cyclostome hexaploidization and tandem duplication. Two Na+-K+-2Cl- cotransporter paralogs were retained in lamprey and likely diverged following the shared 1R event, before the gnathostome-cyclostome split. Salinity challenges revealed tissue-specific and salinity-dependent changes in the mRNA expression of these transporter genes. Treatments with lamprey prolactin-like hormone (PRL-L) and growth hormone (GH) resulted in contrasting effects on transporter expression. PRL-L generally enhanced responses associated with freshwater adaptation, including regulation of NKA and HKA subunits, whereas GH had limited effects on transporters during salinity acclimation. These observations suggest functional divergence of PRL and GH actions on osmoregulation, potentially predating the gnathostome-cyclostome split. These findings indicate that complex ion-transporter networks and hormonal control of salinity responses emerged early in vertebrate evolution and contributed to freshwater adaptation, whereas lineage-specific duplications and divergence produced distinct ion-transporter paralogs in lampreys and jawed vertebrates.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag311&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag311&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag311&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag311&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag311&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag311&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag311&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag311&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag311&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 5</span><span class="badge b-relate">Relate</span><span class="score">3.36</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43210516/" target="_blank" rel="noopener">Tail development in vertebrates: chordoneural hinge and neuromesodermal precursor stem cells.</a></div>
+  <div class="title-cn">脊椎动物的尾部发育：脊索神经铰和神经中胚层前体干细胞</div>
+  <div class="one-line">为理解脊椎动物胚胎躯干-尾部发育机制，作者回顾了30年前的经典胚胎学研究，鉴定出尾部芽基中两类干细胞群体——脊索神经铰（CNH）和神经中胚层前体（NMP）细胞，通过非洲爪蟾谱系追踪和鹌鹑-鸡移植实验揭示CNH源自Spemann组织者并具有尾部诱导活性，NMP细胞则作为未分化中胚层的储存库，最后讨论了节肢动物后区生长区的 Evo-Devo 研究对理解中胚层信号与前后轴模式形成相互作用的启示。</div>
+  
+  <div class="meta">Comptes rendus biologies · 2026-12-18</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>De Robertis EM, Azbazdar Y</div><div class="d-block meta">DOI: <a href="https://doi.org/10.5802/crbiol.208">10.5802/crbiol.208</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43210516/">https://pubmed.ncbi.nlm.nih.gov/43210516/</a></div><div class="d-block keywords">命中关键词：evo-devo</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文聚焦脊椎动物尾部发育的胚胎学机制，虽涉及神经中胚层前体细胞和体轴发育，但缺乏单细胞组学技术、跨物种比较或脑/神经系统演化视角，与研究者核心方向关联较弱。</div><div class="d-block"><span class="lbl">背景：</span>脊椎动物胚胎躯干-尾部的发育机制是发育生物学中的经典问题，近年来胃类器官（gastruloids）研究的兴起重新激发了对该领域的兴趣。尾部结构的形成涉及复杂的细胞动力学和信号调控，其中干细胞群体的来源与特性尤为关键。</div><div class="d-block"><span class="lbl">研究方法：</span>本文为一篇综述性论文，主要回顾和整合了以下经典实验技术：非洲爪蟾的谱系追踪和移植实验、鹌鹑-鸡异种移植实验，以及比较发育生物学分析。</div><div class="d-block"><span class="lbl">研究结果：</span>尾部芽基包含两类不同的干细胞群体：脊索神经铰（CNH）和神经中胚层前体（NMP）细胞。CNH源自Spemann组织者，表达Chordin和ADMP等背侧基因，具有尾部诱导活性。NMP细胞高表达Brachyury，作为未分化中胚层的储存库。Hensen结节后退过程中，其留下脊髓底板、整个脊索和背侧内胚层条带，而不与尾部其他组织混合。剩余组织按背腹轴顺序源自NMP/原条前体。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究强调了尾部芽基作为特化干细胞来源的重要性，这些干细胞经历大规模增殖。作者提出节肢动物后区生长区中含有特化母干细胞的Evo-Devo研究可能为理解背腹信号系统与前后轴模式形成中干细胞之间的通讯提供比较视角，但这种跨物种比较的讨论较为初步和推测性。</div><div class="d-block"><span class="lbl">中文全摘要：</span>基于胃类器官研究的复兴，本文回顾了脊椎动物胚胎躯干-尾部发育的经典胚胎学工作。尾部芽基包含至少两类干细胞来源：脊索神经铰（CNH）和神经中胚层前体（NMP）细胞。非洲爪蟾研究表明尾部芽基并非均质胚芽，尾部多群细胞直接源自胚孔的续续原肠作用。CNH表达Chordin和ADMP等背侧基因，而NMP细胞高表达Brachyury，代表尾部芽基中未分化中胚层的储存库。谱系追踪显示CNH源自Spemann组织者并保持尾部诱导活性。鹌鹑-鸡移植实验表明Hensen结节后退时留下脊髓底板、整个脊索和背侧内胚层条带。尾部芽基是经历大规模增殖的特化干细胞来源。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Recent work on gastruloids has reignited interest in the development of the trunk-tail of the vertebrate embryo. Here we review work from 30 years ago that sheds light on the embryology of tail tissues. The tailbud contains at least two sources of stem cells, chordoneural hinge (CNH) and neuromesodermal precursor (NMP) cells. Work in Xenopus showed that the tailbud is not a homogeneous blastema and that the multiple populations of the tail derive from the blastopore in a direct continuation of gastrulation. Dorsal genes such as Chordin and ADMP are expressed in the CNH, while high Brachyury expression is found in the NMP cells, which represent the reservoir of undifferentiated mesodermal cells in the tailbud. Lineage tracing studies showed that the CNH is seamlessly derived from Spemann&#x27;s organizer and that these cells retain tail inductive activity when tailbud CNH is transplanted into frog gastrulae. Studies using quail-chick transplantation by Nicole Le Douarin and colleagues have shown that as Hensen&#x27;s node regresses in an antero-posterior (A-P) direction, it leaves behind in its wake the floor plate of the spinal cord, the cells of the entire notochord, and a thin strip of dorsal endoderm, without mixing with the rest of tail tissues. The remaining tissues derive from NMP/primitive streak precursors in an orderly succession of dorsal-ventral (D-V) tissues. The tailbud is a source of distinct stem cells that undergo massive proliferation. We discuss how Evo-Devo studies on arthropods that segment from posterior growth zones containing distinct mother stem cells might inform how CNH/midline signals, representing the D-V signaling system, communicate with posterior growth zone/NMP stem cells responsible for A-P patterning.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.5802/crbiol.208&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.5802/crbiol.208&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.5802/crbiol.208&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.5802/crbiol.208&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.5802/crbiol.208&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.5802/crbiol.208&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.5802/crbiol.208&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.5802/crbiol.208&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.5802/crbiol.208&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+<h2 class="section-title">计算生物学</h2>
+
+<div class="card c-must">
+  <div class="card-head"><span class="rank">Rank 6</span><span class="badge b-must">Must Read</span><span class="score">6.24</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.21.775946" target="_blank" rel="noopener">BLAIP: A transferable brain language model for atlas interpretation and prediction</a></div>
+  <div class="title-cn">BLAIP：一种可迁移的脑语言模型用于图谱解读与预测</div>
+  <div class="one-line">为解决大规模脑细胞图谱知识难以转化为可迁移分析模型的挑战，作者基于MAPbrain数据库构建涵盖126百万细胞的七灵长类知识库MAPbrain-126M，并开发领域适配大语言模型BLAIP，通过监督微调与强化学习实现指令引导预测与细胞表征学习，证明其在跨物种迁移、空间域注释、细胞聚类及扰动响应预测中的优势，为脑图谱知识的可迁移预测建模提供框架。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-23</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Hong, B.; Zhang, J.; Wang, W.; Wang, M.; Wang, X.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.21.775946">10.64898/2026.12.21.775946</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.21.775946">https://www.biorxiv.org/content/10.64898/2026.12.21.775946</a></div><div class="d-block keywords">命中关键词：brain development, brain, cross-species, Cell atlas, Cellular diversity, large language model</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文开发了跨物种脑单细胞图谱整合预测的大语言模型工具，虽聚焦灵长类且缺乏演化分析，但其跨物种迁移能力与该研究者的比较单细胞图谱方法需求高度相关。</div><div class="d-block"><span class="lbl">背景：</span>大规模单细胞图谱技术已产生海量脑细胞数据，但如何将这些分散的知识转化为可迁移、可解释的预测模型仍是关键瓶颈。大语言模型在自然语言处理中的成功提示其可能适用于生物学知识的整合与推理。灵长类作为人类近缘物种，其脑发育和细胞多样性的比较研究对理解人类大脑演化具有重要意义，但现有工具缺乏系统性的跨物种知识迁移能力。</div><div class="d-block"><span class="lbl">研究方法：</span>作者整合MAPbrain数据库与新收集数据集构建MAPbrain-126M知识库，涵盖七个灵长类物种约1.26亿细胞；将基因表达、细胞身份、解剖组织和发育背景信息组织为128万条指令示例构成MAPbrain-corpus；开发BLAIP模型，采用监督微调、强化学习和混合训练策略进行领域适配；评估其在空间域注释、细胞聚类、跨物种迁移、扰动响应预测等任务中的性能。</div><div class="d-block"><span class="lbl">研究结果：</span>BLAIP展现出稳健的跨物种迁移能力，生成的嵌入有效保留细胞身份和组织结构信息；在空间域和细胞聚类注释任务中优于基准方法；任务特异性适应实现了跨转录组技术和物种的数据整合，能够预测对未见扰动组合的响应，并建模扰动诱导的谱系组成和细胞状态变化。</div><div class="d-block"><span class="lbl">研究意义：</span>BLAIP建立了将大规模脑图谱知识转化为可迁移预测模型的框架，为脑发育研究、细胞类型注释和跨物种比较提供了新工具；其跨物种迁移能力对未来开展更广泛的比较单细胞图谱研究具有方法学参考价值，但当前应用局限于灵长类，尚未充分拓展至该研究者关注的更广泛双侧动物类群。</div><div class="d-block"><span class="lbl">中文全摘要：</span>大规模脑细胞图谱揭示了跨物种、解剖区域和生命阶段的广泛细胞多样性，但将此知识转化为可迁移分析模型仍具挑战。基于MAPbrain数据库并整合新收集的转录组数据集，作者构建了涵盖约1.26亿个七灵长类细胞的综合知识库MAPbrain-126M，进一步组织为包含128万条指令示例的MAPbrain-corpus。利用该语料库开发了BLAIP模型，通过监督微调、强化学习和混合训练统一指令引导预测与细胞表征学习，证明其稳健的跨物种迁移能力、保留细胞身份与组织结构的嵌入能力，以及在空间域和细胞聚类注释中的优势，并实现跨转录组技术和物种整合、未知扰动组合响应预测及谱系组成和细胞状态变化建模。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Large-scale brain cell atlases have revealed extensive cellular diversity across species, anatomical regions and life stages, yet translating this knowledge into transferable analytical models remains challenging. Building upon our previously established MAPbrain database and incorporating newly collected transcriptomic datasets, we constructed MAPbrain-126M, a comprehensive knowledge base of brain development and cellular diversity encompassing approximately 126 million cells from seven primate species. We further organized this knowledge into MAPbrain-corpus, comprising 1.28 million instruction-based examples linking gene expression, cellular identity, anatomical organization and developmental context across biological scales. Using this corpus, we developed BLAIP, a domain-adapted large language model that unifies instruction-guided prediction and cellular representation learning through supervised fine-tuning, reinforcement learning and hybrid training. BLAIP demonstrated robust cross-species transfer, produced embeddings preserving cellular identity and tissue organization, and outperformed benchmarked methods in spatial-domain and cell-cluster annotation. Task-specific adaptation further enabled integration across transcriptomic technologies and species, prediction of responses to unseen perturbation combinations, and modelling of perturbation-induced changes in lineage composition and cellular states. BLAIP established a framework for converting large-scale brain atlas knowledge into transferable predictive models for cellular identity, organization and state.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.21.775946&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.21.775946&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.21.775946&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.21.775946&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.21.775946&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.21.775946&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.21.775946&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.21.775946&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.21.775946&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 7</span><span class="badge b-relate">Relate</span><span class="score">3.95</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43229489/" target="_blank" rel="noopener">GeneSPT: Gene-Conditioned Decoding and Predictable Spatial Program Transfer for Unmeasured Gene Expression Prediction in Spatial Transcriptomics.</a></div>
+  <div class="title-cn">GeneSPT：基于基因条件解码和可预测空间程序转移的空间转录组学未测量基因表达预测</div>
+  <div class="one-line">为解决空间转录组学中基因覆盖度不足和检测灵敏度有限导致的基因缺失问题，作者开发了GeneSPT深度学习框架，结合目标基因条件神经解码与可预测空间程序转移，利用参考基因描述符与空间表达表征预测未测量基因的空间表达，在六个跨平台数据集中较六种对比方法提升了基因水平的Spearman相关性、标准化均方根误差和Jensen-Shannon散度表现，并在seqFISH+数据中实现了最优的细胞类型相关基因恢复效果，为参考信息指导的空间基因表达补全提供了新工具。</div>
+  
+  <div class="meta">DNA research : an international journal for rapid publication of reports on genes and genomes · 2026-12-23</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Gong L, Le Z, Jiang F, Ji Y, Deng J, Xu S</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1093/dnares/dsag024">10.1093/dnares/dsag024</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43229489/">https://pubmed.ncbi.nlm.nih.gov/43229489/</a></div><div class="d-block keywords">命中关键词：neural, Spatial transcriptomics, deep learning</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文提出了一种空间转录组学基因表达预测的深度学习方法，虽属空间组学技术工具，但完全不涉及演化、跨物种比较或脑/神经研究，对该研究者直接参考价值有限。</div><div class="d-block"><span class="lbl">背景：</span>空间转录组学技术在保留空间位置信息的同时测量基因表达，但受技术限制，许多基因因表达量低或探针设计缺失而未被检测，形成大量数据缺口。如何准确预测这些未测量基因的空间表达模式，对于完整理解组织微环境和细胞状态分布至关重要。近年来，深度学习在单细胞和空间转录组数据插补、去噪和预测任务中展现出潜力，但针对空间转录组特异性的基因表达预测方法仍有待发展。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者开发了GeneSPT框架，包含两个核心分支：第一分支为目标基因条件神经解码器，将参考数据库中的基因描述符与测量得到的空间表达表征进行整合；第二分支为可预测空间程序转移模块，将测量表达分解为组织特异性空间组分，并基于参考描述符预测目标基因对应系数。最终预测通过基因依赖的融合规则结合，该规则在验证基因上进行优化选择。</div><div class="d-block"><span class="lbl">研究结果：</span>GeneSPT在六个横跨基于测序和基于成像平台的数据集中，较六种对比方法展现出更优的基因水平Spearman相关性、标准化均方根误差和Jensen-Shannon散度指标。消融实验和对照实验证实了参考来源基因信息与组织特异性空间组分的互补贡献。在seqFISH+数据中，GeneSPT在恢复前20和前50个具有正细胞类型关联效应的基因方面达到最优整体表现。</div><div class="d-block"><span class="lbl">研究意义：</span>GeneSPT为空间转录组学数据中未测量基因的表达预测提供了新的计算方法学工具，其参考信息指导的预测策略可提升空间数据的基因覆盖度。然而，该工具目前仅适用于单一物种内的数据补全，缺乏跨物种比较或演化分析功能，且未涉及脑/神经系统特异性应用，对于以演化比较为核心视角的研究者而言，其直接应用价值主要限于未来构建跨物种空间图谱时的技术储备。</div><div class="d-block"><span class="lbl">中文全摘要：</span>空间转录组学可测量组织内基因表达，但有限的基因覆盖度和检测灵敏度导致大量基因未被测量。本研究提出GeneSPT深度学习框架，结合目标基因条件神经解码与可预测空间程序转移预测未测量空间表达：神经解码分支整合参考来源基因描述符与测量空间表达表征，第二分支将测量表达分解为组织特异性空间组分并预测目标基因系数，两预测通过基因依赖融合规则结合。在横跨测序和成像平台的六个数据集中，GeneSPT较六种方法改善了基因水平Spearman相关性、标准化均方根误差和Jensen-Shannon散度。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Spatial transcriptomics measures gene expression within tissues, but limited gene coverage and detection sensitivity leave many genes unmeasured. Here we present GeneSPT, a deep learning framework that combines target-gene-conditioned neural decoding with Predictable Spatial Program Transfer to predict unmeasured spatial expression. The neural decoder integrates reference-derived gene descriptors with representations of measured spatial expression. The second branch decomposes measured expression into tissue-specific spatial components and predicts target-gene coefficients from the reference descriptors. The two predictions are combined using a gene-dependent fusion rule selected on validation genes. Across six datasets spanning sequencing- and imaging-based platforms, GeneSPT shows improved gene-wise Spearman correlation, standardized root mean squared error and Jensen-Shannon divergence relative to six comparison methods. Ablation and control experiments support the complementary contributions of reference-derived gene information and tissue-specific spatial components. In seqFISH+, GeneSPT achieved the highest overall recovery of the top 20 and top 50 genes with positive cell-type-associated effects among the evaluated methods. These results support reference-informed prediction of held-out genes within the analyzed tissue sections. The GeneSPT source code is available at https://github.com/erfou11/GeneSPT.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/dnares/dsag024&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/dnares/dsag024&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/dnares/dsag024&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/dnares/dsag024&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/dnares/dsag024&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/dnares/dsag024&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/dnares/dsag024&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/dnares/dsag024&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/dnares/dsag024&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 8</span><span class="badge b-relate">Relate</span><span class="score">3.64</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43230483/" target="_blank" rel="noopener">Interspecies Differential Gene Expression Analysis with Regularized Phylogenetic Linear Models.</a></div>
+  <div class="title-cn">基于正则化系统发育线性模型的跨物种差异基因表达分析</div>
+  <div class="one-line">为解决跨物种RNA-Seq数据中系统发育相关性与高噪声双重挑战导致的差异基因表达检测假阳性问题，作者整合limma与系统发育比较方法(EVE)开发phyloD工具，在四物种啮齿类数据集模拟与实证分析中证明其能准确控制假发现率并发现更多与顺式调控变化一致的差异表达基因，为比较转录组学提供了可靠的统计框架。</div>
+  
+  <div class="meta">Molecular biology and evolution · 2026-12-23</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Gallopin M, Daunesse M, Lespinet O, Liehrmann A, Bastide P</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1093/molbev/msag331">10.1093/molbev/msag331</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43230483/">https://pubmed.ncbi.nlm.nih.gov/43230483/</a></div><div class="d-block"><span class="lbl">推荐理由：</span>该论文提出跨物种差异表达分析的新统计工具phyloDE，整合系统发育信息与RNA-Seq噪声控制，虽非脑/神经特异性方法，但可直接应用于该研究者的跨物种比较单细胞转录组数据分析，助力其 ancestral cell type reconstruction 和 cross-species cell type homology comparison 等核心工作。</div><div class="d-block"><span class="lbl">背景：</span>比较转录组学是揭示生物表型多样化分子机制的重要手段，但跨物种RNA-Seq差异表达分析面临独特统计挑战。进化漂变导致基因表达存在系统发育相关性，忽略此相关性将严重膨胀假发现率；同时RNA-Seq数据的高噪声与样本量限制要求专门的统计处理方法。现有工具未能同时应对这两大挑战，制约了跨物种比较研究的可靠性。</div><div class="d-block"><span class="lbl">研究方法：</span>作者开发phyloDE方法，结合limma的经验贝叶斯框架与系统发育比较模型的方差-协方差结构，通过正则化系统发育线性模型估计谱系间差异表达；在四物种啮齿类（大鼠、小鼠、裸鼹鼠、地松鼠）组织转录组数据上进行模拟与实证验证，并与EVE、limma等方法比较FDR控制与统计效能；进一步将差异表达基因与顺式调控元件变化进行关联分析。</div><div class="d-block"><span class="lbl">研究结果：</span>phyloDE在所有模拟设置中均能准确控制假发现率，而EVE和limma在不同场景下出现FDR失控；在实证数据分析中，phyloDE检测到比EVE更多的差异表达基因，且这些基因表现出更一致的顺式调控景观变化，验证了方法在真实数据中的优越性与生物学相关性。</div><div class="d-block"><span class="lbl">研究意义：</span>phyloDE为跨物种比较转录组研究提供了可靠的统计工具，填补了传统差异表达分析与系统发育比较方法之间的空白；对于该研究者所从事的跨物种单细胞图谱比较、祖先细胞类型重建等研究具有直接的方法学借鉴价值，可提升其cross-species cell type homology分析的统计严谨性。</div><div class="d-block"><span class="lbl">中文全摘要：</span>跨物种比较转录组数据集被广泛用于研究表型多样化的分子基础，但检测谱系间差异表达基因面临两大挑战：随机进化漂变导致的系统发育相关性会膨胀假发现率，而RNA-Seq数据的多重检验与高噪声特性需要专门统计工具。传统工具如limma和经典系统发育比较方法如EVE模型各仅能解决其中一个问题。本文提出phyloD，融合两种方法优势；基于四物种啮齿类数据的模拟显示其能准确控制FDR并保持合理统计效能，实证分析发现比EVE更多具一致顺式调控变化的差异表达基因。该方法以R包实现。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Comparative transcriptomic datasets are increasingly used to investigate the molecular basis of phenotypic diversification across species. However, finding genes that are differentially expressed (DE) between lineages remains challenging, for two main reasons. First, the random evolutionary drift can blur the signal left by lineage-specific shifts in mean expression, and induces phylogenetic correlations that, if ignored, can widely inflate the False Discovery Rate (FDR), i.e., the amount of spuriously detected genes. Second, DE analysis from RNA-Seq data involves multiple testing on many genes for a small number of individual measurements with high noise, and requires dedicated statistical tools. Traditional DE tools, such as limma, and classical Phylogenetic Comparative Methods (PCMs), such as the Expression Variance and Evolution (EVE) model, are both designed to tackle one of these two challenges alone, but both fail in the context of inter-species RNA-Seq data. In this work, we present phyloDE, a new tool for inter-species DE, that aims at taking the best from both approaches. On simulations based on a recently published four-species rodent dataset, we show that, contrary to other methods, phyloDE correctly controls the FDR in all settings, while keeping a reasonable power. When reanalyzing the empirical dataset, phyloDE discovers more DE genes that exhibit consistent changes in their cis-regulatory landscape compared to EVE in all the experimental settings. The method is implemented in R, with an interface inheriting from limma.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag331&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag331&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag331&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag331&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag331&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag331&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag331&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag331&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/molbev/msag331&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 9</span><span class="badge b-relate">Relate</span><span class="score">3.41</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.15.774305" target="_blank" rel="noopener">scVarSim enables nucleotide-resolution simulation of single-cell transcriptomes</a></div>
+  <div class="title-cn">scVarSim：实现单细胞转录组核苷酸分辨率模拟</div>
+  <div class="one-line">为解决现有单细胞RNA测序模拟器仅关注基因表达而忽略核苷酸水平变异的问题，作者开发了数据驱动的模拟器scVarSim，生成包含生殖系变异、体细胞突变和RNA编辑事件真实读数的单细胞转录组数据，建模单倍型、等位基因特异性表达、转录剪接、克隆谱系和细胞群体特异性RNA编辑。基准测试十种检测方法发现遗传变异与RNA编辑是彼此假阳性的主要来源，且细胞群体特异性RNA编辑可被误判为体细胞突变。该工具为核苷酸水平推断的准确性评估和计算方法改进提供了框架。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-18</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Wang, W.; Yamamoto, R.; Li, J. J.; Xiao, X.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.15.774305">10.64898/2026.12.15.774305</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.15.774305">https://www.biorxiv.org/content/10.64898/2026.12.15.774305</a></div><div class="d-block keywords">命中关键词：scRNA-seq</div><div class="d-block"><span class="lbl">推荐理由：</span>单细胞转录组变异模拟工具，虽与演化比较无直接关联，但可为跨物种细胞类型同源性鉴定中的技术噪声评估提供方法参考。</div><div class="d-block"><span class="lbl">背景：</span>单细胞RNA测序技术的广泛应用催生了对模拟数据的需求，以评估和优化计算方法。然而，现有模拟器主要关注基因表达水平的模拟，缺乏对核苷酸分辨率变异（包括生殖系变异、体细胞突变和RNA编辑）的精细化模拟能力。这在需要区分不同变异来源的单细胞研究中尤为关键，例如肿瘤异质性分析和RNA编辑检测。</div><div class="d-block"><span class="lbl">研究方法：</span>作者开发了scVarSim，一种数据驱动的单细胞转录组模拟器。该方法整合经验读数覆盖度和测序错误特征，建立包含单倍型相位、等位基因特异性表达、可变剪接、克隆谱系关系和细胞群体特异性RNA编辑的综合模拟框架。</div><div class="d-block"><span class="lbl">研究结果：</span>scVarSim成功模拟了多种核苷酸水平变异事件。基准测试十种检测方法发现，遗传变异与RNA编辑互为假阳性的主要来源，方法性能依赖于注释完整性和基因组背景。单纯增加读数覆盖度未能解决此模糊性，且细胞群体特异性RNA编辑可被误判为体细胞突变。</div><div class="d-block"><span class="lbl">研究意义：</span>scVarSim为系统表征单细胞转录组核苷酸水平推断的准确性、局限性和错误来源提供了标准化框架，并有助于开发改进的计算方法。该工具虽不直接涉及演化生物学问题，但其模拟框架未来或可拓展应用于跨物种比较中的技术偏差评估。</div><div class="d-block"><span class="lbl">中文全摘要：</span>现有单细胞RNA测序模拟器主要聚焦基因表达，限制了其在评估核苷酸水平变异检测方法中的效用。本研究提出scVarSim，一种数据驱动的模拟器，可生成具有生殖系变异、体细胞突变和RNA编辑事件单细胞真实值的现实scRNA-seq读数。scVarSim建模单倍型、等位基因特异性表达、转录剪接、克隆谱系和细胞群体特异性RNA编辑，同时保留经验读数覆盖度和测序错误特征。对十种检测方法的基准测试揭示，遗传变异和RNA编辑是彼此检测中假阳性的主要来源，不应独立处理。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Existing single-cell RNA sequencing (scRNA-seq) simulators largely focus on gene expression, limiting their utility for evaluating methods that interrogate nucleotide-level variation. Here we present scVarSim, a data-driven simulator that generates realistic scRNA-seq reads with single-cell ground truth for germline variants, somatic mutations and RNA editing events. scVarSim models haplotypes, allele-specific expression, transcript splicing, clonal phylogenies and cell-population-specific RNA editing while preserving empirical read coverage and sequencing-error profiles. Benchmarking ten detection methods revealed that genetic variants and RNA editing are major sources of false positives in each other&#x27;s detection and should not be treated independently, with relative method performance depending on annotation completeness and genomic context. Increased read coverage alone did not resolve this ambiguity. Moreover, cell-population-specific RNA editing can be mistaken for somatic mutations. scVarSim enables systematic characterization of the accuracy, limitations and error sources of nucleotide-level inference from single-cell transcriptomes and provides a framework for developing improved computational methods.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.15.774305&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.15.774305&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.15.774305&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.15.774305&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.15.774305&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.15.774305&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.15.774305&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.15.774305&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.15.774305&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 10</span><span class="badge b-relate">Relate</span><span class="score">3.37</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.13.773755" target="_blank" rel="noopener">A learnable generalization of pseudobulking for single-cell RNA-seq</a></div>
+  <div class="title-cn">一种可学习的伪批量方法在单细胞RNA测序中的推广</div>
+  <div class="one-line">为解决单细胞RNA测序数据噪声高、传统去噪和伪批量方法效率低的问题，作者提出一种基于模型的可学习伪批量方法，通过整合多个观测值构建更高质量的细胞表达谱，证实该方法可用更少细胞数达到传统多细胞伪批量的质量，且在低细胞数和供体数条件下能显著改善通路富集和差异表达分析结果，为单细胞数据降维去噪提供了新策略。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-20</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Untalan, M. Z. G.; Ding, J.; Vasconcellos Vargas, D.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.13.773755">10.64898/2026.12.13.773755</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.13.773755">https://www.biorxiv.org/content/10.64898/2026.12.13.773755</a></div><div class="d-block keywords">命中关键词：scRNA-seq</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文提出单细胞RNA-seq的新型去噪和伪批量方法，虽为通用方法学工具，但可能间接辅助跨物种单细胞比较研究中的数据质量控制。</div><div class="d-block"><span class="lbl">背景：</span>单细胞RNA测序技术能解析单个细胞的转录状态，但原始数据受技术噪声和生物变异干扰，常规去噪和伪批量处理在保留细胞异质性的同时提升信号可靠性方面面临挑战，尤其在样本量有限时。</div><div class="d-block"><span class="lbl">研究方法：</span>作者开发了一种模型驱动的可学习伪批量框架，将单细胞表达谱去噪与多谱伪批量整合相结合，通过概率模型或深度学习从部分细胞观测中推断高质量的聚合表达谱，并系统评估其在通路分析和差异表达中的性能。</div><div class="d-block"><span class="lbl">研究结果：</span>该方法在少量细胞输入时即可达到与传统多细胞伪批量相当的质量，显著优于现有去噪方法；在低细胞数和少供体条件下，通路富集分析和差异表达检测的准确性和稳定性均得到提升。</div><div class="d-block"><span class="lbl">研究意义：</span>该工作为单细胞数据分析提供了兼具去噪和批量效应校正功能的通用工具，虽非针对演化或神经研究设计，但其提升数据质量的特性可间接支持跨物种单细胞比较图谱构建中的低质量样本处理问题，对比较单细胞转录组学方法学有一定参考价值。</div><div class="d-block"><span class="lbl">中文全摘要：</span>单细胞RNA测序数据存在高噪声问题，传统去噪和伪批量方法存在局限。作者提出一种基于模型的可学习伪批量新方法，通过多观测值整合构建高质量表达谱。结果显示该方法可用少量细胞达到多细胞伪批量质量，在低细胞数和供体数下显著改善通路富集和差异表达分析，为单细胞数据去噪提供了创新解决方案。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Single-cell RNA sequencing (scRNA-seq) profiles describe the transcriptomic states of individual cells. Comparing these states reveals differences in transcriptional programs, which shows how cells behave, become diseased, recover and respond to their environment. However, these profiles are noisy, so profile denoising and pseudobulking are routinely used to make them more reliable. Here we present a new way of denoising profiles that combines these approaches: a model-based approach to pseudobulking that uses multiple observations to construct a higher-quality profile. This approach achieves the quality of many-cell pseudobulks from a fraction of the cells. It also gives generally better results in pathway enrichment and differential expression analyses at low cell and donor counts. Our results demonstrate a new kind of model that combines single-profile denoising with multi-profile pseudobulking.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.13.773755&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.13.773755&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.13.773755&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.13.773755&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.13.773755&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.13.773755&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.13.773755&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.13.773755&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.13.773755&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<h2 class="trend-title">今日推荐文献价值总结</h2>
+<p class="trend-layer">趋势分析层 · 基于今日 Must Read/Important 论文 AI 生成（无则取评分 Top 5）</p>
+<div class="trend-overview">今日推荐的7篇文献覆盖神经科学与生物医学工程的多个前沿领域，从脑图谱大模型、神经发育机制到神经再生材料均有涉及。其中最引人注 BLAIP 工作——首次将大语言模型引入脑细胞图谱分析，实现了跨物种知识迁移，标志着AI for Science在神经科学中的深度渗透；同时，关于新大陆猴类皮层缩小的类器官研究，为进化神经生物学提供了关键的发育视角。</div>
+<div class="trend-block"><div class="trend-block-title">聚焦方向</div><div class="trend-dir"><span class="trend-dir-no">一是</span>神经认知与环路动力学：聚焦神经序列生成机制与扁形虫学习行为验证，揭示了从简单生物到高等动物的神经计算共性及实验可重复性挑战</div>
+<div class="trend-dir"><span class="trend-dir-no">二是</span>脑发育与进化：通过灵长类皮层类器官、神经前体细胞动态分析等手段，阐明新皮层大小调控的发育机制，连接进化压力与分子细胞基础</div>
+<div class="trend-dir"><span class="trend-dir-no">三是</span>智能方法与疾病转化：涵盖大语言模型赋能脑图谱分析、AI引导动物模型选择及离子导电水凝胶治疗脑损伤，体现计算智能与生物材料的协同创新</div></div>
+<div class="trend-block"><div class="trend-block-title">共同趋势</div><div class="trend-text">这些论文共同反映出神经科学研究正经历从描述性向预测性、从单一模态向多模态整合的范式转变。一方面，人工智能（尤其是大语言模型和强化学习）开始深度介入复杂生物数据的建模与知识提取；另一方面，类器官、空间组学、神经工程等技术的成熟使得研究者能够在更精细的时空尺度上操控和观测神经系统。值得注意的是，跨物种比较和临床转化成为贯穿多篇工作的核心诉求。</div></div>
+<div class="trend-block"><div class="trend-block-title">对研究者的价值</div><div class="trend-text">对研究者而言，这批文献提供了多层次的切入机会：方法学层面，可借鉴领域适配大语言模型的构建思路，将类似策略迁移至其他器官图谱；实验设计层面，空间转录组学分析指南和动物模型选择框架能够帮助规避常见陷阱；临床转化层面，神经工程材料与机制研究的结合路径值得在卒中、脑外伤等场景中深化。此外，跨学科合作——特别是计算科学家与神经生物学家的协同——将成为突破现有瓶颈的关键。</div></div>
+
+<h2 class="submit-title">告诉我你想看什么</h2>
+<p class="submit-layer">提交后次日检索即生效 · 数据保存在本机（127.0.0.1:8710），经 GitHub 同步进入每日流水线</p>
+
+<div class="submit-card">
+  <h3>新增关键词</h3>
+  <p>有想看但没收到的方向？直接填写提交，次日检索即生效。<br>如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）</p>
+  <textarea id="kw-input" rows="2" placeholder="CRISPR 递送, 单细胞测序"></textarea>
+  <button class="submit-btn" id="kw-submit">提交关键词</button><span class="submit-status" id="kw-status"></span>
+</div>
+
+<div class="submit-card">
+  <h3>用文献优化关键词</h3>
+  <p>粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效。</p>
+  <textarea id="papers-input" rows="4" placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+  <button class="submit-btn" id="papers-submit">提交文献</button><span class="submit-status" id="papers-status"></span>
+</div>
+
+<p class="footer">Research Radar · 按日期归档：<a href="../index.html">全部日报列表</a><br>
+反馈数据写入仓库（云端 Worker 优先，本机 127.0.0.1:8710 回退），用于持续优化推荐与关键词权重</p>
+</div>
+
+<script>
+// 优先走 Cloudflare Worker（云端直写仓库），部署前占位符未替换时自动跳过；
+// Worker 不通时回退本机 feedback/server.py（127.0.0.1:8710）。
+var WORKER_URL = 'https://WORKER_URL_PLACEHOLDER.workers.dev';
+var WORKER_KEY = 'APP_KEY_PLACEHOLDER';
+var SERVERS = [];
+if (WORKER_URL.indexOf('PLACEHOLDER') === -1 && WORKER_KEY.indexOf('PLACEHOLDER') === -1) {
+  SERVERS.push({ base: WORKER_URL, key: WORKER_KEY });
+}
+SERVERS.push({ base: 'http://127.0.0.1:8710', key: null });
+var FAIL_HINT = '记录失败：云端与本机反馈服务均不可达（feedback/server.py）';
+
+// pathAndQuery 形如 '/feedback?paper_id=x&rating=good'；依次尝试各服务器，
+// 第一个成功的即返回，全部失败抛错。
+async function send(pathAndQuery) {
+  var lastErr = null;
+  for (var i = 0; i < SERVERS.length; i++) {
+    var s = SERVERS[i];
+    var url = s.base + pathAndQuery + (s.key ? '&k=' + encodeURIComponent(s.key) : '');
+    try {
+      var resp = await fetch(url, { method: 'GET' });
+      if (resp.ok || resp.status === 204) { return resp; }
+      lastErr = new Error('HTTP ' + resp.status);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw (lastErr || new Error('no server'));
+}
+
+// data-url 属性里存的是完整本机 URL，拆出 path+query 以适配多服务器。
+function pathOf(fullUrl) {
+  try {
+    var u = new URL(fullUrl);
+    return u.pathname + u.search;
+  } catch (e) {
+    return fullUrl;
+  }
+}
+
+document.querySelectorAll('.fb-btn').forEach(function (btn) {
+  btn.addEventListener('click', async function () {
+    var row = btn.closest('.fb-row');
+    var status = row.querySelector('.fb-status');
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(btn.dataset.url));
+      row.querySelectorAll('.fb-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录 ✓';
+      status.className = 'fb-status ok';
+      if (btn.dataset.url.indexOf('rating=bad') !== -1) {
+        var card = btn.closest('.card');
+        var rr = card ? card.querySelector('.reason-row') : null;
+        if (rr) { rr.style.display = 'flex'; }
+      }
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+});
+
+function wireReasonBtn(btn) {
+  btn.addEventListener('click', async function () {
+    var rr = btn.closest('.reason-row');
+    var status = rr.querySelector('.reason-status');
+    var url = btn.dataset.url;
+    if (btn.classList.contains('reason-custom')) {
+      var input = rr.querySelector('.reason-input');
+      var text = (input.value || '').trim();
+      if (!text) { status.textContent = '请先填写原因'; status.className = 'fb-status fail'; return; }
+      url = btn.dataset.base + encodeURIComponent(text);
+    }
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(url));
+      rr.querySelectorAll('.reason-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录原因 ✓';
+      status.className = 'fb-status ok';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+}
+document.querySelectorAll('.reason-btn').forEach(wireReasonBtn);
+
+function wireSubmit(btnId, inputId, statusId, path) {
+  var btn = document.getElementById(btnId);
+  if (!btn) { return; }
+  btn.addEventListener('click', async function () {
+    var input = document.getElementById(inputId);
+    var status = document.getElementById(statusId);
+    var text = (input.value || '').trim();
+    if (!text) { status.textContent = '请先填写内容'; status.className = 'submit-status fail'; return; }
+    status.textContent = '提交中…';
+    status.className = 'submit-status pending';
+    try {
+      await send(path + encodeURIComponent(text));
+      status.textContent = '已提交 ✓ 次日检索生效';
+      status.className = 'submit-status ok';
+      input.value = '';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'submit-status fail';
+    }
+  });
+}
+wireSubmit('kw-submit', 'kw-input', 'kw-status', '/keywords?text=');
+wireSubmit('papers-submit', 'papers-input', 'papers-status', '/keyword_papers?ids=');
+</script>
+</body>
+</html>
