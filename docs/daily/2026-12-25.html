@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Literature Intelligence Report · 2026-12-25</title>
+<style>
+  body { font-family: -apple-system, "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+         background: #f2f4f8; color: #222; margin: 0; padding: 28px 16px 64px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .subtitle { color: #66788c; font-size: 13px; margin: 0 0 18px; line-height: 1.7; }
+  .overview { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+              border-radius: 8px; padding: 12px 16px; font-size: 14px; line-height: 1.7;
+              margin-bottom: 22px; }
+  /* 分区标题（图谱/研究/计算）与图谱质量小字；section-empty 为空分区占位提示 */
+  .section-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px;
+                   padding-bottom: 6px; border-bottom: 1px solid #e3eaf3; }
+  .section-empty { font-size: 13px; color: #98a4b0; margin: 6px 0 16px; }
+  .atlas-info { font-size: 12px; color: #8a97a5; margin: 4px 0; line-height: 1.6; }
+  .card { background: #fff; border: 1px solid #e0e5ec; border-radius: 10px;
+          padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(20,40,80,.05); }
+  .card.c-must { border-left: 5px solid #c0392b; }
+  .card.c-important { border-left: 5px solid #e67e22; }
+  .card.c-relate { border-left: 5px solid #8a97a5; }
+  .card-head { font-size: 12px; color: #8a97a5; margin-bottom: 8px; }
+  .rank { font-weight: bold; color: #333; margin-right: 10px; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 10px; border-radius: 10px;
+           color: #fff; font-weight: bold; vertical-align: middle; }
+  .badge.b-must { background: #c0392b; }
+  .badge.b-important { background: #e67e22; }
+  .badge.b-relate { background: #8a97a5; }
+  .score { color: #0b5cad; font-weight: bold; margin-left: 10px; }
+  .title-en { font-size: 16px; font-weight: bold; line-height: 1.5; margin: 6px 0; }
+  .title-en a { color: #112233; text-decoration: none; }
+  .title-en a:hover { color: #0b5cad; text-decoration: underline; }
+  .title-cn { font-size: 14px; color: #555; line-height: 1.6; margin: 2px 0 8px; }
+  .one-line { font-size: 14px; color: #333; line-height: 1.7; margin: 6px 0; }
+  .meta { color: #66788c; font-size: 12px; margin: 4px 0; line-height: 1.7; }
+  .meta a { color: #0b5cad; text-decoration: none; }
+  .keywords { color: #7a6f9b; }
+  details.card-details { margin-top: 10px; border-top: 1px dashed #e0e5ec; padding-top: 10px; }
+  details.card-details summary { cursor: pointer; font-size: 13px; color: #0b5cad;
+                                 user-select: none; }
+  .d-block { font-size: 14px; color: #333; line-height: 1.8; margin: 10px 0; }
+  .d-block .lbl { color: #0b5cad; font-weight: bold; }
+  .en-abstract { font-size: 13px; color: #666; line-height: 1.7; margin: 10px 0 4px;
+                 padding: 8px 12px; border-left: 4px solid #ccd6e2;
+                 background: #f7f9fc; border-radius: 0 6px 6px 0; }
+  .fb-row { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e0e5ec;
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fb-btn { font-size: 12px; padding: 5px 14px; border: 1px solid #0b5cad;
+            border-radius: 14px; color: #0b5cad; background: #fff; cursor: pointer; }
+  .fb-btn:hover { background: #eef4fb; }
+  .fb-btn.selected { background: #0b5cad; color: #fff; }
+  .reason-row { margin-top: 8px; display: none; flex-wrap: wrap; gap: 6px; align-items: center;
+                font-size: 12px; color: #66788c; }
+  .reason-btn { font-size: 12px; padding: 3px 10px; border: 1px solid #c9a0a0;
+                border-radius: 12px; color: #a05252; background: #fff; cursor: pointer; }
+  .reason-btn:hover { background: #faf0f0; }
+  .reason-btn.selected { background: #a05252; color: #fff; border-color: #a05252; }
+  .reason-input { font-size: 12px; padding: 3px 8px; border: 1px solid #d5dce4;
+                  border-radius: 6px; width: 130px; }
+  .fb-status { font-size: 12px; margin-left: 4px; }
+  .fb-status.ok { color: #1a7f37; }
+  .fb-status.fail { color: #c0392b; }
+  .fb-status.pending { color: #8a97a5; }
+  .trend-title { font-size: 18px; color: #0b5cad; margin: 30px 0 4px; }
+  .trend-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .trend-overview { font-size: 14px; line-height: 1.7; background: #fff;
+                    border: 1px solid #e4e9ef; border-left: 4px solid #0b5cad;
+                    border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 14px; }
+  .trend-block { background: #fff; border: 1px solid #e4e9ef; border-radius: 8px;
+                 padding: 12px 16px; margin: 12px 0; font-size: 14px; line-height: 1.7; }
+  .trend-block-title { font-size: 14px; font-weight: bold; color: #0b5cad; margin: 0 0 8px; }
+  .trend-dir { margin: 6px 0; }
+  .trend-dir-no { display: inline-block; font-weight: bold; color: #0b5cad; margin-right: 8px; }
+  .trend-text { margin: 0; }
+  .submit-title { font-size: 18px; color: #0b5cad; margin: 34px 0 4px; }
+  .submit-layer { color: #9aa5b1; font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
+  .submit-card { background: #fff; border: 1px solid #e4e9ef; border-left: 4px solid #1a7f37;
+                 border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+  .submit-card h3 { font-size: 15px; margin: 0 0 6px; color: #222; }
+  .submit-card p { font-size: 13px; color: #66788c; margin: 0 0 10px; line-height: 1.6; }
+  .submit-card textarea { width: 100%; box-sizing: border-box; font-size: 13px;
+                          padding: 8px 10px; border: 1px solid #d5dce4; border-radius: 6px;
+                          resize: vertical; font-family: inherit; }
+  .submit-btn { margin-top: 8px; font-size: 13px; padding: 6px 18px; border: none;
+                border-radius: 14px; color: #fff; background: #1a7f37; cursor: pointer; }
+  .submit-btn:hover { background: #15692e; }
+  .submit-status { font-size: 12px; margin-left: 10px; }
+  .submit-status.ok { color: #1a7f37; }
+  .submit-status.fail { color: #c0392b; }
+  .submit-status.pending { color: #8a97a5; }
+  .footer { text-align: center; color: #9aa5b1; font-size: 12px; margin-top: 40px;
+            line-height: 1.8; }
+  .footer a { color: #0b5cad; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Daily Literature Intelligence Report · 2026-12-25</h1>
+<p class="subtitle">论文详情卡片 · 每卡可展开详情，卡底一键反馈（点击即记录，不跳转页面）· 文末为今日推荐文献价值总结与关键词提交</p>
+
+<div class="overview">今日推送 7 篇（Must Read 0 · Important 2 · Relate 5）· 命中关键词 14 个</div>
+
+<h2 class="section-title">新物种单细胞图谱</h2>
+<p class="section-empty">今日暂无新物种单细胞图谱发布。</p>
+<h2 class="section-title">单细胞与空间生物学</h2>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 1</span><span class="badge b-important">Important</span><span class="score">5.44</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42391972/" target="_blank" rel="noopener">Associations of prenatal dietary exposure to multiple trace elements and child neurodevelopment in the ELFE mother-child cohort.</a></div>
+  <div class="title-cn">ELFE母婴队列中孕期膳食多种微量元素暴露与儿童神经发育的关联</div>
+  <div class="one-line">为解决孕期膳食微量元素暴露如何影响儿童神经发育问题，作者用ELFE队列10,080对母婴的FFQ暴露评估结合BKMR与QGC混合暴露分析，发现总体暴露与3.5岁CDI评分升高相关且锑为负相关。</div>
+  
+  <div class="meta">Environment international · 2026-06-27</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Wang Z, Ghozal M, Bernard JY, Sirot V, Crepet A, Charles MA, de Lauzon-Guillain B, Kadawathagedara M</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1016/j.envint.2026.110382">10.1016/j.envint.2026.110382</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42391972/">https://pubmed.ncbi.nlm.nih.gov/42391972/</a></div><div class="d-block keywords">命中关键词：brain development, neurodevelopment, brain</div><div class="d-block"><span class="lbl">推荐理由：</span>论文聚焦人群队列中孕期微量元素暴露与儿童神经发育关联，虽涉及脑发育表型，但与研究者关注的脑演化、细胞类型同源性和单细胞比较框架关联很弱。</div><div class="d-block"><span class="lbl">中文全摘要：</span>针对孕期经饮食摄入的神经毒性微量元素可能扰动早期脑发育这一问题，作者分析ELFE研究10,080对母婴。通过食物频率问卷结合食物微量元素含量数据评估孕晚期14种微量元素暴露，并以3.5岁儿童CDI量表评价神经发育。采用多变量线性回归、BKMR和QGC分析混合暴露及单一元素效应。结果显示总体微量元素混合暴露与更高CDI-3.5评分相关；锑呈负相关，无机汞和锡呈正相关。研究提示孕期微量元素暴露与儿童早期神经发育存在复杂关联。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Prenatal exposure to neurotoxic trace elements may disrupt early brain development, with diet as a major exposure pathway during pregnancy. This study examined the associations between maternal dietary exposure to trace elements during late pregnancy and child neurodevelopment at 3.5 years. We analyzed 10,080 mother-child pairs from the Étude Longitudinale Française depuis l&#x27;Enfance (ELFE) study. Maternal dietary exposure to 14 trace elements was assessed by combining a food frequency questionnaire with trace element content data in foodstuffs. Child neurodevelopment was evaluated at 3.5 years using the Child Development Inventory (CDI). Multivariable linear regression, Bayesian kernel machine regression (BKMR) and quantile g-computation (QGC) were performed to examine joint and individual associations of the maternal dietary exposure to the trace element mixture with CDI-3.5 score, adjusting for potential confounders. Higher maternal dietary exposure to trace element mixture was associated with higher child neurodevelopmental score at 3.5 years in both BKMR and QGC models. Regarding individual prenatal trace element exposure, antimony was negatively associated, whereas inorganic mercury and tin were positively associated with CDI-3.5 score. Manganese and germanium showed positive associations only in multivariable linear regression models. These associations were consistent in direction with the assigned weights in QGC model. No significant associations were observed for other trace elements. We found complex associations between prenatal trace element exposure and child neurodevelopment. These findings highlight the role of trace elements in early brain development, underscoring the need for further longitudinal studies to confirm these associations and clarify underlying mechanisms.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.envint.2026.110382&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.envint.2026.110382&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.envint.2026.110382&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.envint.2026.110382&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.envint.2026.110382&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.envint.2026.110382&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.envint.2026.110382&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.envint.2026.110382&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1016/j.envint.2026.110382&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-important">
+  <div class="card-head"><span class="rank">Rank 2</span><span class="badge b-important">Important</span><span class="score">5.4</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/42334020/" target="_blank" rel="noopener">Early Developmental Neuronal Activity Impacts Oligodendrocyte Differentiation Through AMPA Receptors.</a></div>
+  <div class="title-cn">早期发育中的神经元活动通过AMPA受体影响少突胶质细胞分化</div>
+  <div class="one-line">为探究早期发育中神经元活动如何调控少突胶质细胞分化，作者以小鼠为模型，结合感觉剥夺、化学遗传学操纵和单细胞RNA测序技术，发现早期神经元活动降低可促进少突胶质细胞分化而增强则抑制分化，并揭示AMPA受体信号调控少突胶质细胞成熟后期步骤，为理解发育中神经元-胶质细胞互作提供了分子机制。</div>
+  
+  <div class="meta">Glia · 2026-08</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Allen TE, Peet G, Gomez Wulschner LE, Oh WC, Macklin WB</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1002/glia.70157">10.1002/glia.70157</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/42334020/">https://pubmed.ncbi.nlm.nih.gov/42334020/</a></div><div class="d-block keywords">命中关键词：brain development, brain, neuron</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文仅聚焦小鼠发育中的神经元-少突胶质细胞相互作用，缺乏演化或跨物种比较视角，且物种局限在模式动物小鼠，无细胞类型同源性或脑演化相关分析。</div><div class="d-block"><span class="lbl">背景：</span>少突胶质细胞在中枢神经系统中产生髓鞘，为轴突提供代谢支持和跳跃式传导。发育过程中需要精确的神经元-少突胶质细胞通讯。成熟大脑中神经元活动已知可促进少突胶质细胞前体细胞（OPC）的增殖和分化，但在髓鞘化开始前的早期发育阶段，OPC如何响应神经元活动尚缺乏深入 characterization。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者以出生后早期发育阶段的小鼠为模型，在嗅球、体感皮层和胼胝体三个区域开展研究。采用单侧鼻孔阻塞的感觉剥夺模型和DREADD化学遗传学方法双向调控神经元活动水平；运用单细胞RNA测序技术（scRNA-seq）分析活性操纵后的转录组变化；利用离体皮层脑片培养结合药理学手段鉴定AMPA受体信号的功能角色。</div><div class="d-block"><span class="lbl">研究结果：</span>研究发现，在早期发育阶段降低神经元活性（无论是感觉剥夺还是化学遗传学抑制）均增加少突胶质细胞分化，反之增强活性则减少分化。单细胞转录组分析显示，活性降低导致少突胶质细胞中谷氨酸受体基因表达上调，以及与突触发育相关的通路富集。离体实验进一步证明，AMPA受体信号是调控少突胶质细胞成熟后期步骤的关键，但不影响分化的起始阶段。</div><div class="d-block"><span class="lbl">研究意义：</span>该研究揭示了早期发育中神经元活动对少突胶质细胞分化的双向调控作用，明确了AMPA受体信号在少突胶质细胞成熟过程中的阶段性功能，为理解发育中的神经元-胶质细胞互作提供了新视角。然而，该工作完全局限于单一模式物种小鼠，缺乏演化或比较视角，对理解少突胶质细胞或髓鞘的演化起源无直接贡献。</div><div class="d-block"><span class="lbl">中文全摘要：</span>少突胶质细胞产生髓鞘包裹中枢神经系统轴突。成熟脑中神经元活动促进少突胶质细胞前体细胞增殖分化，但早期发育中OPC如何响应神经元活动尚不清楚。本研究以小鼠嗅球、体感皮层和胼胝体为对象，发现感觉剥夺或化学遗传学降低神经元活动可增加少突胶质细胞分化，而增强活动则抑制分化；单细胞测序显示活性降低时少突胶质细胞中谷氨酸受体基因和突触发育通路上调；离体脑片培养证明AMPA受体信号调控分化后期而非起始。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Oligodendrocytes produce myelin, a lipid-rich membrane that wraps neuronal axons in the central nervous system to provide metabolic and trophic support and allow for saltatory conduction. Developation requires precisely timed and localized neuron-oligodendrocyte communication. In the mature brain, neuronal activity promotes oligodendrocyte precursor cell (OPC) proliferation and differentiation, but how OPCs respond to neuronal activity in early brain development, before the onset of myelination, is less well characterized. Here, we investigate how glutamatergic neuronal activity regulates early developmental oligodendrocyte maturation in the olfactory system, somatosensory cortex, and corpus callosum in mice. We find that decreased neuronal activity increases oligodendrocyte differentiation in early development, both in a sensory deprivation model and when using in vivo chemogenetics. Conversely, enhanced neuronal activity in early development reduces oligodendrocyte differentiation. Additionally, single-cell RNA sequencing revealed transcriptional changes in oligodendrocytes when neuronal activity was reduced, including upregulation of glutamate receptor gene expression and pathways relating to synapse development. Finally, using ex vivo cortical slice culture, we identify AMPAR signaling as a critical regulator of the later steps of oligodendrocyte maturation, but not the initiation of differentiation.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1002/glia.70157&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1002/glia.70157&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1002/glia.70157&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1002/glia.70157&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1002/glia.70157&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1002/glia.70157&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1002/glia.70157&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1002/glia.70157&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1002/glia.70157&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+<h2 class="section-title">计算生物学</h2>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 3</span><span class="badge b-relate">Relate</span><span class="score">4.03</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.1101/2025.11.24.690257" target="_blank" rel="noopener">Mapping spatial gradients in spatial transcriptomics data with score matching</a></div>
+  <div class="title-cn">用分数匹配法映射空间转录组数据中的空间梯度</div>
+  <div class="one-line">为解决现有空间转录组学方法难以准确建模连续基因表达空间变异的问题，作者开发了SLOPER框架，基于非齐次泊松点过程和分数匹配学习各基因的空间梯度，并通过求解泊松方程整合多轴空间变异；发现SLOPER在识别组织结构、空间可变基因模块和连续细胞状态变异方面优于现有方法，为无细胞分割的成像型空间转录组数据分析提供了新工具。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-24</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Wang, A.; Geman, D.; Chitra, U.; Younes, L.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1101/2025.11.24.690257">10.1101/2025.11.24.690257</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.1101/2025.11.24.690257">https://www.biorxiv.org/content/10.1101/2025.11.24.690257</a></div><div class="d-block keywords">命中关键词：cell state, Spatial transcriptomics</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文提出了一种空间转录组学的新方法SLOPER，虽与演化生物学无直接关联，但其空间梯度分析能力可潜在应用于跨物种脑区比较和细胞类型空间分布研究。</div><div class="d-block"><span class="lbl">背景：</span>空间转录组学技术能够在组织切片层面系统研究基因表达的空间模式，但如何从中推断连续的细胞状态空间变异仍是核心挑战。现有方法在建模离散转录本观测的准确性和空间变异维度假设上存在局限。</div><div class="d-block"><span class="lbl">研究方法：</span>作者开发了SLOPER框架，采用非齐次泊松点过程（IPPP）建模转录本的空间分布，应用分数匹配方法学习每个基因的空间梯度，并通过求解泊松方程整合学习到的空间梯度，得到描述不同空间变异轴的空间势函数。该方法适用于测序型和成像型空间转录组数据，支持无细胞分割的成像数据分析。</div><div class="d-block"><span class="lbl">研究结果：</span>SLOPER能够准确量化基因表达的连续空间变异，学习到的空间梯度和势函数在识别组织结构、发现空间可变基因模块以及推断连续细胞状态空间变异方面优于现有方法。该方法直接对转录本位置进行建模，避免了成像数据分析中的细胞分割步骤。</div><div class="d-block"><span class="lbl">研究意义：</span>SLOPER为空间转录组数据分析提供了新的计算工具，其无细胞分割分析能力对成像型数据尤为重要。尽管该工作本身未涉及演化生物学问题，但其方法学创新为未来跨物种脑区空间转录组比较、祖先细胞类型空间分布重建等演化研究提供了潜在技术基础。</div><div class="d-block"><span class="lbl">中文全摘要：</span>空间转录组技术测量组织切片中mRNA的空间分布，但推断连续细胞状态的空间变异是核心挑战。现有方法或无法准确建模离散转录本观测，或假设所有基因沿单一空间轴变化。SLOPER采用基于分数的概率框架，用非齐次泊松点过程建模转录本位置，通过分数匹配学习各基因空间梯度，并求解泊松方程整合多轴空间变异，适用于测序型和成像型数据，实现无细胞分割分析。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Spatial transcriptomics (ST) technologies measure the spatial distribution of mRNA transcripts in tissue slices, enabling the systematic study of spatial patterns of gene expression. A central challenge is to infer continuous spatial variation in cell state from ST data. Such variation is naturally described by the spatial gradient of a continuous gene expression function that describes the expected number of mRNA transcripts at each location in a tissue slice. However, existing methods for modeling continuous spatial variation from ST data either do not accurately model discrete transcript observations, or make the highly restrictive assumption that the expression of all genes varies along a single spatial axis. We introduce SLOPER (for Score-based Learning Of Poisson-modeled Expression Rates), a score-based probabilistic framework for accurately and efficiently quantifying continuous spatial variation in gene expression from ST data. SLOPER models transcript locations using an inhomogeneous Poisson point process (IPPP) and uses score matching to learn a spatial gradient for each gene. Further, SLOPER integrates the learned spatial gradients by solving a Poisson equation in order to learn spatial potential functions that describe different axes of continuous spatial variation. SLOPER is applicable to both sequencing- and imaging-based ST data; importantly, by directly modeling transcript locations, SLOPER enables cell segmentation-free analysis of imaging-based ST data. We demonstrate that the spatial gradients and potential functions learned by SLOPER lead to more accurate identification of tissue organization, spatially variable gene modules, and continuous spatial variation in cell state compared to existing methods.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.1101/2025.11.24.690257&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.1101/2025.11.24.690257&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.1101/2025.11.24.690257&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.1101/2025.11.24.690257&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.1101/2025.11.24.690257&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.1101/2025.11.24.690257&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.1101/2025.11.24.690257&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.1101/2025.11.24.690257&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.1101/2025.11.24.690257&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 4</span><span class="badge b-relate">Relate</span><span class="score">3.59</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.21.775554" target="_blank" rel="noopener">Decoding context-dependent regulatory landscapes across cells, tissues and species</a></div>
+  <div class="title-cn">解码跨细胞、组织和物种的上下文依赖性调控景观</div>
+  <div class="one-line">为推断仅测得RNA的细胞中的染色质可及性，作者开发了整合24种染色质工具的新平台Epione和序列模型ACSE，利用203万核数据训练，从RNA谱预测变异效应；发现保守谱系程序不能保证保守的变异效应，为虚拟胚胎和组织提供了预测性调控层。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-21</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Zeng, Z.; Song, X.; Wang, M.; Mao, S.; Qiu, X.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.21.775554">10.64898/2026.12.21.775554</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.21.775554">https://www.biorxiv.org/content/10.64898/2026.12.21.775554</a></div><div class="d-block keywords">命中关键词：cell state</div><div class="d-block"><span class="lbl">推荐理由：</span>单细胞水平基因调控预测工具，但缺乏演化视角、神经系统聚焦及跨物种比较，与核心研究方向关联有限。</div><div class="d-block"><span class="lbl">背景：</span>基因变异对细胞表型的影响取决于其所在的染色质环境，但在单细胞水平上，RNA测量远比染色质可及性测量更为普遍。如何跨越这一技术鸿沟，从RNA推断调控状态并预测变异效应，是当前基因组学的重要挑战。大规模单细胞多组学数据的积累为构建这种预测模型提供了可能。</div><div class="d-block"><span class="lbl">研究方法：</span>开发Epione平台整合24种现有染色质分析工具并新增8种针对稀疏单细胞数据的方法；构建ACSE序列模型，从染色质数据学习细胞状态并从RNA推断；利用来自19个胎儿和成人器官的2038905个核的多器官染色质数据进行训练；结合228635个人类胎儿心脏成像细胞进行空间验证；在小鼠胚胎中进行跨组织调控元件映射和连续内皮状态分析。</div><div class="d-block"><span class="lbl">研究结果：</span>ACSE能够从RNA谱预测变异效应，其预测的eQTL响应在心脏中重现了解剖结构并将性状相关变异定位到特定区室；ACSE成功映射了小鼠胚胎的调控元件并预测了沿连续内皮状态的染色质可及性；关键发现是保守的谱系程序不能保证保守的变异效应，局部序列上下文驱动了差异。</div><div class="d-block"><span class="lbl">研究意义：</span>Epione和ACSE为虚拟胚胎和组织提供了超越实测染色质可及性的预测性调控层，有助于理解基因型-表型映射的细胞类型特异性；然而，该工作主要聚焦于人类和小鼠的发育医学应用，其跨物种分析仅限于保守性讨论而未深入演化机制。</div><div class="d-block"><span class="lbl">中文全摘要：</span>同一遗传变异如何影响发育生物体的不同细胞？解答此问题需推断仅测得RNA的细胞的染色质可及性。作者引入Epione（整合并扩展24种染色质工具，新增8种稀疏单细胞方法）和序列模型ACSE，从染色质学习细胞状态并从RNA推断。基于19个胎儿和成人器官的2038905个核训练，ACSE可预测RNA谱的变异效应；在228635个人类胎儿心脏成像细胞中，预测的eQTL响应重现心脏解剖结构并将性状相关变异定位到特定区室；ACSE还绘制小鼠胚胎调控元件，预测内皮细胞连续状态的accessibility，揭示保守谱系程序不能保证保守变异效应。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>How does the same genetic variant affect different cells in a developing organism? Answering this requires inferring chromatin accessibility in cells where only RNA has been measured. Here we introduce Epione (https://github.com/aristoteleo/epione), which unifies and extends 24 chromatin tools and introduces eight methods for sparse single-cell data, and ACESO, a sequence model that learns cell states from chromatin and infers them from RNA. Trained on 2,038,905 nuclei from 19 fetal and adult organs, ACESO predicts variant effects from RNA profiles. Across 228,635 imaged cells of a human fetal heart, predicted eQTL responses recapitulated cardiac anatomy and localized trait-associated variants to distinct compartments. ACESO mapped regulatory elements across mouse embryos, predicted accessibility along continuous endothelial states, and revealed that conserved lineage programs cannot guarantee conserved variant effects, driven by local sequence context. Together, Epione and ACESO provide Virtual Embryos and Tissues with a predictive regulatory layer beyond measured chromatin accessibility.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.21.775554&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.21.775554&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.21.775554&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.21.775554&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.21.775554&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.21.775554&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.21.775554&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.21.775554&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.21.775554&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 5</span><span class="badge b-relate">Relate</span><span class="score">3.52</span></div>
+  <div class="title-en"><a href="https://pubmed.ncbi.nlm.nih.gov/43226442/" target="_blank" rel="noopener">SIGMA: Signature-based identification of targeted cell types in scRNA-seq using Gaussian mixture models.</a></div>
+  <div class="title-cn">SIGMA：基于特征的单细胞RNA测序目标细胞类型鉴定——高斯混合模型法</div>
+  <div class="one-line">为解决从异质单细胞数据集中特异性提取目标细胞群的难题，作者开发了SIGMA工作流，基于高斯混合模型对目标基因特征和排除基因特征进行联合建模，实现基于特征共检测概率的复合评分；在免疫图谱中成功提取2,509个效应记忆细胞毒性T细胞，优化巨核细胞聚类并正确排除阴性对照中的非目标细胞；该工具为跨数据集细胞类型精准筛选提供可重复方法，但特征设计与批次校正依赖用户经验。</div>
+  
+  <div class="meta">GigaScience · 2026-12-22</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Lemaire G, Leclercq M, Boilard É, Droit A</div><div class="d-block meta">DOI: <a href="https://doi.org/10.1093/gigascience/giag109">10.1093/gigascience/giag109</a> · PubMed 链接: <a href="https://pubmed.ncbi.nlm.nih.gov/43226442/">https://pubmed.ncbi.nlm.nih.gov/43226442/</a></div><div class="d-block keywords">命中关键词：scRNA-seq</div><div class="d-block"><span class="lbl">推荐理由：</span>SIGMA是通用单细胞数据挖掘工具，虽非演化或神经方向专用，但可用于跨物种细胞类型筛选与特征提取，对比较单细胞图谱分析有潜在方法学借鉴价值。</div><div class="d-block"><span class="lbl">背景：</span>单细胞RNA测序技术已广泛应用于细胞类型鉴定与组织图谱构建，但从大规模、多批次、异质性数据集中精准提取特定目标细胞群体仍缺乏标准化、自动化工具有效方案。现有方法多为聚类后注释或基于参考的监督分类，难以避免批次效应和参数敏感性，且质控、双体检测与注释工具分散于多个软件包，影响分析可重复性。</div><div class="d-block"><span class="lbl">研究方法：</span>开发基于高斯混合模型（GMM）的SIGMA工作流，输入AnnData格式计数矩阵，整合质量控制、双体去除、目标与排除基因特征建模、组分隶属概率估计及复合评分计算；特征设计采用用户自定义的目标基因集与排除基因集，概率模型分别估计细胞对各特征集的隶属度，最终输出综合评分用于细胞筛选。</div><div class="d-block"><span class="lbl">研究结果：</span>在三个独立数据集中验证SIGMA性能：从免疫图谱中提取2,509个效应记忆细胞毒性T细胞；在巨核细胞聚类中筛选出1,781个特征一致细胞，同时保留表达S100A8/S100A9的细胞亚群；在小鼠PBMC阴性对照中，对不存在经典滤泡辅助T细胞的情况给出低分，证明评分的保守性。工具性能受特征设计质量及特征基因在数据集中可用性的影响。</div><div class="d-block"><span class="lbl">研究意义：</span>SIGMA为单细胞数据挖掘提供了模块化的特征驱动筛选框架，其显式概率评分机制有助于提升跨数据集细胞类型提取的透明度和可重复性。虽然该工具目前主要用于免疫学场景，但其基于特征概率建模的思路可迁移应用于跨物种比较分析中的细胞类型同源鉴定与祖征重建，为比较单细胞图谱研究提供方法学参考。技术局限在于批次校正需用户自行处理，且高度依赖特征设计的生物学准确性。</div><div class="d-block"><span class="lbl">中文全摘要：</span>单细胞RNA测序可表征细胞状态，但从异质数据集分离特定细胞群仍具挑战。常规流程依赖聚类后手动注释或基于参考数据集的有监督分类器，易受参数选择、批次效应和注释质量影响。作者提出SIGMA工作流，利用高斯混合模型对目标和排除基因特征进行建模，实现质量控制和双体去除、基于标记共检测的候选选择、组分隶属概率估计及复合评分计算。应用于三个数据集，成功提取免疫细胞、优化髓系聚类并在阴性对照中给出保守评分。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Single-cell RNA sequencing (scRNA-seq) enables characterization of cellular states across tissues and conditions, but isolating a specific cell type across heterogeneous datasets remains challenging. Common workflows rely on clustering followed by manual annotation or supervised classifiers trained on reference datasets. These approaches can be sensitive to parameter choices, batch effects, and annotation quality, and are not specifically designed for selective extraction of target populations. Tools for quality control, doublet detection, and annotation are scattered across multiple libraries, complicating reproducibility. We present SIGMA, a workflow for extracting user-defined cell populations from AnnData files containing count matrices using Gaussian mixture models applied to target and exclusion gene signatures. SIGMA offers quality control and doublet removal, selects candidates based on marker co-detection, estimates component-membership probabilities for target and exclusion signatures, and computes a composite score. Applied to three datasets, SIGMA extracted 2,509 effector memory cytotoxic T cells from an immune atlas, refined a megakaryocyte cluster by selecting 1,781 cells with consistent signatures while retaining cells expressing S100A8 and S100A9, and assigned low scores to all candidate cells in a mouse peripheral blood mononuclear cell (PBMC) dataset in which canonical follicular helper T cells are not expected, consistent with conservative scoring in this negative-control setting. SIGMA provides a reproducible workflow for extracting cell types from heterogeneous single-cell datasets by identifying cells that meet stringent signature criteria, with explicit signature-based scoring. Batch correction and integration decisions are left to the user, leaving technical variation uncorrected during scoring. Its performance depends on the signature design and the availability of signature genes in each dataset, making configuration and score inspection essential for use.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/gigascience/giag109&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/gigascience/giag109&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/gigascience/giag109&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/gigascience/giag109&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/gigascience/giag109&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/gigascience/giag109&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/gigascience/giag109&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/gigascience/giag109&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=pubmed%3A10.1093/gigascience/giag109&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 6</span><span class="badge b-relate">Relate</span><span class="score">3.19</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.18.774546" target="_blank" rel="noopener">Characterizing transcriptome dynamics during human iPSC-derived megakaryocyte maturation with g-PRISM: a simple and versatile framework</a></div>
+  <div class="title-cn">利用g-PRISM表征人类iPSC来源巨核细胞成熟过程中的转录组动态：一个简单且多功能的框架</div>
+  <div class="one-line">为解决细胞成熟过程中全转录组动态难以系统表征的问题，作者开发了g-PRISM框架，通过主成分分析定义成熟轴、建模基因表达动力学并构建全局动态图谱，在人类iPSC来源巨核细胞的单细胞测序数据及已发表的心肌细胞批量测序数据中，系统分类基因动力学模式并优先识别关键候选基因，为跨数据模态、细胞系和时间尺度的细胞成熟研究提供了通用分析工具。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-21</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Maehashi, T.; Kawai, Y.; Chen, S. J.; Harada, Y.; Yamamoto, T.; Takayama, N.; Eto, K.; Hayamizu, M.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.18.774546">10.64898/2026.12.18.774546</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.18.774546">https://www.biorxiv.org/content/10.64898/2026.12.18.774546</a></div><div class="d-block keywords">命中关键词：cell state</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为通用性单细胞分析方法学工具，聚焦人类iPSC衍生血细胞（巨核细胞）的线性成熟轨迹建模，不涉及脑/神经系统、跨物种比较或演化研究，与研究者核心方向相距较远。</div><div class="d-block"><span class="lbl">背景：</span>细胞成熟是涉及数千基因协调变化的动态过程，但转录组范围内的程序如何沿成熟轨迹展开仍缺乏系统性表征。现有轨迹推断方法多针对细胞分化的分支路径开发，对于本质上线性的成熟过程优化不足，且难以从全转录组数据中系统识别和优先排序关键候选基因。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者开发g-PRISM（Gene expression dynamics modeling along the PRIncipal trajectory of Stem cell Maturation）框架，基于主成分分析定义成熟轴，采用统计建模方法刻画基因沿成熟轨迹的表达动力学，构建全局动态图谱（Global Dynamics Map）对基因按动力学模式进行分类，并优先识别具有显著动态变化的候选关键基因。</div><div class="d-block"><span class="lbl">研究结果：</span>g-PRISM在人类iPSC来源巨核细胞3天单细胞RNA测序数据中，成功恢复了生物学上一致的标记基因动力学特征，并揭示了更广泛的成熟相关基因程序；在已发表的人类多能细胞来源心肌细胞60天批量RNA测序数据中，该框架不仅复现了原研究的主要发现，还提供了更系统、更精细的基因动力学视图和候选关键基因集。</div><div class="d-block"><span class="lbl">研究意义：</span>g-PRISM为跨数据模态（单细胞与批量测序）、细胞系和时间尺度的细胞成熟研究提供了通用分析框架，其方法学设计具有潜在的广泛适用性。然而，该研究完全聚焦于人类造血细胞和心肌细胞的体外分化系统，未涉及任何神经系统、跨物种比较或演化问题，对关注脑演化与细胞类型同源性的研究者直接参考价值有限。</div><div class="d-block"><span class="lbl">中文全摘要：</span>细胞成熟是基因协调变化重塑细胞状态的过程，但全转录组程序如何沿成熟轨迹展开尚不清楚。现有轨迹推断方法针对分支分化设计，不适用于线性成熟过程，且缺乏系统识别关键基因的工具。作者开发g-PRISM框架，基于主成分定义成熟轴，建模基因表达动力学，构建全局动态图谱分类基因并突出显著动态基因。在人类iPSC来源巨核细胞3天单细胞数据中，该工具恢复生物标记动力学并揭示更广泛的成熟相关程序；在人心肌细胞60天批量数据中，它复现原发现并提供更系统的基因动力学视图。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>MOTIVATION Cellular maturation is a dynamic process in which coordinated changes across thousands of genes progressively reshape cell state and function. Yet how these transcriptome-wide programs unfold along maturation trajectories remains incompletely characterized. Most existing trajectory inference methods were developed to reconstruct branching paths of cell differentiation and are not optimized for essentially linear maturation processes. More importantly, it remains challenging not only to define the global dynamics of gene expression during maturation, but also to systematically identify and prioritize a small number of previously unrecognized candidate key genes from transcriptome-wide data. A framework that can both capture the global dynamics of gene expression and extract biologically informative candidate genes from these complex patterns is therefore needed. To address this gap, we developed g-PRISM (Gene expression dynamics modeling along the PRIncipal trajectory of Stem cell Maturation), a statistically grounded framework that models gene expression kinetics along maturation trajectories and helps interpret transcriptome-wide dynamics by classifying genes according to their kinetic patterns and prioritizing those with pronounced dynamics. SUMMARY Maturation of stem cell-derived progenitors involves transcriptome-wide expression changes, yet these dynamics remain difficult to characterize systematically. We present g-PRISM, a simple, versatile framework that defines a principal-component-based maturation axis, models gene-wise expression kinetics, and summarizes the transcriptome-wide kinetic landscape in a Global Dynamics Map. The map systematically classifies genes by kinetic pattern and highlights genes with pronounced dynamics. In our single-cell RNA sequencing data of human iPSC-derived megakaryocyte maturation over 3 days, g-PRISM recovered biologically coherent marker kinetics and revealed broader maturation-associated programs. In published bulk RNA sequencing data of human pluripotent cell-derived cardiomyocyte maturation over 60 days, g-PRISM recapitulated the original study&#x27;s findings while providing a more systematic and fine-grained view of gene kinetics and candidate key genes. g-PRISM thus systematically characterizes gene expression kinetics during cell maturation across data modalities, cell lines, and time scales.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.18.774546&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.18.774546&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.18.774546&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.18.774546&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.18.774546&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.18.774546&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.18.774546&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.18.774546&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.18.774546&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<div class="card c-relate">
+  <div class="card-head"><span class="rank">Rank 7</span><span class="badge b-relate">Relate</span><span class="score">3.1</span></div>
+  <div class="title-en"><a href="https://www.biorxiv.org/content/10.64898/2026.12.12.773600" target="_blank" rel="noopener">Annotating DNA variants on haplotypes</a></div>
+  <div class="title-cn">基于单倍型的DNA变异注释</div>
+  <div class="one-line">为解决现有工具无法有效注释同一单倍型上多个变异的问题，作者开发了名为BRAID的单倍型变异注释框架，通过整合同一单倍型上的所有变异，在人类、果蝇和牛的全基因组数据中发现了广泛的补偿效应、低频功能缺失等位基因的富集以及对大基因家族功能缺失的耐受性，并将其应用于公牛亚不育表型的候选基因鉴定，为功能注释和演化基因组学提供了可扩展的工具。</div>
+  
+  <div class="meta">bioRxiv · 2026-12-21</div>
+  <details class="card-details">
+    <summary>详情（作者 / 链接 / 命中关键词 / 推荐理由 / 背景 / 研究方法 / 研究结果 / 研究意义 / 中英文摘要）</summary>
+    <div class="d-block"><span class="lbl">作者：</span>Huang, Y.; Huang, W.</div><div class="d-block meta">DOI: <a href="https://doi.org/10.64898/2026.12.12.773600">10.64898/2026.12.12.773600</a> · bioRxiv 链接: <a href="https://www.biorxiv.org/content/10.64898/2026.12.12.773600">https://www.biorxiv.org/content/10.64898/2026.12.12.773600</a></div><div class="d-block keywords">命中关键词：evolutionary genomics</div><div class="d-block"><span class="lbl">推荐理由：</span>该论文为基因组变异注释工具开发，虽涉及果蝇等跨物种应用且提及演化基因组学，但核心聚焦DNA变异的功能注释与农业育种，与研究者关注的脑演化、单细胞转录组及细胞类型同源性等核心方向无直接关联。</div><div class="d-block"><span class="lbl">背景：</span>DNA变异的功能注释是理解基因组序列如何影响表型的基础，也是全基因组测序后不可或缺的分析步骤。然而，当多个变异位于同一单倍型时，现有注释工具通常将每个变异独立分析，忽略了它们之间的相互作用，可能导致对功能缺失（loss-of-function, LoF）等位基因的错误判断。这种局限性在识别隐性遗传病致病基因和评估基因对功能缺失的耐受性方面尤为突出。因此，需要能够整合单倍型信息的变异注释方法，以更准确地评估变异的生物学后果。</div><div class="d-block"><span class="lbl">研究方法：</span>研究者开发了名为BRAID（Block Resolution and Annotation of Integrated DNA）的单倍型变异注释框架，该框架能够整合同一单倍型上的所有变异进行联合注释。为评估BRAID的性能，研究者构建了合成测试数据集，并将BRAID与现有工具进行比较。随后，将BRAID应用于人类、果蝇（Drosophila）和牛的全基因组变异数据集，分析功能缺失等位基因的分布模式和基因对功能缺失的耐受性。最后，将BRAID应用于具有亚不育表型的公牛群体，以鉴定可能的功能缺失候选基因。</div><div class="d-block"><span class="lbl">研究结果：</span>BRAID在合成测试数据集上展现出优于现有工具的准确性和更全面的注释特征。在人类、果蝇和牛三个物种中，BRAID发现了广泛的补偿效应，即同一单倍型上的多个变异可能相互补偿，单独分析时可能被误判为有害的变异在联合考虑时影响较小。研究还发现低频功能缺失等位基因的富集现象，以及大基因家族（如嗅觉受体基因家族）对功能缺失的高度耐受性。在公牛亚不育研究中，BRAID鉴定出多个可能贡献于该表型的候选功能缺失基因。</div><div class="d-block"><span class="lbl">研究意义：</span>BRAID为DNA变异的功能注释提供了新的计算框架，其单倍型整合策略提高了功能缺失等位基因识别的准确性，对于人类遗传学研究、农业育种程序以及演化基因组学分析具有潜在应用价值。该工具的可扩展性使其能够应用于大规模基因组数据集，为理解基因功能缺失的进化约束和表型效应提供了新的分析手段。然而，该研究主要聚焦于基因组变异注释的方法学改进，与脑神经系统演化、单细胞转录组学及细胞类型同源性等研究方向的距离较远。</div><div class="d-block"><span class="lbl">中文全摘要：</span>DNA变异注释是全基因组测序后的关键步骤，但现有工具未能充分注释同一单倍型上的变异，影响功能缺失等位基因的识别。作者开发了名为BRAID（Block Resolution and Annotation of Integrated DNA）的单倍型变异注释框架，整合同一单倍型上的所有变异，在合成测试数据集上表现出优于现有工具的准确性和全面性。将BRAID应用于人类、果蝇和牛的全基因组变异数据，发现了广泛的补偿效应、低频功能缺失等位基因的富集以及对大基因家族（如嗅觉受体）功能缺失的耐受性。在公牛亚不育中的应用鉴定了可能贡献于该表型的候选功能缺失基因。</div><div class="en-abstract"><span class="lbl">英文摘要（原文）：</span>Annotation of DNA variants is a critical step following variant identification through whole genome sequencing. However, existing tools do not fully accommodate variants on the same haplotypes, which is problematic for identification of loss-of-function (LoF) alleles. We developed a haplotype-based variant annotation framework, called Block Resolution and Annotation of Integrated DNA (BRAID), that integrates all variants on the same haplotypes. BRAID demonstrated superior accuracy and more comprehensive features than existing tools when evaluated on a synthetic test dataset. We applied BRAID to whole genome variant datasets in humans, flies, and cattle and found widespread compensatory effects, an enrichment of low frequency LoF alleles, and tolerance to LoF in large gene families such as olfactory receptors across all three species. Application of BRAID to bulls with subfertility identified potential candidate LoF genes that may have contributed to the phenotype. Our results demonstrated the versatility and utility of BRAID in functional annotation, establishing it as a scalable framework for human genetics, agricultural breeding programs, and evolutionary genomics.</div>
+  </details>
+  <div class="fb-row"><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773600&amp;rating=good">相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773600&amp;rating=bad">不相关</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773600&amp;rating=read">已读</button><button class="fb-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773600&amp;rating=star">收藏</button><span class="fb-status"></span></div>
+  <div class="reason-row"><span>不相关原因（可选）：</span><button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773600&amp;rating=bad&amp;reason=%E6%96%B9%E5%90%91%E4%B8%8D%E7%AC%A6">方向不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773600&amp;rating=bad&amp;reason=%E7%89%A9%E7%A7%8D%E4%B8%8D%E7%AC%A6">物种不符</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773600&amp;rating=bad&amp;reason=%E5%8C%BB%E5%AD%A6%C2%B7%E4%B8%B4%E5%BA%8A%E5%99%AA%E5%A3%B0">医学·临床噪声</button> <button class="reason-btn" data-url="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773600&amp;rating=bad&amp;reason=%E6%96%B9%E6%B3%95%E4%B8%8D%E7%9B%B8%E5%85%B3">方法不相关</button><input class="reason-input" placeholder="其他原因…"><button class="reason-btn reason-custom" data-base="http://127.0.0.1:8710/feedback?paper_id=biorxiv%3A10.64898/2026.12.12.773600&amp;rating=bad&amp;reason=">提交</button><span class="reason-status fb-status"></span></div>
+</div>
+
+<h2 class="trend-title">今日推荐文献价值总结</h2>
+<p class="trend-layer">趋势分析层 · 基于今日 Must Read/Important 论文 AI 生成（无则取评分 Top 5）</p>
+<div class="trend-overview">今日推荐的10篇文献主要聚焦神经发育的遗传与分子机制，涵盖脑结构演化、神经干细胞调控、神经元-胶质互作、早期环境因素（微量元素、抗生素、免疫激活）对神经发育的影响，以及新型体外模型构建。其中，利用斑马鱼模型揭示微生物组-肠-脑轴信号的工作尤为突出，为理解环境因素如何塑造神经发育提供了新视角。</div>
+<div class="trend-block"><div class="trend-block-title">聚焦方向</div><div class="trend-dir"><span class="trend-dir-no">一是</span>神经发育调控机制：多篇论文从分子层面揭示脑发育调控机制，包括GDF11通过Smad及非经典通路调控神经干细胞增殖分化、神经元活动经AMPA受体调控少突胶质细胞分化，以及氨酰-tRNA合成酶组织形式对哺乳动物脑发育的必要性。</div>
+<div class="trend-dir"><span class="trend-dir-no">二是</span>环境因素与神经发育：研究探讨了孕期微量元素暴露、早期抗生素干扰及母体免疫激活等环境因素对神经发育的影响，揭示了微生物组-肠-脑轴、生物能量程序异常等候选机制。</div>
+<div class="trend-dir"><span class="trend-dir-no">三是</span>演化与脑结构：两篇工作分别从遗传和分子角度探讨脑形态演化，包括慈鲷鱼脑结构变异的遗传基础及雪貂皮层折叠的时空基因表达图谱，为理解脑复杂性演化提供了参考。</div></div>
+<div class="trend-block"><div class="trend-block-title">共同趋势</div><div class="trend-text">这些论文普遍采用多组学整合策略（基因组学、转录组学、代谢组学、单细胞测序等）和跨物种模型（斑马鱼、小鼠、雪貂及人类组织），注重从分子机制到行为表型的多层次验证。人源体外模型（如胎儿皮层切片培养、iPSC分化）的应用日益增多，体现了向临床转化靠近的趋势；同时，计算方法和机器学习在图像分析与数据整合中的作用显著增强。</div></div>
+<div class="trend-block"><div class="trend-block-title">对研究者的价值</div><div class="trend-text">研究者可以借鉴以下切入点：一是利用斑马鱼等模式生物快速验证神经发育相关基因的保守性功能，再向哺乳动物和人源系统递进；二是关注发育期特定时间窗口（如胚胎期、围产期）的环境暴露效应，结合多组学解析关键调控节点；三是整合跨物种比较与进化发育生物学视角，深化对脑结构模块化演化的理解。此外，人源体外模型为机制研究和药物筛选提供了可及平台。</div></div>
+
+<h2 class="submit-title">告诉我你想看什么</h2>
+<p class="submit-layer">提交后次日检索即生效 · 数据保存在本机（127.0.0.1:8710），经 GitHub 同步进入每日流水线</p>
+
+<div class="submit-card">
+  <h3>新增关键词</h3>
+  <p>有想看但没收到的方向？直接填写提交，次日检索即生效。<br>如：CRISPR 递送, 单细胞测序（多个词可用逗号分隔）</p>
+  <textarea id="kw-input" rows="2" placeholder="CRISPR 递送, 单细胞测序"></textarea>
+  <button class="submit-btn" id="kw-submit">提交关键词</button><span class="submit-status" id="kw-status"></span>
+</div>
+
+<div class="submit-card">
+  <h3>用文献优化关键词</h3>
+  <p>粘贴您感兴趣的文献（DOI 或 PMID，每行一个，一次最多 10 篇），系统据此提炼检索词，次日生效。</p>
+  <textarea id="papers-input" rows="4" placeholder="10.1038/s41586-025-00000-x&#10;40123456"></textarea>
+  <button class="submit-btn" id="papers-submit">提交文献</button><span class="submit-status" id="papers-status"></span>
+</div>
+
+<p class="footer">Research Radar · 按日期归档：<a href="../index.html">全部日报列表</a><br>
+反馈数据写入仓库（云端 Worker 优先，本机 127.0.0.1:8710 回退），用于持续优化推荐与关键词权重</p>
+</div>
+
+<script>
+// 优先走 Cloudflare Worker（云端直写仓库），部署前占位符未替换时自动跳过；
+// Worker 不通时回退本机 feedback/server.py（127.0.0.1:8710）。
+var WORKER_URL = 'https://WORKER_URL_PLACEHOLDER.workers.dev';
+var WORKER_KEY = 'APP_KEY_PLACEHOLDER';
+var SERVERS = [];
+if (WORKER_URL.indexOf('PLACEHOLDER') === -1 && WORKER_KEY.indexOf('PLACEHOLDER') === -1) {
+  SERVERS.push({ base: WORKER_URL, key: WORKER_KEY });
+}
+SERVERS.push({ base: 'http://127.0.0.1:8710', key: null });
+var FAIL_HINT = '记录失败：云端与本机反馈服务均不可达（feedback/server.py）';
+
+// pathAndQuery 形如 '/feedback?paper_id=x&rating=good'；依次尝试各服务器，
+// 第一个成功的即返回，全部失败抛错。
+async function send(pathAndQuery) {
+  var lastErr = null;
+  for (var i = 0; i < SERVERS.length; i++) {
+    var s = SERVERS[i];
+    var url = s.base + pathAndQuery + (s.key ? '&k=' + encodeURIComponent(s.key) : '');
+    try {
+      var resp = await fetch(url, { method: 'GET' });
+      if (resp.ok || resp.status === 204) { return resp; }
+      lastErr = new Error('HTTP ' + resp.status);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw (lastErr || new Error('no server'));
+}
+
+// data-url 属性里存的是完整本机 URL，拆出 path+query 以适配多服务器。
+function pathOf(fullUrl) {
+  try {
+    var u = new URL(fullUrl);
+    return u.pathname + u.search;
+  } catch (e) {
+    return fullUrl;
+  }
+}
+
+document.querySelectorAll('.fb-btn').forEach(function (btn) {
+  btn.addEventListener('click', async function () {
+    var row = btn.closest('.fb-row');
+    var status = row.querySelector('.fb-status');
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(btn.dataset.url));
+      row.querySelectorAll('.fb-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录 ✓';
+      status.className = 'fb-status ok';
+      if (btn.dataset.url.indexOf('rating=bad') !== -1) {
+        var card = btn.closest('.card');
+        var rr = card ? card.querySelector('.reason-row') : null;
+        if (rr) { rr.style.display = 'flex'; }
+      }
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+});
+
+function wireReasonBtn(btn) {
+  btn.addEventListener('click', async function () {
+    var rr = btn.closest('.reason-row');
+    var status = rr.querySelector('.reason-status');
+    var url = btn.dataset.url;
+    if (btn.classList.contains('reason-custom')) {
+      var input = rr.querySelector('.reason-input');
+      var text = (input.value || '').trim();
+      if (!text) { status.textContent = '请先填写原因'; status.className = 'fb-status fail'; return; }
+      url = btn.dataset.base + encodeURIComponent(text);
+    }
+    status.textContent = '提交中…';
+    status.className = 'fb-status pending';
+    try {
+      await send(pathOf(url));
+      rr.querySelectorAll('.reason-btn').forEach(function (b) { b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      status.textContent = '已记录原因 ✓';
+      status.className = 'fb-status ok';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'fb-status fail';
+    }
+  });
+}
+document.querySelectorAll('.reason-btn').forEach(wireReasonBtn);
+
+function wireSubmit(btnId, inputId, statusId, path) {
+  var btn = document.getElementById(btnId);
+  if (!btn) { return; }
+  btn.addEventListener('click', async function () {
+    var input = document.getElementById(inputId);
+    var status = document.getElementById(statusId);
+    var text = (input.value || '').trim();
+    if (!text) { status.textContent = '请先填写内容'; status.className = 'submit-status fail'; return; }
+    status.textContent = '提交中…';
+    status.className = 'submit-status pending';
+    try {
+      await send(path + encodeURIComponent(text));
+      status.textContent = '已提交 ✓ 次日检索生效';
+      status.className = 'submit-status ok';
+      input.value = '';
+    } catch (e) {
+      status.textContent = FAIL_HINT;
+      status.className = 'submit-status fail';
+    }
+  });
+}
+wireSubmit('kw-submit', 'kw-input', 'kw-status', '/keywords?text=');
+wireSubmit('papers-submit', 'papers-input', 'papers-status', '/keyword_papers?ids=');
+</script>
+</body>
+</html>
